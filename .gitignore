@@ -5,4 +5,5 @@ out/
 .env.*
 *.db
 *.sqlite
+*.tsbuildinfo
 .claude/settings.local.json
