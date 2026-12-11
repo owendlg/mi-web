@@ -9,7 +9,7 @@ export function ModulePage({
   icon: Icon,
   children,
 }: Readonly<{
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   icon: LucideIcon;
@@ -23,7 +23,9 @@ export function ModulePage({
             <Icon size={18} strokeWidth={1.7} />
           </span>
           <div>
-            <p className="mono text-[9px] uppercase tracking-[0.18em] text-amber-400">{eyebrow}</p>
+            {eyebrow && (
+              <p className="mono text-[9px] uppercase tracking-[0.18em] text-amber-400">{eyebrow}</p>
+            )}
             <h1 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-100">{title}</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-500">{description}</p>
           </div>

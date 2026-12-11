@@ -58,7 +58,7 @@ export default function HomePage() {
             <Link
               key={href}
               href={href}
-              className="group flex min-h-28 items-end justify-between bg-[#101012] p-5 transition-colors hover:bg-[#151517]"
+              className="press-feedback quick-action-card group flex min-h-28 items-end justify-between bg-[#101012] p-5 transition-colors hover:bg-[#151517]"
             >
               <div>
                 <Icon size={18} className={accent ? "text-amber-400" : "text-zinc-500"} />
@@ -67,7 +67,7 @@ export default function HomePage() {
               </div>
               <ArrowUpRight
                 size={16}
-                className="text-zinc-700 transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-400"
+                className="quick-action-arrow text-zinc-700 group-hover:text-zinc-400"
               />
             </Link>
           ))}
@@ -83,7 +83,7 @@ export default function HomePage() {
               <Link
                 key={href}
                 href={href}
-                className="flex h-24 items-center gap-4 bg-[#101012] px-5 hover:bg-[#151517]"
+                className="press-feedback flex h-24 items-center gap-4 bg-[#101012] px-5 transition-colors hover:bg-[#151517]"
               >
                 <Icon size={18} className="text-zinc-500" />
                 <div>
