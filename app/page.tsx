@@ -5,7 +5,6 @@ import {
   BrainCircuit,
   Clapperboard,
   Database,
-  Plus,
   Sparkles,
   Workflow,
 } from "lucide-react";
