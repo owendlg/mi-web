@@ -77,6 +77,7 @@ export function CortexShell({
 
   const handleNavigation = useCallback(
     (href: string) => {
+      if (window.innerWidth >= 1024) return;
       if (href === pathname) {
         closeMenu();
       } else {
@@ -257,11 +258,11 @@ export function CortexShell({
             <Menu size={18} />
           </button>
 
-          <div className="hidden min-w-0 items-center gap-2 lg:flex" aria-live="polite">
-            <span className="mono text-[9px] uppercase tracking-[0.16em] text-zinc-600">
+          <div className="flex min-w-0 flex-col leading-tight lg:flex-row lg:items-center lg:gap-2" aria-live="polite">
+            <span className="mono hidden text-[9px] uppercase tracking-[0.16em] text-zinc-600 lg:inline">
               {currentPage.section}
             </span>
-            <span className="text-zinc-700" aria-hidden="true">/</span>
+            <span className="hidden text-zinc-700 lg:inline" aria-hidden="true">/</span>
             <span className="truncate text-xs text-zinc-300">{currentPage.label}</span>
           </div>
 
