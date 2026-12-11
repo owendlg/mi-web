@@ -121,7 +121,7 @@ void main() {
     color += vec3(0.03, 0.20, 0.29) * atmosphere * 0.13;
   }
 
-  float vignette = smoothstep(1.65, 0.18, length((screenUv - 0.5) * vec2(1.0, 0.78)));
+  float vignette = 1.0 - smoothstep(0.18, 1.65, length((screenUv - 0.5) * vec2(1.0, 0.78)));
   color *= 0.52 + vignette * 0.48;
 
   gl_FragColor = vec4(color, 1.0);
@@ -224,7 +224,6 @@ export function SpatialHero() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointerPosition = { x: 0, y: 0 };
-    let frame = 0;
     let animationFrame = 0;
     let startTime = 0;
     let visible = true;
@@ -255,8 +254,11 @@ export function SpatialHero() {
       gl.uniform1f(motion, reducedMotion.matches ? 0.0 : 1.0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      if (!reducedMotion.matches) {
-        animationFrame = window.requestAnimationFrame(draw);
+      if (!reducedMotion.matches && animationFrame === 0) {
+        animationFrame = window.requestAnimationFrame((nextTime) => {
+          animationFrame = 0;
+          draw(nextTime);
+        });
       }
     };
 
@@ -269,11 +271,13 @@ export function SpatialHero() {
     const handleVisibility = () => {
       visible = document.visibilityState === "visible";
       window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
       if (visible) draw(performance.now());
     };
 
     const handleMotionChange = () => {
       window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
       draw(performance.now());
     };
 
