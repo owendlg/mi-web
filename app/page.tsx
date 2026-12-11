@@ -33,19 +33,15 @@ export default function HomePage() {
         <section className="border-b border-white/8 pb-7">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mono mb-3 text-[10px] uppercase tracking-[0.18em] text-amber-400">
-                Centro de operaciones
-              </p>
-              <h1 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
-                Cortex Studio
-              </h1>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-500">
+              <h1 className="type-display">Cortex Studio</h1>
+              <p className="type-body mt-3 max-w-xl">
                 Orquestación local de modelos, memoria y producción audiovisual.
               </p>
+              <p className="type-metadata mt-3">Centro de operaciones</p>
             </div>
             <Link
               href="/chat"
-              className="flex h-11 items-center justify-center gap-2 border border-amber-500/35 bg-amber-500 px-4 text-sm font-semibold text-black"
+              className="cortex-button cortex-button--primary"
             >
               <Plus size={16} />
               Abrir Cortex AI
@@ -75,8 +71,8 @@ export default function HomePage() {
 
         <section className="mt-8">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-medium text-zinc-300">Estado del sistema</h2>
-            <span className="mono text-[10px] uppercase text-zinc-600">Núcleo / fase 1</span>
+            <h2 className="type-section-title">Estado del sistema</h2>
+            <span className="type-metadata">Núcleo / fase 1</span>
           </div>
           <div className="grid gap-px overflow-hidden border border-white/8 bg-white/8 sm:grid-cols-2 xl:grid-cols-4">
             {modules.map(({ href, label, value, icon: Icon }) => (
