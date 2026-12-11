@@ -86,15 +86,6 @@ export function CortexShell({
     [closeMenu, pathname],
   );
 
-  const handleDrawerClick = useCallback(
-    (event: React.MouseEvent<HTMLElement>) => {
-      if (!(event.target instanceof Element)) return;
-      const link = event.target.closest<HTMLAnchorElement>("a[href]");
-      if (link) handleNavigation(link.getAttribute("href") ?? "");
-    },
-    [handleNavigation],
-  );
-
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -231,7 +222,7 @@ export function CortexShell({
 
       <aside
         ref={drawerRef}
-        className="mobile-drawer fixed inset-y-0 left-0 z-50 flex w-[min( min( 88vw, 320px ), 320px)] flex-col border-r border-white/8 bg-[#0d0d0f] lg:hidden"
+        className="mobile-drawer fixed inset-y-0 left-0 z-50 flex w-[min(88vw,320px)] flex-col border-r border-white/8 bg-[#0d0d0f] lg:hidden"
         data-open={menuOpen}
         id="mobile-navigation"
         role="dialog"
@@ -239,7 +230,6 @@ export function CortexShell({
         aria-label="Navegación principal"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
-        onClick={handleDrawerClick}
       >
         <button
           ref={closeButtonRef}
