@@ -16,7 +16,7 @@ import {
   Workflow,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const primaryNavigation = [
   { href: "/", label: "Inicio", icon: LayoutDashboard },
@@ -43,8 +43,84 @@ export function CortexShell({
 }: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
 
-  useEffect(() => setMenuOpen(false), [pathname]);
+  const closeMenu = useCallback((restoreFocus = true) => {
+    setMenuOpen(false);
+    if (restoreFocus) menuButtonRef.current?.focus();
+  }, []);
+
+  const closeMenuForNavigation = useCallback(
+    (href: string) => {
+      closeMenu(false);
+      window.setTimeout(() => {
+        if (window.location.pathname === href) {
+          document.querySelector<HTMLElement>(".main-landmark")?.focus({ preventScroll: true });
+        }
+      }, 100);
+    },
+    [closeMenu],
+  );
+
+  const handleMobileNavigation = useCallback(
+    (href: string) => {
+      if (href === pathname) {
+        closeMenu();
+        return;
+      }
+      closeMenuForNavigation(href);
+    },
+    [closeMenu, closeMenuForNavigation, pathname],
+  );
+
+  const handleDrawerClick = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (link) handleMobileNavigation(link.getAttribute("href") ?? "");
+    },
+    [handleMobileNavigation],
+  );
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const frame = window.requestAnimationFrame(() => closeButtonRef.current?.focus());
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu();
+        return;
+      }
+
+      if (event.key !== "Tab" || !drawerRef.current) return;
+      const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])',
+      );
+      const first = focusable.item(0);
+      const last = focusable.item(focusable.length - 1);
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [closeMenu, menuOpen]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   const navigation = (
     <>
@@ -69,7 +145,7 @@ export function CortexShell({
             <Link
               key={href}
               href={href}
-              className={`flex h-10 items-center gap-3 border px-3 text-sm transition-colors ${
+              className={`press-feedback flex h-10 items-center gap-3 border px-3 text-sm transition-colors ${
                 isActive(pathname, href)
                   ? "border-amber-500/25 bg-amber-500/8 text-amber-300"
                   : "border-transparent text-zinc-400 hover:border-white/8 hover:bg-white/[0.025] hover:text-zinc-100"
@@ -87,7 +163,7 @@ export function CortexShell({
             <Link
               key={href}
               href={href}
-              className={`flex h-10 items-center gap-3 border px-3 text-sm transition-colors ${
+              className={`press-feedback flex h-10 items-center gap-3 border px-3 text-sm transition-colors ${
                 isActive(pathname, href)
                   ? "border-amber-500/25 bg-amber-500/8 text-amber-300"
                   : "border-transparent text-zinc-400 hover:border-white/8 hover:bg-white/[0.025] hover:text-zinc-100"
@@ -118,36 +194,49 @@ export function CortexShell({
         {navigation}
       </aside>
 
-      {menuOpen && (
-        <button
-          type="button"
-          className="fixed inset-0 z-40 bg-black/70 lg:hidden"
-          aria-label="Cerrar navegación"
-          onClick={() => setMenuOpen(false)}
-        />
-      )}
+      <button
+        type="button"
+        className="mobile-backdrop fixed inset-0 z-40 bg-black/70 lg:hidden"
+        data-open={menuOpen}
+        aria-label="Cerrar navegación"
+        aria-hidden={!menuOpen}
+        tabIndex={-1}
+        disabled={!menuOpen}
+        onClick={() => closeMenu()}
+      />
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col border-r border-white/8 bg-[#0d0d0f] transition-transform duration-200 ease-out lg:hidden ${
-          menuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        ref={drawerRef}
+        className="mobile-drawer fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col border-r border-white/8 bg-[#0d0d0f] lg:hidden"
+        data-open={menuOpen}
+        id="mobile-navigation"
+        role="dialog"
+        aria-modal={menuOpen}
+        aria-label="Navegación principal"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+        onClick={handleDrawerClick}
       >
         <button
+          ref={closeButtonRef}
           type="button"
-          className="absolute right-3 top-3 grid size-10 place-items-center text-zinc-400"
+          className="press-feedback absolute right-3 top-3 grid size-10 place-items-center text-zinc-400"
           aria-label="Cerrar menú"
-          onClick={() => setMenuOpen(false)}
+          onClick={() => closeMenu()}
         >
           <X size={18} />
         </button>
         {navigation}
       </aside>
 
-      <main className="min-w-0 lg:col-start-2">
+      <main className="main-landmark min-w-0 lg:col-start-2" tabIndex={-1}>
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/8 bg-[#0a0a0b]/95 px-4 backdrop-blur lg:px-6">
           <button
+            ref={menuButtonRef}
             type="button"
-            className="grid size-10 place-items-center border border-white/8 text-zinc-300 lg:hidden"
+            className="press-feedback grid size-10 place-items-center border border-white/8 text-zinc-300 lg:hidden"
             aria-label="Abrir menú"
+            aria-controls="mobile-navigation"
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
           >
             <Menu size={18} />
