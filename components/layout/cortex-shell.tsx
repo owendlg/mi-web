@@ -233,7 +233,7 @@ export function CortexShell({
           <button
             ref={menuButtonRef}
             type="button"
-            className="press-feedback grid size-10 place-items-center border border-white/8 text-zinc-300 lg:hidden"
+            className="cortex-icon-button cortex-button--secondary press-feedback mobile-menu-trigger"
             aria-label="Abrir menú"
             aria-controls="mobile-navigation"
             aria-expanded={menuOpen}

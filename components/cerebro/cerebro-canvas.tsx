@@ -69,7 +69,7 @@ export function CerebroCanvas() {
   };
 
   return (
-    <div className="grid min-h-[520px] border border-white/8 bg-[#101012] md:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="cortex-panel grid min-h-[520px] md:grid-cols-[minmax(0,1fr)_280px]">
       <section className="flex min-w-0 flex-col border-b border-white/8 md:border-b-0 md:border-r">
         <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-white/8 px-3 py-2 sm:px-4">
           <p className="mono text-[9px] uppercase tracking-[0.12em] text-zinc-600">
@@ -78,7 +78,7 @@ export function CerebroCanvas() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="press-feedback flex h-9 items-center gap-2 border border-amber-500/30 bg-amber-500/10 px-3 text-xs text-amber-300 transition-colors hover:bg-amber-500/15"
+              className="cortex-button cortex-button--tonal press-feedback"
               onClick={addBlock}
             >
               <Plus size={14} />
@@ -86,7 +86,7 @@ export function CerebroCanvas() {
             </button>
             <button
               type="button"
-              className="press-feedback grid size-9 place-items-center border border-white/8 text-zinc-500 transition-colors hover:border-red-400/30 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-40"
+              className="cortex-icon-button cortex-button--danger press-feedback"
               aria-label="Eliminar bloque seleccionado"
               title="Eliminar bloque seleccionado"
               onClick={deleteSelected}
