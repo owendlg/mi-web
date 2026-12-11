@@ -126,11 +126,13 @@ export function CortexShell({
   }, [closeMenu, menuOpen]);
 
   useEffect(() => {
-    setMenuOpen(false);
-    if (document.activeElement === menuButtonRef.current) return;
-    window.requestAnimationFrame(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setMenuOpen(false);
+      if (document.activeElement === menuButtonRef.current) return;
       document.querySelector<HTMLElement>(".main-landmark")?.focus({ preventScroll: true });
     });
+
+    return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
 
   const navigation = (
