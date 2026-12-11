@@ -549,3 +549,7 @@ a {
     animation: none;
   }
 }
+
+.spatial-hero__canvas[data-fallback="true"] {
+  display: none;
+}
