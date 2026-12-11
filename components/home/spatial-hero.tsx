@@ -74,7 +74,13 @@ void main() {
   float orbitRadius = length(orbitPoint);
   float orbitLine = 1.0 - smoothstep(0.008, 0.026, abs(orbitRadius - 1.28));
   float orbitGlow = 1.0 - smoothstep(0.025, 0.18, abs(orbitRadius - 1.28));
-  color += vec3(0.72, 0.36, 0.10) * (orbitLine * 0.52 + orbitGlow * 0.11);
+  vec2 secondaryOrbitPoint = vec2(uv.x * 0.82 + uv.y * 0.42, uv.y * 1.72 - uv.x * 0.18);
+  float secondaryOrbitRadius = length(secondaryOrbitPoint);
+  float secondaryOrbit = 1.0 - smoothstep(0.006, 0.018, abs(secondaryOrbitRadius - 1.12));
+  float secondaryGlow = 1.0 - smoothstep(0.018, 0.12, abs(secondaryOrbitRadius - 1.12));
+  float orbitPulse = 0.72 + 0.28 * sin(time * 0.7 + uv.x * 4.0);
+  color += vec3(0.72, 0.36, 0.10) * (orbitLine * 0.48 + orbitGlow * 0.10);
+  color += vec3(0.18, 0.42, 0.58) * (secondaryOrbit * 0.28 + secondaryGlow * 0.07) * orbitPulse;
 
   vec3 ro = vec3(0.0, 0.0, 3.15);
   vec3 rd = normalize(vec3(uv, -1.95));
@@ -109,12 +115,20 @@ void main() {
 
     vec3 lightDirection = normalize(vec3(-0.72, 0.48, 0.82));
     float diffuse = max(dot(normal, lightDirection), 0.0);
-    float rim = pow(1.0 - max(dot(normal, -rd), 0.0), 3.0);
+    vec3 viewDirection = normalize(-rd);
+    vec3 halfVector = normalize(lightDirection + viewDirection);
+    float specular = pow(max(dot(normal, halfVector), 0.0), 48.0);
+    float broadSpecular = pow(max(dot(normal, halfVector), 0.0), 9.0);
+    float rim = pow(1.0 - max(dot(normal, viewDirection), 0.0), 3.0);
     float terminator = smoothstep(-0.35, 0.72, dot(normal, lightDirection));
+    float cloudDetail = smoothstep(0.38, 0.76, clouds + ridges * 0.12);
 
-    color = base * (0.18 + diffuse * 0.88) * terminator;
+    color = base * (0.13 + diffuse * 0.82) * terminator;
+    color += vec3(0.42, 0.68, 0.82) * specular * 0.72;
+    color += vec3(0.10, 0.28, 0.38) * broadSpecular * 0.12;
     color += vec3(0.05, 0.38, 0.55) * rim * 0.48;
     color += vec3(0.95, 0.42, 0.12) * pow(rim, 5.0) * 0.38;
+    color += vec3(0.18, 0.34, 0.42) * cloudDetail * diffuse * 0.18;
     color += vec3(0.06, 0.15, 0.20) * ridges * 0.16;
   } else {
     float atmosphere = exp(-abs(orbitRadius - 0.84) * 5.0);
@@ -224,6 +238,7 @@ export function SpatialHero() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointerPosition = { x: 0, y: 0 };
+    const pointerTarget = { x: 0, y: 0 };
     let animationFrame = 0;
     let startTime = 0;
     let visible = true;
@@ -250,6 +265,8 @@ export function SpatialHero() {
       gl.useProgram(program);
       gl.uniform2f(resolution, canvas.width, canvas.height);
       gl.uniform1f(time, (now - startTime) / 1000);
+      pointerPosition.x += (pointerTarget.x - pointerPosition.x) * 0.045;
+      pointerPosition.y += (pointerTarget.y - pointerPosition.y) * 0.045;
       gl.uniform2f(pointer, pointerPosition.x, pointerPosition.y);
       gl.uniform1f(motion, reducedMotion.matches ? 0.0 : 1.0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -264,8 +281,8 @@ export function SpatialHero() {
 
     const handlePointerMove = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
-      pointerPosition.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      pointerPosition.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      pointerTarget.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointerTarget.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
     };
 
     const handleVisibility = () => {
