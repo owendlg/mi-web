@@ -180,13 +180,13 @@ a {
 .cortex-button--primary {
   min-height: var(--control-height-large);
   border-color: var(--violet);
-  background: var(--amber);
+  background: var(--violet);
   color: var(--canvas);
 }
 
 .cortex-button--primary:hover {
-  border-color: var(--amber-bright);
-  background: var(--amber-bright);
+  border-color: var(--violet-bright);
+  background: var(--violet-bright);
 }
 
 .cortex-button--secondary {
@@ -204,7 +204,7 @@ a {
 .cortex-button--tonal {
   border-color: rgb(139 92 246 / 35%);
   background: rgb(139 92 246 / 10%);
-  color: var(--amber-bright);
+  color: var(--violet-bright);
 }
 
 .cortex-button--tonal:hover {
@@ -342,7 +342,7 @@ a {
   width: 12px;
   height: 12px;
   border: 2px solid var(--canvas);
-  background: var(--amber);
+  background: var(--violet);
 }
 
 .cerebro-flow .react-flow__edge-path {
