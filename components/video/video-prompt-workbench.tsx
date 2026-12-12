@@ -16,7 +16,7 @@ const initialDraft: Draft = {
     { id: "scene-3", title: "Cierre", description: "", duration: "5 s" },
   ],
 };
-const inputClass = "mt-2 w-full border border-white/10 bg-[#0b0b0d] px-3 py-3 text-sm text-zinc-200 outline-none transition-colors placeholder:text-zinc-700 focus:border-amber-500/50";
+const inputClass = "mt-2 w-full border border-white/10 bg-[#0b0b0d] px-3 py-3 text-sm text-zinc-200 outline-none transition-colors placeholder:text-zinc-700 focus:border-violet-500/50";
 const labelClass = "mono text-[9px] uppercase tracking-[0.16em] text-zinc-500";
 
 export function VideoPromptWorkbench() {
@@ -88,16 +88,16 @@ export function VideoPromptWorkbench() {
   return (
     <div className="space-y-5">
       <section className="relative overflow-hidden border border-white/8 bg-[#101012]">
-        <div className="pointer-events-none absolute -right-20 -top-32 size-80 rounded-full border border-amber-400/10" />
-        <div className="pointer-events-none absolute -right-8 -top-20 size-56 rounded-full border border-amber-400/10" />
+        <div className="pointer-events-none absolute -right-20 -top-32 size-80 rounded-full border border-violet-400/10" />
+        <div className="pointer-events-none absolute -right-8 -top-20 size-56 rounded-full border border-violet-400/10" />
         <div className="relative flex flex-col gap-6 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="mono text-[9px] uppercase tracking-[0.2em] text-amber-400">Creative lab / Video 01</p>
+            <p className="mono text-[9px] uppercase tracking-[0.2em] text-violet-400">Creative lab / Video 01</p>
             <h2 className="mt-3 text-2xl font-medium tracking-[-0.04em] text-zinc-100 sm:text-3xl">De una idea a una secuencia.</h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-500">Construye el concepto, define el lenguaje visual y organiza cada escena antes de enviarla a tu herramienta de generación.</p>
           </div>
           <div className="flex items-center gap-3 border-t border-white/8 pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <span className="grid size-10 place-items-center border border-amber-400/20 bg-amber-400/[0.06] text-amber-300"><Clapperboard size={18} /></span>
+            <span className="grid size-10 place-items-center border border-violet-400/20 bg-violet-400/[0.06] text-violet-300"><Clapperboard size={18} /></span>
             <div><p className={labelClass}>Estado del proyecto</p><p className="mt-1 text-sm text-zinc-300">{hydrated ? "Borrador local" : "Cargando borrador…"}</p></div>
           </div>
         </div>
@@ -125,7 +125,7 @@ export function VideoPromptWorkbench() {
             <div className="space-y-3 p-4 sm:p-5">
               {draft.scenes.map((scene, index) => (
                 <article key={scene.id} className="border border-white/8 bg-[#0d0d0f] p-4">
-                  <div className="mb-3 flex items-center justify-between gap-3"><div className="flex items-center gap-3"><span className="mono grid size-7 place-items-center border border-amber-400/20 bg-amber-400/[0.06] text-[10px] text-amber-300">{String(index + 1).padStart(2, "0")}</span><span className="text-xs font-medium text-zinc-300">Escena</span></div><button type="button" aria-label={`Eliminar escena ${index + 1}`} disabled={draft.scenes.length <= 1} onClick={() => updateDraft("scenes", draft.scenes.filter((item) => item.id !== scene.id))} className="cortex-icon-button size-8 disabled:opacity-30"><Trash2 size={14} /></button></div>
+                  <div className="mb-3 flex items-center justify-between gap-3"><div className="flex items-center gap-3"><span className="mono grid size-7 place-items-center border border-violet-400/20 bg-violet-400/[0.06] text-[10px] text-violet-300">{String(index + 1).padStart(2, "0")}</span><span className="text-xs font-medium text-zinc-300">Escena</span></div><button type="button" aria-label={`Eliminar escena ${index + 1}`} disabled={draft.scenes.length <= 1} onClick={() => updateDraft("scenes", draft.scenes.filter((item) => item.id !== scene.id))} className="cortex-icon-button size-8 disabled:opacity-30"><Trash2 size={14} /></button></div>
                   <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_100px]">
                     <label><span className={labelClass}>Título</span><input className={inputClass} value={scene.title} maxLength={60} onChange={(e) => updateScene(scene.id, "title", e.target.value)} /></label>
                     <label><span className={labelClass}>Duración</span><select className={inputClass} value={scene.duration} onChange={(e) => updateScene(scene.id, "duration", e.target.value)}><option>3 s</option><option>5 s</option><option>8 s</option><option>10 s</option><option>15 s</option></select></label>
