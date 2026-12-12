@@ -2,6 +2,15 @@
 
 These rules are the shared source of truth for every coding agent (ChatGPT, Claude Code, Copilot, and contributors). Read this file before planning or changing code. Tool-specific files may add instructions but must not contradict it.
 
+## Mandatory library-first rule
+
+- **Before every visual, UI, animation, interaction, or component task, read `LIBRARY_FIRST_POLICY.md`. This is mandatory, not optional.**
+- Use suitable existing templates, libraries, components, effects, and project skills in the actual implementation. Do not merely list or evaluate them and then recreate the same thing manually.
+- Prefer adapting quality existing resources over building equivalent functionality from scratch. Custom code is for integration, theming, composition, and genuinely missing behavior.
+- If no suitable resource can be used, follow the documented exception process in `LIBRARY_FIRST_POLICY.md`; inspect real alternatives and record concrete blockers. Convenience or a preference for hand-written code is not a valid exception.
+- A visual PR is not ready for review until the handoff identifies the resources actually reused, versions/licenses, file paths, alternatives rejected, and checks. Reviewers must verify this requirement.
+- This policy applies to ChatGPT, Claude Code, Copilot, and contributors regardless of whether an individual task prompt repeats it.
+
 ## Product truth
 - Cortex Studio is an AI-tool workspace built with Next.js App Router, React, TypeScript, and Tailwind CSS.
 - Do not claim that a screen, integration, provider, automation, model call, cloud sync, export, or backend capability works unless the implementation and its tests prove it.
@@ -53,17 +62,18 @@ Cortex should feel like a refined, spatial AI laboratory: neural structures, sci
 ## Dependencies and skills
 - Inspect the existing package manifest, lockfile, framework compatibility, maintenance, license, bundle impact, and security before adding a dependency.
 - Prefer existing project skills and reusable components. Read the relevant skill instructions before implementation; do not assume a skill exists without checking its file.
-- Do not install a library just because it appears in a reference site or recommendation list.
+- Do not add libraries indiscriminately; however, when a suitable maintained resource exists, the library-first policy requires agents to use and adapt it rather than reimplement it.
 - Record dependency decisions and their rationale in TECH_STACK.md.
 
 ## Engineering workflow
 1. Inspect the relevant route, components, styles, tests, and current Git status/branch before editing.
-2. Keep each task scoped. Avoid unrelated refactors and do not overwrite concurrent work.
-3. Follow existing TypeScript, React, Next.js, and Tailwind conventions. Keep components accessible and responsive.
-4. Add or update tests when behavior changes.
-5. Run the available checks: `npm run typecheck`, `npm run lint`, and `npm run build` (plus relevant tests).
-6. Report commands actually run and their actual outcomes. Never claim checks passed if they were not executed.
-7. Use a feature branch and open a PR for review. Do not merge it without explicit authorization.
+2. For visual/UI work, complete the library/template-first workflow in `LIBRARY_FIRST_POLICY.md` before choosing a custom implementation.
+3. Keep each task scoped. Avoid unrelated refactors and do not overwrite concurrent work.
+4. Follow existing TypeScript, React, Next.js, and Tailwind conventions. Keep components accessible and responsive.
+5. Add or update tests when behavior changes.
+6. Run the available checks: `npm run typecheck`, `npm run lint`, and `npm run build` (plus relevant tests).
+7. Report commands actually run and their actual outcomes. Never claim checks passed if they were not executed.
+8. Use a feature branch and open a PR for review. Do not merge it without explicit authorization.
 
 ## Collaboration protocol
 - The shared handoff board lives in `collaboration/`. Read `collaboration/README.md` and `collaboration/CURRENT_TASK.md` before starting or resuming a cross-agent task.
