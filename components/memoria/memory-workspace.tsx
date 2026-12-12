@@ -176,15 +176,15 @@ export function MemoryWorkspace() {
   return (
     <div className="space-y-4">
       <section className="relative overflow-hidden border border-white/8 bg-[#101012]">
-        <div className="pointer-events-none absolute -right-12 -top-24 size-64 rounded-full border border-amber-500/10" />
+        <div className="pointer-events-none absolute -right-12 -top-24 size-64 rounded-full border border-violet-500/10" />
         <div className="relative flex flex-wrap items-end justify-between gap-5 p-5 sm:p-7">
           <div className="max-w-xl">
-            <p className="mono text-[9px] uppercase tracking-[0.18em] text-amber-400/80">Knowledge base / 01</p>
+            <p className="mono text-[9px] uppercase tracking-[0.18em] text-violet-400/80">Knowledge base / 01</p>
             <h2 className="mt-3 text-2xl font-medium tracking-[-0.04em] text-zinc-100">Una memoria que puedes consultar.</h2>
             <p className="mt-2 text-sm leading-6 text-zinc-500">Guarda ideas, referencias y conocimiento de tus proyectos. Busca, clasifica y actualiza tus notas desde este dispositivo.</p>
           </div>
           <div className="flex items-center gap-3 border-t border-white/8 pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-            <BookOpen size={20} className="text-amber-400" strokeWidth={1.5} />
+            <BookOpen size={20} className="text-violet-400" strokeWidth={1.5} />
             <div>
               <p className="mono text-[9px] uppercase tracking-[0.14em] text-zinc-600">Entradas guardadas</p>
               <p className="mono mt-1 text-lg tabular-nums text-zinc-200">{String(entries.length).padStart(2, "0")} <span className="text-xs text-zinc-600">/ {MAX_ENTRIES}</span></p>
@@ -214,7 +214,7 @@ export function MemoryWorkspace() {
             </label>
             <div className="flex flex-wrap gap-1.5">
               {["Todas", ...CATEGORIES].map((item) => (
-                <button key={item} type="button" onClick={() => setCategory(item)} className={`press-feedback border px-2.5 py-1.5 text-[10px] transition-colors ${category === item ? "border-amber-500/35 bg-amber-500/10 text-amber-300" : "border-white/8 text-zinc-500 hover:text-zinc-300"}`}>{item}</button>
+                <button key={item} type="button" onClick={() => setCategory(item)} className={`press-feedback border px-2.5 py-1.5 text-[10px] transition-colors ${category === item ? "border-violet-500/35 bg-violet-500/10 text-violet-300" : "border-white/8 text-zinc-500 hover:text-zinc-300"}`}>{item}</button>
               ))}
             </div>
           </div>
@@ -228,13 +228,13 @@ export function MemoryWorkspace() {
             <ul className="divide-y divide-white/[0.06]">
               {filtered.map((entry) => (
                 <li key={entry.id}>
-                  <button type="button" onClick={() => setSelectedId(entry.id)} className={`flex w-full items-start gap-3 px-4 py-4 text-left transition-colors hover:bg-white/[0.025] sm:px-5 ${selectedId === entry.id ? "bg-amber-500/[0.045]" : ""}`}>
+                  <button type="button" onClick={() => setSelectedId(entry.id)} className={`flex w-full items-start gap-3 px-4 py-4 text-left transition-colors hover:bg-white/[0.025] sm:px-5 ${selectedId === entry.id ? "bg-violet-500/[0.045]" : ""}`}>
                     <span className="mt-0.5 grid size-8 shrink-0 place-items-center border border-white/8 text-zinc-500"><FileText size={14} /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm text-zinc-200">{entry.title}</span>
                       <span className="mt-1 block line-clamp-2 text-xs leading-5 text-zinc-600">{entry.content}</span>
                       <span className="mt-2 flex flex-wrap items-center gap-2">
-                        <span className="mono text-[9px] uppercase tracking-[0.1em] text-amber-500/70">{entry.category}</span>
+                        <span className="mono text-[9px] uppercase tracking-[0.1em] text-violet-500/70">{entry.category}</span>
                         {entry.tags.slice(0, 3).map((tag) => <span key={tag} className="text-[9px] text-zinc-600">#{tag}</span>)}
                       </span>
                     </span>
@@ -257,7 +257,7 @@ export function MemoryWorkspace() {
           {selected && !editingId ? (
             <div className="space-y-4 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="mono text-[9px] uppercase tracking-[0.12em] text-amber-400/80">{selected.category}</span>
+                <span className="mono text-[9px] uppercase tracking-[0.12em] text-violet-400/80">{selected.category}</span>
                 <span className="mono text-[9px] text-zinc-700">{formatDate(selected.updatedAt)}</span>
               </div>
               <h4 className="text-lg font-medium tracking-tight text-zinc-100">{selected.title}</h4>
@@ -272,21 +272,21 @@ export function MemoryWorkspace() {
             <form onSubmit={submit} className="space-y-4 p-4 sm:p-5">
               <div>
                 <label htmlFor="memory-title" className="mb-2 block text-xs text-zinc-400">Título</label>
-                <input id="memory-title" required maxLength={90} value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder="Nombre de la idea o referencia" className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-sm text-zinc-200 outline-none focus:border-amber-500/50" />
+                <input id="memory-title" required maxLength={90} value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder="Nombre de la idea o referencia" className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-sm text-zinc-200 outline-none focus:border-violet-500/50" />
               </div>
               <div>
                 <label htmlFor="memory-content" className="mb-2 block text-xs text-zinc-400">Contenido</label>
-                <textarea id="memory-content" required maxLength={10000} rows={7} value={form.content} onChange={(event) => setForm({ ...form, content: event.target.value })} placeholder="Escribe aquí el conocimiento que quieres conservar…" className="w-full resize-y border border-white/10 bg-[#0b0b0d] px-3 py-2.5 text-sm leading-6 text-zinc-200 outline-none focus:border-amber-500/50" />
+                <textarea id="memory-content" required maxLength={10000} rows={7} value={form.content} onChange={(event) => setForm({ ...form, content: event.target.value })} placeholder="Escribe aquí el conocimiento que quieres conservar…" className="w-full resize-y border border-white/10 bg-[#0b0b0d] px-3 py-2.5 text-sm leading-6 text-zinc-200 outline-none focus:border-violet-500/50" />
                 <p className="mono mt-1 text-right text-[9px] text-zinc-700">{form.content.length.toLocaleString("es-CO")} / 10.000</p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="memory-category" className="mb-2 block text-xs text-zinc-400">Categoría</label>
-                  <select id="memory-category" value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-xs text-zinc-300 outline-none focus:border-amber-500/50">{CATEGORIES.map((item) => <option key={item}>{item}</option>)}</select>
+                  <select id="memory-category" value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-xs text-zinc-300 outline-none focus:border-violet-500/50">{CATEGORIES.map((item) => <option key={item}>{item}</option>)}</select>
                 </div>
                 <div>
                   <label htmlFor="memory-tags" className="mb-2 block text-xs text-zinc-400">Etiquetas</label>
-                  <input id="memory-tags" value={form.tags} onChange={(event) => setForm({ ...form, tags: event.target.value })} placeholder="IA, ideas, trabajo" className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-xs text-zinc-300 outline-none focus:border-amber-500/50" />
+                  <input id="memory-tags" value={form.tags} onChange={(event) => setForm({ ...form, tags: event.target.value })} placeholder="IA, ideas, trabajo" className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-xs text-zinc-300 outline-none focus:border-violet-500/50" />
                 </div>
               </div>
               {error && <p role="alert" className="text-xs text-rose-400">{error}</p>}
