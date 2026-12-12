@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, useSyncExternalStore, type FormEvent } from "react";
 import { BookOpen, FileText, Plus, Search, Tag, Trash2, X } from "lucide-react";
 
 type MemoryEntry = {
@@ -37,6 +37,50 @@ function readEntries(): MemoryEntry[] {
   } catch {
     return [];
   }
+}
+
+let cachedRaw: string | null | undefined;
+let cachedEntries: MemoryEntry[] = [];
+
+function getMemorySnapshot(): MemoryEntry[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw === cachedRaw) return cachedEntries;
+    cachedRaw = raw;
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    cachedEntries = Array.isArray(parsed)
+      ? parsed.filter((item): item is MemoryEntry => {
+          if (!item || typeof item !== "object") return false;
+          const entry = item as Record<string, unknown>;
+          return typeof entry.id === "string" &&
+            typeof entry.title === "string" &&
+            typeof entry.content === "string" &&
+            typeof entry.category === "string" &&
+            Array.isArray(entry.tags) &&
+            entry.tags.every((tag) => typeof tag === "string") &&
+            typeof entry.updatedAt === "number";
+        }).slice(0, MAX_ENTRIES)
+      : [];
+    return cachedEntries;
+  } catch {
+    cachedRaw = null;
+    cachedEntries = [];
+    return cachedEntries;
+  }
+}
+
+function subscribeMemory(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("cortex-memory-change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("cortex-memory-change", callback);
+  };
+}
+
+function getServerMemorySnapshot(): MemoryEntry[] {
+  return [];
 }
 
 function formatDate(timestamp: number) {
