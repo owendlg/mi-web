@@ -72,8 +72,7 @@ function formatDate(timestamp: number) {
 }
 
 export function MemoryWorkspace() {
-  const [entries, setEntries] = useState<MemoryEntry[]>([]);
-  const [hydrated, setHydrated] = useState(false);
+  const entries = useSyncExternalStore(subscribeMemory, getMemorySnapshot, getServerMemorySnapshot);
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -81,10 +80,6 @@ export function MemoryWorkspace() {
   const [category, setCategory] = useState("Todas");
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    setEntries(readEntries());
-    setHydrated(true);
-  }, []);
 
   const selected = entries.find((entry) => entry.id === selectedId) ?? null;
   const filtered = useMemo(() => {
@@ -99,8 +94,11 @@ export function MemoryWorkspace() {
 
   function persist(next: MemoryEntry[]) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      setEntries(next);
+      const serialized = JSON.stringify(next);
+      window.localStorage.setItem(STORAGE_KEY, serialized);
+      cachedRaw = serialized;
+      cachedEntries = next;
+      window.dispatchEvent(new Event("cortex-memory-change"));
       setError("");
       return true;
     } catch {
@@ -220,9 +218,7 @@ export function MemoryWorkspace() {
               ))}
             </div>
           </div>
-          {!hydrated ? (
-            <div className="grid min-h-48 place-items-center"><span className="mono text-[9px] uppercase tracking-[0.15em] text-zinc-600">Leyendo memoria local…</span></div>
-          ) : filtered.length === 0 ? (
+          {filtered.length === 0 ? (
             <div className="flex min-h-52 flex-col items-center justify-center px-5 py-8 text-center">
               <FileText size={20} className="text-zinc-700" />
               <p className="mt-3 text-sm text-zinc-400">{entries.length ? "No hay coincidencias" : "Tu memoria está vacía"}</p>
