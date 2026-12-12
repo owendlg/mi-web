@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Particles from "@/components/effects/Particles";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /*
  * Neural Core — a navigable instrument of the four real Cortex modules.
@@ -124,10 +124,19 @@ const PULSES = [
 const PARALLAX = [6, 14, 24];
 
 export function NeuralCore() {
+  const [reducedMotion, setReducedMotion] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const farRef = useRef<HTMLDivElement>(null);
   const midRef = useRef<HTMLDivElement>(null);
   const nearRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -239,6 +248,7 @@ export function NeuralCore() {
           connectionDistance={82}
           clickBurst={false}
           intro={false}
+          paused={reducedMotion}
           opacity={0.58}
           className="nc-particles__canvas"
         />
