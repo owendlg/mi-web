@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useState } from "react";
 import { Check, Clapperboard, Copy, Film, Plus, RotateCcw, Trash2 } from "lucide-react";
 
 type Scene = { id: string; title: string; description: string; duration: string };
@@ -30,7 +30,8 @@ export function VideoPromptWorkbench() {
       if (raw) {
         const parsed: unknown = JSON.parse(raw);
         if (typeof parsed === "object" && parsed !== null && "scenes" in parsed && Array.isArray(parsed.scenes)) {
-          setDraft({ ...initialDraft, ...(parsed as Partial<Draft>) });
+          const restoredDraft = { ...initialDraft, ...(parsed as Partial<Draft>) };
+          startTransition(() => setDraft(restoredDraft));
         }
       }
     } catch {
