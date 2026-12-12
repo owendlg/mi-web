@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import Particles from "@/components/effects/Particles";
+import { useEffect, useRef, useState } from "react";
 
 /*
  * Neural Core — a navigable instrument of the four real Cortex modules.
@@ -123,10 +124,19 @@ const PULSES = [
 const PARALLAX = [6, 14, 24];
 
 export function NeuralCore() {
+  const [reducedMotion, setReducedMotion] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const farRef = useRef<HTMLDivElement>(null);
   const midRef = useRef<HTMLDivElement>(null);
   const nearRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -221,6 +231,28 @@ export function NeuralCore() {
 
   return (
     <div className="nc-wrap">
+      <div className="nc-particles" aria-hidden="true">
+        <Particles
+          particleCount={92}
+          particleSpread={7}
+          speed={0.035}
+          particleColors={["#8b5cf6", "#c4b5fd", "#ffffff"]}
+          moveParticlesOnHover={false}
+          particleBaseSize={54}
+          sizeRandomness={0.75}
+          disableRotation={false}
+          pixelRatio={1}
+          glow={0.45}
+          twinkle={0.32}
+          connections
+          connectionDistance={82}
+          clickBurst={false}
+          intro={false}
+          paused={reducedMotion}
+          opacity={0.58}
+          className="nc-particles__canvas"
+        />
+      </div>
       <div ref={rootRef} className="nc" data-active="true">
         {/* Static scale: rings, ticks, degree marks */}
         <div className="nc-layer nc-enter nc-enter--0" aria-hidden="true">
