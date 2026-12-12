@@ -1,6 +1,6 @@
 # Current Task
 
-**Status:** In progress — source selection completed; implementation still pending  
+**Status:** Implementation integrated; awaiting CI and visual verification  
 **Owner:** ChatGPT (implementation/review); Owen (merge decision)  
 **Branch:** `feature/chatgpt-neural-core-motion-reactbits`  
 **Base:** `main`  
@@ -38,9 +38,9 @@ Improve the merged Neural Core hero with actual reuse of a suitable established 
 
 ## Acceptance criteria
 
-- [ ] Actual reusable library/component source integrated in app code.
-- [ ] Exact upstream component, source URL, version/commit, license, and adapted file paths documented.
-- [ ] Dependency and pnpm lockfile changes verified, if any.
+- [x] React Bits Particles source integrated in app code at `components/effects/Particles.tsx` with its CSS.
+- [x] Upstream component, source commit, license, and adapted file paths documented in `components/effects/REACT_BITS_ATTRIBUTION.md`.
+- [x] No runtime package dependencies added; React Bits component is copied source with WebGL2 browser API.
 - [ ] Rejected alternatives and concrete reasons recorded.
 - [ ] Typecheck, lint, build, accessibility/reduced-motion, responsive behavior reported with actual outcomes.
 - [ ] Preview checked if available.
@@ -48,4 +48,4 @@ Improve the merged Neural Core hero with actual reuse of a suitable established 
 
 ## Handoff
 
-A review note exists at `collaboration/REACT_BITS_SOURCE_REVIEW.md`. It records that the initial candidates were not yet integrated. The branch currently contains documentation only and is not ready for a PR. Next action: locate a suitable free React Bits source component with an inspectable implementation and dependency profile, then integrate it; if none is appropriate, complete the policy's evidence-based exception with concrete source/API inspection and prototype results.
+React Bits `Particles` is now layered behind the existing SVG Neural Core. It is configured for 92 particles, low speed, violet/lavender palette, subtle connections, no pointer interaction/click bursts, DPR 1, and `paused` when the user prefers reduced motion. Existing SVG network and four real links remain the primary interface and visual fallback if WebGL2 is unavailable. The source itself uses WebGL2; test on real mobile hardware and verify CI before merging.
