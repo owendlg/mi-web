@@ -77,11 +77,11 @@ export function SpatialHero() {
       </div>
       <div className="spatial-hero__content relative z-10 mx-auto w-full max-w-[1500px]">
         <div className="spatial-hero__copy">
-          <p className="mono mb-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-amber-400">
-            <span className="h-px w-8 bg-amber-400/70" /> AI CREATIVE OPERATING SYSTEM
+          <p className="mono mb-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-violet-300">
+            <span className="h-px w-8 bg-violet-300/70" /> AI CREATIVE OPERATING SYSTEM
           </p>
           <h1 className="max-w-[700px] text-balance text-[clamp(3.5rem,8vw,7.8rem)] font-semibold leading-[0.86] tracking-[-0.085em] text-zinc-50">
-            CORTEX<span className="mt-2 block text-amber-400">STUDIO<span className="text-zinc-600">.</span></span>
+            CORTEX<span className="mt-2 block text-violet-300">STUDIO<span className="text-zinc-600">.</span></span>
           </h1>
           <p className="mt-8 max-w-[440px] text-pretty text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
             Todas tus herramientas de inteligencia. Un espacio para crear sin límites.
