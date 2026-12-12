@@ -1,5 +1,7 @@
 import { Clapperboard } from "lucide-react";
 
+import { VideoPromptWorkbench } from "@/components/video/video-prompt-workbench";
+
 import { ModulePage } from "@/components/layout/module-page";
 
 export default function VideoCreatePage() {
@@ -10,9 +12,7 @@ export default function VideoCreatePage() {
       description="Estudio de prompts, guiones y escenas para proveedores audiovisuales."
       icon={Clapperboard}
     >
-      <div className="border border-dashed border-white/10 px-6 py-16 text-center text-sm text-zinc-600">
-        Sin proveedor de video configurado
-      </div>
+      <VideoPromptWorkbench />
     </ModulePage>
   );
 }
