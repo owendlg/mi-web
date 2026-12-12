@@ -54,6 +54,7 @@ export function VideoEditorWorkbench() {
   const [activeTrack, setActiveTrack] = useState<TrackKind>("video");
   const [mutedTracks, setMutedTracks] = useState<TrackKind[]>([]);
   const [playhead, setPlayhead] = useState(6);
+  const [isHydrated, setIsHydrated] = useState(false);
   const hydrated = useRef(false);
 
   useEffect(() => {
@@ -65,22 +66,32 @@ export function VideoEditorWorkbench() {
           startTransition(() => {
             setClips(parsed);
             if (parsed.length > 0) setSelectedId(parsed[0].id);
+            hydrated.current = true;
+            setIsHydrated(true);
           });
+        } else {
+          hydrated.current = true;
+          startTransition(() => setIsHydrated(true));
         }
+      } else {
+        hydrated.current = true;
+        startTransition(() => setIsHydrated(true));
       }
     } catch {
       // If local storage is unavailable, the editor remains usable in memory.
+      hydrated.current = true;
+      startTransition(() => setIsHydrated(true));
     }
-    hydrated.current = true;
   }, []);
 
   useEffect(() => {
-    if (!hydrated.current) return;
+    if (!isHydrated || !hydrated.current) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clips));
     } catch {
+      // Storage can be unavailable in private or restricted browsing modes.
     }
-  }, [clips]);
+  }, [clips, isHydrated]);
 
   const selectedClip = clips.find((clip) => clip.id === selectedId) ?? null;
   const projectDuration = useMemo(
