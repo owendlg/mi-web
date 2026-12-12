@@ -10,8 +10,8 @@
   --text: #f4f4f5;
   --text-secondary: #a1a1aa;
   --text-tertiary: #91919b;
-  --amber: #f59e0b;
-  --amber-bright: #fbbf24;
+  --violet: #8b5cf6;
+  --violet-bright: #c4b5fd;
   --phosphor: #10b981;
   --danger: #f87171;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -78,7 +78,7 @@ a {
 }
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--amber-bright);
+  outline: 2px solid var(--violet-bright);
   outline-offset: 3px;
 }
 
@@ -91,7 +91,7 @@ a {
 }
 
 ::selection {
-  background: rgba(245, 158, 11, 0.24);
+  background: rgba(139, 92, 246, 0.24);
   color: var(--text);
 }
 
@@ -179,7 +179,7 @@ a {
 
 .cortex-button--primary {
   min-height: var(--control-height-large);
-  border-color: var(--amber);
+  border-color: var(--violet);
   background: var(--amber);
   color: var(--canvas);
 }
@@ -202,13 +202,13 @@ a {
 }
 
 .cortex-button--tonal {
-  border-color: rgb(245 158 11 / 35%);
-  background: rgb(245 158 11 / 10%);
+  border-color: rgb(139 92 246 / 35%);
+  background: rgb(139 92 246 / 10%);
   color: var(--amber-bright);
 }
 
 .cortex-button--tonal:hover {
-  background: rgb(245 158 11 / 16%);
+  background: rgb(139 92 246 / 16%);
 }
 
 .cortex-button--danger {
@@ -334,7 +334,7 @@ a {
 }
 
 .cerebro-flow .react-flow__node.selected {
-  border-color: rgb(245 158 11 / 55%);
+  border-color: rgb(139 92 246 / 55%);
   box-shadow: none;
 }
 
@@ -346,7 +346,7 @@ a {
 }
 
 .cerebro-flow .react-flow__edge-path {
-  stroke: rgb(245 158 11 / 65%);
+  stroke: rgb(139 92 246 / 65%);
   stroke-width: 1.5;
 }
 
@@ -579,11 +579,11 @@ a {
 
 @media (hover: hover) and (pointer: fine) {
   .spatial-hero__orbit-label:hover {
-    border-color: rgb(245 158 11 / 34%);
+    border-color: rgb(139 92 246 / 34%);
     background: rgb(20 20 22 / 88%);
     box-shadow:
       0 12px 42px rgb(0 0 0 / 28%),
-      0 0 24px rgb(245 158 11 / 7%),
+      0 0 24px rgb(139 92 246 / 7%),
       inset 0 1px 0 rgb(255 255 255 / 8%);
   }
 
@@ -600,7 +600,7 @@ a {
   }
 
   .spatial-hero .cortex-button--primary:hover {
-    box-shadow: 0 8px 28px rgb(245 158 11 / 20%);
+    box-shadow: 0 8px 28px rgb(139 92 246 / 20%);
   }
 }
 
@@ -648,8 +648,8 @@ a {
   animation: cortex-orb-float 9s ease-in-out infinite;
 }
 .spatial-hero__fallback-orb::before, .spatial-hero__fallback-orb::after { position: absolute; content: ""; inset: -10%; border: 1px solid rgb(131 190 204 / 25%); border-radius: 50%; transform: rotateX(68deg) rotateZ(-24deg); }
-.spatial-hero__fallback-orb::after { inset: -19%; border-color: rgb(245 158 11 / 24%); transform: rotateX(68deg) rotateZ(32deg); }
-.spatial-hero__fallback-orb span { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #e9b66d; box-shadow: 0 0 18px 5px rgb(245 158 11 / 45%); }
+.spatial-hero__fallback-orb::after { inset: -19%; border-color: rgb(139 92 246 / 24%); transform: rotateX(68deg) rotateZ(32deg); }
+.spatial-hero__fallback-orb span { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #c4b5fd; box-shadow: 0 0 18px 5px rgb(139 92 246 / 45%); }
 .spatial-hero__fallback-orb span:nth-child(1) { top: 7%; left: 26%; }
 .spatial-hero__fallback-orb span:nth-child(2) { right: 4%; top: 56%; }
 .spatial-hero__fallback-orb span:nth-child(3) { bottom: 9%; left: 43%; }
