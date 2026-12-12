@@ -17,28 +17,6 @@ const CATEGORIES = ["General", "Proyecto", "Estudio", "Ideas", "Referencia"] as 
 const MAX_ENTRIES = 100;
 const EMPTY_FORM = { title: "", content: "", category: "General", tags: "" };
 
-function readEntries(): MemoryEntry[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item): item is MemoryEntry => {
-      if (!item || typeof item !== "object") return false;
-      const entry = item as Record<string, unknown>;
-      return typeof entry.id === "string" &&
-        typeof entry.title === "string" &&
-        typeof entry.content === "string" &&
-        typeof entry.category === "string" &&
-        Array.isArray(entry.tags) &&
-        entry.tags.every((tag) => typeof tag === "string") &&
-        typeof entry.updatedAt === "number";
-    }).slice(0, MAX_ENTRIES);
-  } catch {
-    return [];
-  }
-}
-
 let cachedRaw: string | null | undefined;
 let cachedEntries: MemoryEntry[] = [];
 
