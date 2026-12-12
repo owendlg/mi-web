@@ -281,7 +281,9 @@ export function CortexShell({
             </span>
           </div>
         </header>
-        {children}
+        <div key={pathname} className="route-transition">
+          {children}
+        </div>
       </main>
     </div>
   );
