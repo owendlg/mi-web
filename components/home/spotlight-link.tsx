@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "motion/react";
 import type { PointerEvent, ReactNode } from "react";
 
 import styles from "./spotlight-link.module.css";
@@ -21,13 +22,19 @@ export function SpotlightLink({ href, className = "", children }: SpotlightLinkP
   }
 
   return (
-    <Link
-      href={href}
-      className={`${styles.link} ${className}`}
-      onPointerMove={handlePointerMove}
+    <motion.div
+      whileHover={{ y: -3 }}
+      whileTap={{ scale: 0.995 }}
+      transition={{ type: "spring", stiffness: 360, damping: 28 }}
     >
-      <span className={styles.glow} aria-hidden="true" />
-      <div className={styles.content}>{children}</div>
-    </Link>
+      <Link
+        href={href}
+        className={`${styles.link} ${className}`}
+        onPointerMove={handlePointerMove}
+      >
+        <span className={styles.glow} aria-hidden="true" />
+        <div className={styles.content}>{children}</div>
+      </Link>
+    </motion.div>
   );
 }
