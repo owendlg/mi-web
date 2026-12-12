@@ -8,4 +8,8 @@ Append concise, dated entries. Do not rewrite or delete previous handoff history
 
 - 2026-12-12 — ChatGPT audited the current homepage hero and expanded the Neural Core handoff with concrete implementation findings, Spline/CDN concerns, visual direction, and next-session instructions for Claude Code.
 
-- 2026-12-12 — Claude Code implemented Phase 1 Neural Core on `feature/cortex-neural-core`: Spline hero replaced by a dependency-free SVG/CSS navigable instrument. Typecheck, lint, build pass locally. PR opened, not merged.
+- 2026-12-12 — Claude Code implemented Phase 1 Neural Core on `feature/cortex-neural-core`: Spline hero replaced by a dependency-free SVG/CSS navigable instrument. Typecheck, lint, build pass locally. PR #18 was merged.
+
+- 2026-12-12 — Owen clarified that suitable existing libraries, components, templates, and skills must be used in actual implementations rather than merely researched. ChatGPT added `LIBRARY_FIRST_POLICY.md` and made it mandatory in `AGENTS.md` and `CLAUDE.md` (main commits: `5145713`, `249ac81`, `6469d96`).
+
+- 2026-12-12 — PR #18 was already merged before the library-first policy was added. ChatGPT created a new corrective task on main: `feature/neural-core-library-adoption`. Claude Code must start from latest main, integrate suitable reusable resources into Neural Core, document evidence and exact dependencies/licenses, and open a new unmerged PR.
