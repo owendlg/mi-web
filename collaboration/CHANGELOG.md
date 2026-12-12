@@ -13,3 +13,5 @@ Append concise, dated entries. Do not rewrite or delete previous handoff history
 - 2026-12-12 — Owen clarified that suitable existing libraries, components, templates, and skills must be used in actual implementations rather than merely researched. ChatGPT added `LIBRARY_FIRST_POLICY.md` and made it mandatory in `AGENTS.md` and `CLAUDE.md` (main commits: `5145713`, `249ac81`, `6469d96`).
 
 - 2026-12-12 — PR #18 was already merged before the library-first policy was added. ChatGPT created a new corrective task on main: `feature/neural-core-library-adoption`. Claude Code must start from latest main, integrate suitable reusable resources into Neural Core, document evidence and exact dependencies/licenses, and open a new unmerged PR.
+
+- 2026-12-12 — ChatGPT integrated React Bits `Particles` (upstream commit `c11eb578ae1c50f0cc04116554a4f23d58ccb24f`, MIT + Commons Clause) as a subtle WebGL2 particle field behind Neural Core. Source is in `components/effects/Particles.tsx` and CSS in `components/effects/Particles.css`; no runtime dependencies added. Reduced-motion preference pauses the particle renderer. Awaiting CI and preview/device verification.
