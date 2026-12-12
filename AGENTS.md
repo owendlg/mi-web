@@ -66,7 +66,11 @@ Cortex should feel like a refined, spatial AI laboratory: neural structures, sci
 7. Use a feature branch and open a PR for review. Do not merge it without explicit authorization.
 
 ## Collaboration protocol
-- This file is the common contract. `CLAUDE.md` contains only Claude Code-specific entry points and reminders.
-- Before implementation, state the task, files likely affected, dependencies/skills needed, and acceptance criteria.
-- For shared tasks, one agent owns implementation while the other reviews; do not edit the same files concurrently.
-- Share decisions through committed documentation and PR descriptions, not private assumptions.
+- The shared handoff board lives in `collaboration/`. Read `collaboration/README.md` and `collaboration/CURRENT_TASK.md` before starting or resuming a cross-agent task.
+- ChatGPT issues scoped implementation handoffs in `collaboration/CHATGPT_TO_CLAUDE.md`; Claude Code returns its report in `collaboration/CLAUDE_TO_CHATGPT.md`.
+- Record durable cross-phase decisions in `collaboration/DECISIONS.md` and append handoff events to `collaboration/CHANGELOG.md`.
+- Update task status, owner, branch, PR, scope, and next action whenever the active task changes.
+- These files are a version-controlled message board, not live chat or automatic notifications. Changes must be committed and pushed before another agent can read them.
+- One agent owns implementation while the other reviews. Do not edit the same source files concurrently.
+- Keep secrets, credentials, tokens, and personal data out of the collaboration folder.
+- This file is the common contract. `CLAUDE.md` contains Claude Code-specific entry points and reminders.
