@@ -22,7 +22,7 @@ type TimelineClip = {
   title: string;
   start: number;
   duration: number;
-  tone: "violet" | "blue" | "violet" | "green";
+  tone: "violet" | "blue" | "green";
 };
 
 const STORAGE_KEY = "cortex-video-editor-v1";
@@ -37,7 +37,6 @@ const INITIAL_CLIPS: TimelineClip[] = [
 const toneClasses: Record<TimelineClip["tone"], string> = {
   violet: "border-violet-400/35 bg-violet-400/15 text-violet-200",
   blue: "border-sky-400/35 bg-sky-400/15 text-sky-200",
-  violet: "border-violet-400/35 bg-violet-400/15 text-violet-200",
   green: "border-emerald-400/35 bg-emerald-400/15 text-emerald-200",
 };
 
