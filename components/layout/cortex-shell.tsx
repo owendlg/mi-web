@@ -3,47 +3,56 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Activity,
   Bot,
-  Boxes,
   BrainCircuit,
   Clapperboard,
   Database,
+  Film,
   LayoutDashboard,
   Menu,
   Settings,
   Sparkles,
-  Workflow,
+  Video,
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const navigationSections = [
   {
-    label: "Espacio de trabajo",
+    label: "Workspace",
     items: [
       { href: "/", label: "Inicio", icon: LayoutDashboard },
       { href: "/chat", label: "Cortex AI", icon: Bot },
-      { href: "/estudio", label: "Estudio", icon: Clapperboard },
+      {
+        href: "/video",
+        label: "Video Studio",
+        icon: Film,
+        children: [
+          { href: "/video/create", label: "Generación", icon: Video },
+          { href: "/video/editor", label: "Editor", icon: Clapperboard },
+        ],
+      },
+      { href: "/estudio", label: "Creative Studio", icon: Sparkles },
     ],
   },
   {
-    label: "Producción",
+    label: "Intelligence",
     items: [
-      { href: "/video/create", label: "Crear video", icon: Clapperboard },
-      { href: "/video/editor", label: "Editor de video", icon: Activity },
-      { href: "/cerebro", label: "Cerebro", icon: BrainCircuit },
-      { href: "/memoria", label: "Memoria", icon: Database },
-    ],
-  },
-  {
-    label: "Sistema",
-    items: [
-      { href: "/modelos", label: "Modelos", icon: Boxes },
+      {
+        href: "/knowledge",
+        label: "Knowledge",
+        icon: BrainCircuit,
+        children: [
+          { href: "/cerebro", label: "Cerebro", icon: BrainCircuit },
+          { href: "/memoria", label: "Memoria", icon: Database },
+        ],
+      },
       { href: "/skills", label: "Skills", icon: Sparkles },
-      { href: "/automatizaciones", label: "Automatizaciones", icon: Workflow },
-      { href: "/configuracion", label: "Configuración", icon: Settings },
     ],
+  },
+  {
+    label: "System",
+    items: [{ href: "/configuracion", label: "Configuración", icon: Settings }],
   },
 ] as const;
 
@@ -54,9 +63,16 @@ function isActive(pathname: string, href: string) {
 
 function getCurrentPage(pathname: string) {
   for (const section of navigationSections) {
-    const item = section.items.find(({ href }) => isActive(pathname, href));
-    if (item) return { section: section.label, label: item.label };
+    for (const item of section.items) {
+      const child = "children" in item
+        ? item.children.find(({ href }) => isActive(pathname, href))
+        : undefined;
+      if (child) return { section: section.label, label: child.label };
+      if (isActive(pathname, item.href)) return { section: section.label, label: item.label };
+    }
   }
+  if (pathname === "/modelos") return { section: "System", label: "Modelos" };
+  if (pathname === "/automatizaciones") return { section: "System", label: "Automatizaciones" };
   return { section: "Cortex Studio", label: "Módulo" };
 }
 
@@ -139,7 +155,7 @@ export function CortexShell({
     <>
       <div className="flex h-16 shrink-0 items-center border-b border-white/8 px-4">
         <Link href="/" className="flex items-center gap-3" aria-label="Cortex Studio, ir al inicio">
-          <span className="grid size-8 place-items-center border border-amber-500/40 bg-amber-500/10 text-amber-400">
+          <span className="grid size-8 place-items-center border border-violet-400/40 bg-violet-500/10 text-violet-300">
             <BrainCircuit size={17} strokeWidth={1.8} />
           </span>
           <span>
@@ -161,29 +177,47 @@ export function CortexShell({
               {section.label}
             </h2>
             <ul className="space-y-1">
-              {section.items.map(({ href, label, icon: Icon }) => {
-                const active = isActive(pathname, href);
+              {section.items.map(({ href, label, icon: Icon, ...item }) => {
+                const children = "children" in item ? item.children : [];
+                const active = isActive(pathname, href) || children.some((child) => isActive(pathname, child.href));
                 return (
-                  <li key={href}>
+                  <li key={label}>
                     <Link
                       href={href}
                       onClick={() => handleNavigation(href)}
-                      aria-current={active ? "page" : undefined}
+                      aria-current={isActive(pathname, href) ? "page" : undefined}
                       className={`press-feedback flex min-h-10 items-center gap-3 border px-3 py-2 text-sm transition-colors ${
                         active
-                          ? "border-amber-500/25 bg-amber-500/8 text-amber-300"
+                          ? "border-violet-400/25 bg-violet-500/10 text-violet-200"
                           : "border-transparent text-zinc-400 hover:border-white/8 hover:bg-white/[0.025] hover:text-zinc-100"
                       }`}
                     >
                       <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
                       <span className="min-w-0 flex-1">{label}</span>
-                      {active && (
-                        <span
-                          className="h-4 w-px shrink-0 bg-amber-400"
-                          aria-hidden="true"
-                        />
-                      )}
+                      {active && <span className="h-4 w-px shrink-0 bg-violet-300" aria-hidden="true" />}
                     </Link>
+                    {children.length > 0 && (
+                      <ul className="ml-5 mt-1 space-y-1 border-l border-white/8 pl-3">
+                        {children.map(({ href: childHref, label: childLabel, icon: ChildIcon }) => {
+                          const childActive = isActive(pathname, childHref);
+                          return (
+                            <li key={childHref}>
+                              <Link
+                                href={childHref}
+                                onClick={() => handleNavigation(childHref)}
+                                aria-current={childActive ? "page" : undefined}
+                                className={`press-feedback flex min-h-9 items-center gap-2 px-2 py-1.5 text-xs transition-colors ${
+                                  childActive ? "text-violet-200" : "text-zinc-500 hover:text-zinc-200"
+                                }`}
+                              >
+                                <ChildIcon size={14} aria-hidden="true" />
+                                {childLabel}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
                   </li>
                 );
               })}

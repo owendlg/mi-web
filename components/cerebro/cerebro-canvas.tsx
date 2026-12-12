@@ -84,7 +84,7 @@ const starterNodes: CortexNode[] = [
 ];
 
 const kindMeta: Record<NodeKind, { label: string; color: string; Icon: typeof Bot }> = {
-  core: { label: "Núcleo", color: "#F59E0B", Icon: Network },
+  core: { label: "Núcleo", color: "#8B5CF6", Icon: Network },
   model: { label: "Modelo", color: "#10B981", Icon: Bot },
   memory: { label: "Memoria", color: "#A1A1AA", Icon: Database },
   skill: { label: "Skill", color: "#D4A574", Icon: Sparkles },
@@ -185,7 +185,7 @@ export function CerebroCanvas() {
             ...connection,
             type: "smoothstep",
             animated: false,
-            style: { stroke: "#F59E0B", strokeWidth: 1.5 },
+            style: { stroke: "#8B5CF6", strokeWidth: 1.5 },
           },
           current,
         ),
@@ -324,10 +324,10 @@ export function CerebroCanvas() {
               value={selectedNode.data.label}
               onChange={(event) => renameSelected(event.target.value)}
               maxLength={48}
-              className="h-10 w-full border border-white/10 bg-[#0d0d0f] px-3 text-sm text-zinc-200 outline-none transition-colors focus:border-amber-500/60"
+              className="h-10 w-full border border-white/10 bg-[#0d0d0f] px-3 text-sm text-zinc-200 outline-none transition-colors focus:border-violet-500/60"
             />
             <p className="mt-4 text-xs leading-5 text-zinc-500">{selectedNode.data.detail}</p>
-            <div className="mt-4 border-l border-amber-500/50 pl-3">
+            <div className="mt-4 border-l border-violet-500/50 pl-3">
               <p className="mono text-[9px] uppercase tracking-[0.12em] text-zinc-700">Estado</p>
               <p className="mt-1 text-xs text-zinc-400">{selectedNode.data.state}</p>
             </div>

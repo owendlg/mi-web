@@ -130,14 +130,14 @@ export function StudioWorkspace() {
     <div className="space-y-5">
       <section className="relative overflow-hidden border border-white/8 bg-[#101012]">
         <div className="pointer-events-none absolute inset-y-0 right-0 w-[42%] opacity-70" aria-hidden="true">
-          <div className="absolute right-[-5rem] top-[-8rem] size-72 rounded-full border border-amber-500/10" />
-          <div className="absolute right-[-2rem] top-[-5rem] size-56 rounded-full border border-amber-500/10" />
-          <div className="absolute right-8 top-10 size-28 rounded-full border border-amber-500/15" />
-          <div className="absolute right-[5.4rem] top-[5.4rem] size-2 rounded-full bg-amber-400 shadow-[0_0_18px_rgba(245,158,11,0.5)]" />
+          <div className="absolute right-[-5rem] top-[-8rem] size-72 rounded-full border border-violet-500/10" />
+          <div className="absolute right-[-2rem] top-[-5rem] size-56 rounded-full border border-violet-500/10" />
+          <div className="absolute right-8 top-10 size-28 rounded-full border border-violet-500/15" />
+          <div className="absolute right-[5.4rem] top-[5.4rem] size-2 rounded-full bg-violet-400 shadow-[0_0_18px_rgba(139,92,246,0.5)]" />
         </div>
         <div className="relative grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="max-w-2xl">
-            <p className="mono text-[10px] uppercase tracking-[0.2em] text-amber-400/80">
+            <p className="mono text-[10px] uppercase tracking-[0.2em] text-violet-400/80">
               Workbench / 01
             </p>
             <h2 className="mt-4 text-2xl font-medium tracking-[-0.04em] text-zinc-100 sm:text-3xl">
@@ -149,7 +149,7 @@ export function StudioWorkspace() {
             </p>
           </div>
           <div className="flex items-center gap-3 border-t border-white/8 pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <span className="grid size-10 place-items-center border border-amber-500/20 bg-amber-500/[0.06] text-amber-400">
+            <span className="grid size-10 place-items-center border border-violet-500/20 bg-violet-500/[0.06] text-violet-400">
               <Workflow size={18} strokeWidth={1.6} />
             </span>
             <div>
@@ -188,17 +188,17 @@ export function StudioWorkspace() {
               className="group press-feedback flex min-h-44 flex-col justify-between border-b border-white/8 p-5 transition-colors hover:bg-white/[0.025] md:border-b-0 md:border-r"
             >
               <div className="flex items-start justify-between">
-                <span className="grid size-10 place-items-center border border-white/10 bg-white/[0.025] text-zinc-300 transition-colors group-hover:border-amber-500/30 group-hover:text-amber-300">
+                <span className="grid size-10 place-items-center border border-white/10 bg-white/[0.025] text-zinc-300 transition-colors group-hover:border-violet-500/30 group-hover:text-violet-300">
                   <Film size={18} strokeWidth={1.6} />
                 </span>
-                <ArrowUpRight size={16} className="text-zinc-700 transition-colors group-hover:text-amber-300" />
+                <ArrowUpRight size={16} className="text-zinc-700 transition-colors group-hover:text-violet-300" />
               </div>
               <div>
                 <h4 className="text-sm font-medium text-zinc-200">Producción audiovisual</h4>
                 <p className="mt-2 max-w-xs text-xs leading-5 text-zinc-600">
                   Organiza conceptos, guiones y escenas para tus videos.
                 </p>
-                <p className="mono mt-4 text-[9px] uppercase tracking-[0.14em] text-amber-500/70">
+                <p className="mono mt-4 text-[9px] uppercase tracking-[0.14em] text-violet-500/70">
                   Abrir creador
                 </p>
               </div>
@@ -208,17 +208,17 @@ export function StudioWorkspace() {
               className="group press-feedback flex min-h-44 flex-col justify-between p-5 transition-colors hover:bg-white/[0.025]"
             >
               <div className="flex items-start justify-between">
-                <span className="grid size-10 place-items-center border border-white/10 bg-white/[0.025] text-zinc-300 transition-colors group-hover:border-amber-500/30 group-hover:text-amber-300">
+                <span className="grid size-10 place-items-center border border-white/10 bg-white/[0.025] text-zinc-300 transition-colors group-hover:border-violet-500/30 group-hover:text-violet-300">
                   <Code2 size={18} strokeWidth={1.6} />
                 </span>
-                <ArrowUpRight size={16} className="text-zinc-700 transition-colors group-hover:text-amber-300" />
+                <ArrowUpRight size={16} className="text-zinc-700 transition-colors group-hover:text-violet-300" />
               </div>
               <div>
                 <h4 className="text-sm font-medium text-zinc-200">Editor audiovisual</h4>
                 <p className="mt-2 max-w-xs text-xs leading-5 text-zinc-600">
                   Accede al espacio de montaje, vista previa y timeline.
                 </p>
-                <p className="mono mt-4 text-[9px] uppercase tracking-[0.14em] text-amber-500/70">
+                <p className="mono mt-4 text-[9px] uppercase tracking-[0.14em] text-violet-500/70">
                   Abrir editor
                 </p>
               </div>
@@ -247,7 +247,7 @@ export function StudioWorkspace() {
                 onChange={(event) => setName(event.target.value)}
                 maxLength={56}
                 placeholder="Ej. Campaña de lanzamiento"
-                className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-sm text-zinc-200 outline-none transition-colors placeholder:text-zinc-700 focus:border-amber-500/50"
+                className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-sm text-zinc-200 outline-none transition-colors placeholder:text-zinc-700 focus:border-violet-500/50"
               />
             </div>
             <div>
@@ -256,7 +256,7 @@ export function StudioWorkspace() {
                 id={kindId}
                 value={kind}
                 onChange={(event) => setKind(event.target.value as StudioKind)}
-                className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-sm text-zinc-300 outline-none focus:border-amber-500/50"
+                className="h-10 w-full border border-white/10 bg-[#0b0b0d] px-3 text-sm text-zinc-300 outline-none focus:border-violet-500/50"
               >
                 <option value="web">Web / interfaz</option>
                 <option value="video">Video / audiovisual</option>
@@ -265,7 +265,7 @@ export function StudioWorkspace() {
             <button
               type="submit"
               disabled={!name.trim() || projects.length >= 12}
-              className="press-feedback flex h-10 w-full items-center justify-center gap-2 border border-amber-500/30 bg-amber-500/10 px-4 text-xs font-medium text-amber-300 transition-colors hover:bg-amber-500/[0.16] disabled:cursor-not-allowed disabled:opacity-40"
+              className="press-feedback flex h-10 w-full items-center justify-center gap-2 border border-violet-500/30 bg-violet-500/10 px-4 text-xs font-medium text-violet-300 transition-colors hover:bg-violet-500/[0.16] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus size={15} />
               Crear registro local

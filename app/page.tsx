@@ -84,7 +84,7 @@ export default function HomePage() {
         <section aria-labelledby="quick-actions-title">
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mono mb-2 text-[10px] tracking-[0.22em] text-amber-400">
+              <p className="mono mb-2 text-[10px] tracking-[0.22em] text-violet-300">
                 WORKSPACE / 01
               </p>
               <h2 id="quick-actions-title" className="type-section-title text-xl sm:text-2xl">
@@ -108,7 +108,7 @@ export default function HomePage() {
                   <span
                     className={`grid size-11 place-items-center border ${
                       accent
-                        ? "border-amber-400/25 bg-amber-400/10 text-amber-300"
+                        ? "border-violet-300/25 bg-violet-400/10 text-violet-200"
                         : "border-white/10 bg-white/[0.035] text-zinc-400"
                     }`}
                   >
@@ -121,7 +121,7 @@ export default function HomePage() {
                     <h3 className="text-sm font-medium text-zinc-100">{label}</h3>
                     <ArrowUpRight
                       size={16}
-                      className="shrink-0 text-zinc-600 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber-300"
+                      className="shrink-0 text-zinc-600 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-violet-200"
                     />
                   </div>
                   <p className="mono mt-2 text-[10px] tracking-wide text-zinc-500">{detail}</p>
@@ -134,7 +134,7 @@ export default function HomePage() {
         <section aria-labelledby="modules-title" className="mt-16">
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mono mb-2 text-[10px] tracking-[0.22em] text-amber-400">
+              <p className="mono mb-2 text-[10px] tracking-[0.22em] text-violet-300">
                 SYSTEM / 02
               </p>
               <h2 id="modules-title" className="type-section-title text-xl sm:text-2xl">
@@ -155,13 +155,13 @@ export default function HomePage() {
                 className="group min-h-[168px] p-5"
               >
                 <div className="flex items-center justify-between">
-                  <Icon size={19} strokeWidth={1.6} className="text-zinc-400 transition-colors group-hover:text-amber-300" />
+                  <Icon size={19} strokeWidth={1.6} className="text-zinc-400 transition-colors group-hover:text-violet-200" />
                   <span className="mono text-[9px] tracking-wider text-zinc-600">{index}</span>
                 </div>
                 <div className="mt-auto pt-8">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-sm font-medium text-zinc-100">{label}</h3>
-                    <ArrowUpRight size={15} className="shrink-0 text-zinc-600 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber-300" />
+                    <ArrowUpRight size={15} className="shrink-0 text-zinc-600 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-violet-200" />
                   </div>
                   <p className="mt-2 text-xs leading-5 text-zinc-500">{description}</p>
                 </div>
