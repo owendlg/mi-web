@@ -1,6 +1,6 @@
 # Current Task
 
-**Status:** In progress — corrective implementation required  
+**Status:** Ready for Claude Code to start — no implementation branch or PR detected yet  
 **Owner:** Claude Code (implementation); ChatGPT (architecture/review)  
 **Branch:** Create `feature/neural-core-library-adoption` from the latest `main`  
 **PR:** Open a new PR after implementation; do not merge  
@@ -44,5 +44,5 @@ Revise the merged Neural Core hero so the implementation follows the mandatory l
 ## Handoff state
 
 - **Last updated by:** ChatGPT
-- **Last update:** 2026-12-12 — repository-wide library-first policy added to main; PR #18 was already merged, so this is a new corrective task.
-- **Next action:** Claude Code starts from latest main, implements actual library/template reuse, and opens a new PR for review.
+- **Last update:** 2026-12-12 — repository-wide library-first policy and corrective handoff are committed to main. GitHub check found no `feature/neural-core-library-adoption` branch and no open PR yet.
+- **Next action:** Start a Claude Code session connected to `owendlg/mi-web`, ask it to read the latest `AGENTS.md`, `CLAUDE.md`, `LIBRARY_FIRST_POLICY.md`, and `collaboration/CURRENT_TASK.md`, then implement on the specified feature branch and open a PR. ChatGPT reviews; Owen decides whether to merge.
