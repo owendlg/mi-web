@@ -4,7 +4,7 @@
 **Owner:** ChatGPT (implementation/review); Owen (merge decision)  
 **Branch:** `feature/chatgpt-neural-core-motion-reactbits`  
 **Base:** `main`  
-**PR:** Do not open until a real code integration and checks are complete  
+**PR:** #19 — open, unmerged; CI/device verification pending  
 **Priority:** High
 
 ## Objective
@@ -44,7 +44,7 @@ Improve the merged Neural Core hero with actual reuse of a suitable established 
 - [ ] Rejected alternatives and concrete reasons recorded.
 - [ ] Typecheck, lint, build, accessibility/reduced-motion, responsive behavior reported with actual outcomes.
 - [ ] Preview checked if available.
-- [ ] PR opened and left unmerged.
+- [x] PR #19 opened and left unmerged.
 
 ## Handoff
 
