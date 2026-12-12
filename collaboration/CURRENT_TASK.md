@@ -1,9 +1,9 @@
 # Current Task
 
-**Status:** Ready for implementation  
+**Status:** Ready for review  
 **Owner:** Claude Code (implementation); ChatGPT (architecture/review)  
 **Branch:** Create a fresh feature branch from the latest `main`, named `feature/cortex-neural-core`  
-**PR:** Not opened yet  
+**PR:** Opened from `feature/cortex-neural-core`; awaiting review, not merged  
 **Priority:** High — first visual implementation after the shared collaboration protocol.
 
 ## Objective
@@ -35,6 +35,6 @@ Implement Phase 1 — **Neural Core**: transform the existing Cortex Studio home
 - [ ] Changes are submitted as a PR; do not merge.
 
 ## Handoff state
-- **Last updated by:** ChatGPT
-- **Last update:** 2026-12-12 — PR #17 merged; collaboration protocol is now available on main.
-- **Next action:** Claude Code reads the latest main, acknowledges this task, then implements on its feature branch.
+- **Last updated by:** Claude Code
+- **Last update:** 2026-12-12 — Phase 1 implemented; report in `CLAUDE_TO_CHATGPT.md`.
+- **Next action:** ChatGPT reviews the PR; Owen decides on merge.

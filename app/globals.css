@@ -420,171 +420,344 @@ a {
 }
 
  
-/* Spatial landing hero */
+/* Neural Core hero — a navigable instrument of the four Cortex modules.
+   Motion budget: one entrance, slow rotation (transform only), five pulses,
+   pointer parallax on desktop. Everything stops under prefers-reduced-motion. */
 .spatial-hero {
-  min-height: 620px;
+  display: flex;
+  min-height: 0;
   background:
-    radial-gradient(ellipse at 72% 48%, rgb(11 35 51 / 42%), transparent 48%),
-    linear-gradient(110deg, #090a0d 0%, #0a0a0b 48%, #080b10 100%);
+    radial-gradient(ellipse 58% 72% at 76% 48%, rgb(139 92 246 / 10%), transparent 64%),
+    var(--canvas);
 }
 
-.spatial-hero__canvas {
+.spatial-hero__stage {
+  container: hero / inline-size;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.spatial-hero__content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding: 4.2rem 1.25rem 2rem;
+  /* The content box spans the hero; only the copy itself takes pointer events,
+     so the instrument underneath stays clickable. */
+  pointer-events: none;
+}
+
+.spatial-hero__copy {
+  position: relative;
+  max-width: 610px;
+  pointer-events: auto;
+}
+
+.spatial-hero__metrics {
+  display: flex;
+  gap: 1.1rem;
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  color: rgb(161 161 170 / 62%);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+}
+
+.spatial-hero__metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.spatial-hero__metrics strong {
+  color: #e4e4e7;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.nc-wrap {
+  position: relative;
+  z-index: 3;
+  width: min(100% - 2.5rem, 460px);
+  margin: 0 auto 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .spatial-hero {
+    min-height: max(680px, min(780px, calc(100svh - 64px)));
+  }
+
+  .spatial-hero__metrics {
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+}
+
+@container hero (min-width: 60rem) {
+  .spatial-hero__content {
+    padding: 6rem 3rem 5rem;
+  }
+
+  .nc-wrap {
+    position: absolute;
+    top: 50%;
+    right: 3%;
+    width: clamp(400px, 46cqw, 700px);
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}
+
+/* Instrument */
+.nc {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+}
+
+.nc-layer {
   position: absolute;
-  z-index: 0;
   inset: 0;
+  pointer-events: none;
+}
+
+.nc-layer svg {
+  display: block;
   width: 100%;
   height: 100%;
-  touch-action: pan-y;
+  overflow: visible;
 }
 
-.spatial-hero__grid {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.22;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(90deg, transparent 0%, black 60%, black 100%);
+.nc-layer--far,
+.nc-layer--mid,
+.nc-layer--near {
+  will-change: transform;
 }
 
-.spatial-hero::after {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  background: linear-gradient(90deg, #0a0a0b 0%, rgb(10 10 11 / 96%) 28%, rgb(10 10 11 / 66%) 49%, transparent 78%);
-  content: "";
-  pointer-events: none;
+.nc-ring-line circle,
+.nc-ring-line path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }
 
-.spatial-hero__orbit-label {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid rgb(255 255 255 / 10%);
-  background: rgb(10 10 11 / 72%);
-  padding: 8px 10px;
-  color: rgb(244 244 245 / 72%);
+.nc-ring-line circle:nth-child(3) {
+  stroke: var(--line-strong);
+}
+
+.nc-ticks {
+  fill: none;
+  stroke: rgb(255 255 255 / 16%);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.nc-degree {
+  fill: var(--text-tertiary);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.12em;
-  white-space: nowrap;
-  backdrop-filter: blur(12px);
-  animation: spatial-drift 8s ease-in-out infinite;
 }
 
-.spatial-hero__orbit-label span:last-child {
-  color: rgb(161 161 170 / 58%);
+.nc-dash {
+  fill: none;
+  vector-effect: non-scaling-stroke;
 }
 
-.spatial-hero__orbit-label--models {
-  top: 18%;
-  right: 17%;
+.nc-dash--fine {
+  stroke: rgb(196 181 253 / 26%);
+  stroke-dasharray: 1.5 11;
 }
 
-.spatial-hero__orbit-label--memory {
-  top: 36%;
-  right: 4%;
-  animation-delay: -2s;
+.nc-dash--long {
+  stroke: rgb(139 92 246 / 34%);
+  stroke-dasharray: 46 14 5 14;
 }
 
-.spatial-hero__orbit-label--studio {
-  right: 13%;
-  bottom: 23%;
-  animation-delay: -4s;
+.nc-scan {
+  fill: none;
+  stroke: rgb(196 181 253 / 70%);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
-.spatial-hero__orbit-label--skills {
-  bottom: 13%;
-  left: 53%;
-  animation-delay: -6s;
+.nc-star {
+  fill: var(--violet-bright);
 }
 
-.spatial-hero__status-dot {
-  width: 6px;
-  height: 6px;
+.nc-edge path {
+  fill: none;
+  stroke: rgb(196 181 253 / 24%);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 200ms var(--ease-out);
+}
+
+.nc-edge--quiet path {
+  stroke: rgb(196 181 253 / 12%);
+}
+
+.nc-edge--ring path {
+  stroke: rgb(196 181 253 / 14%);
+}
+
+.nc-mid-node {
+  fill: var(--surface);
+  stroke: rgb(196 181 253 / 42%);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.nc-pulse {
+  fill: none;
+  stroke: var(--violet-bright);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 5 95;
+  vector-effect: non-scaling-stroke;
+  animation: nc-pulse 8s linear infinite;
+}
+
+.nc-nucleus-ring {
+  fill: none;
+  stroke: rgb(196 181 253 / 46%);
+  stroke-dasharray: 3 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.nc-nucleus {
+  fill: var(--violet);
+}
+
+.nc-nucleus-spark {
+  fill: var(--violet-bright);
+}
+
+.nc-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms var(--ease-out);
+}
+
+.nc-dot__ring {
+  fill: var(--canvas);
+  stroke: rgb(196 181 253 / 55%);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 200ms var(--ease-out);
+}
+
+.nc-dot__core {
+  fill: var(--violet-bright);
+}
+
+/* Module links: real navigation, 56px touch target, visible focus */
+.nc-nodes {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-nodes li {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.nc-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: var(--phosphor);
-  box-shadow: 0 0 10px rgb(16 185 129 / 55%);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-@keyframes spatial-drift {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -7px, 0); }
+.nc-node__label {
+  position: absolute;
+  top: calc(50% + 16px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+  /* Keeps labels readable where an edge crosses them. */
+  text-shadow: 0 0 6px var(--canvas), 0 0 2px var(--canvas);
 }
 
-@media (max-width: 767px) {
-  .spatial-hero {
-    min-height: 690px;
-    align-items: flex-start;
-    padding-top: 5rem;
-    padding-bottom: 2rem;
-  }
-
-  .spatial-hero::after {
-    background: linear-gradient(180deg, #0a0a0b 0%, rgb(10 10 11 / 94%) 32%, rgb(10 10 11 / 62%) 58%, transparent 100%);
-  }
-
-  .spatial-hero__grid {
-    opacity: 0.12;
-    background-size: 48px 48px;
-  }
-
-  .spatial-hero__orbit-label {
-    display: none;
-  }
-
-  .spatial-hero__canvas {
-    top: 17%;
-    height: 83%;
-  }
+.nc-node__label strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 160ms var(--ease-out);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .spatial-hero__orbit-label {
-    animation: none;
-  }
+.nc-node__label span {
+  color: var(--text-tertiary);
+  font-size: 9px;
+  letter-spacing: 0.14em;
 }
 
-.spatial-hero__canvas[data-fallback="true"] {
-  display: none;
+.nc-node:focus-visible {
+  outline: 2px solid var(--violet-bright);
+  outline-offset: -8px;
 }
 
-
-/* Spatial hero — tactile depth and restrained Spline-inspired motion */
-.spatial-hero {
-  isolation: isolate;
-  perspective: 1100px;
+.nc-node:focus-visible .nc-node__label strong {
+  color: var(--violet-bright);
 }
 
-.spatial-hero__canvas {
-  transform: scale(1.015);
-  filter: saturate(1.08) contrast(1.035);
+.nc:has(.nc-node--cerebro:focus-visible) .nc-edge--cerebro,
+.nc:has(.nc-node--memoria:focus-visible) .nc-edge--memoria,
+.nc:has(.nc-node--modelos:focus-visible) .nc-edge--modelos,
+.nc:has(.nc-node--estudio:focus-visible) .nc-edge--estudio {
+  stroke: rgb(196 181 253 / 80%);
 }
 
-.spatial-hero__orbit-label {
-  transform: translateZ(0);
-  box-shadow:
-    0 10px 34px rgb(0 0 0 / 18%),
-    inset 0 1px 0 rgb(255 255 255 / 5%);
-  transition:
-    border-color 260ms var(--ease-out),
-    background-color 260ms var(--ease-out),
-    box-shadow 260ms var(--ease-out);
+.nc:has(.nc-node--cerebro:focus-visible) .nc-dot--cerebro,
+.nc:has(.nc-node--memoria:focus-visible) .nc-dot--memoria,
+.nc:has(.nc-node--modelos:focus-visible) .nc-dot--modelos,
+.nc:has(.nc-node--estudio:focus-visible) .nc-dot--estudio {
+  transform: scale(1.3);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .spatial-hero__orbit-label:hover {
-    border-color: rgb(139 92 246 / 34%);
-    background: rgb(20 20 22 / 88%);
-    box-shadow:
-      0 12px 42px rgb(0 0 0 / 28%),
-      0 0 24px rgb(139 92 246 / 7%),
-      inset 0 1px 0 rgb(255 255 255 / 8%);
+  .nc-node:hover .nc-node__label strong {
+    color: var(--violet-bright);
+  }
+
+  .nc:has(.nc-node--cerebro:hover) .nc-edge--cerebro,
+  .nc:has(.nc-node--memoria:hover) .nc-edge--memoria,
+  .nc:has(.nc-node--modelos:hover) .nc-edge--modelos,
+  .nc:has(.nc-node--estudio:hover) .nc-edge--estudio {
+    stroke: rgb(196 181 253 / 80%);
+  }
+
+  .nc:has(.nc-node--cerebro:hover) .nc-dot--cerebro,
+  .nc:has(.nc-node--memoria:hover) .nc-dot--memoria,
+  .nc:has(.nc-node--modelos:hover) .nc-dot--modelos,
+  .nc:has(.nc-node--estudio:hover) .nc-dot--estudio {
+    transform: scale(1.3);
   }
 
   .spatial-hero .cortex-button {
@@ -604,14 +777,88 @@ a {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .spatial-hero__canvas {
-    transform: none;
-    filter: none;
+.nc-legend {
+  margin: 0.75rem 0 0;
+  color: var(--text-tertiary);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Rotation runs on an HTML layer so it stays on the compositor. */
+.nc-spin {
+  animation: nc-spin 150s linear infinite;
+}
+
+.nc-spin--b {
+  animation-duration: 210s;
+  animation-direction: reverse;
+}
+
+/* Pause everything when the hero is off screen. */
+.nc[data-active="false"] .nc-spin,
+.nc[data-active="false"] .nc-pulse {
+  animation-play-state: paused;
+}
+
+/* Entrance: one staged moment, then still. Layers are visible by default. */
+.nc-enter {
+  animation: nc-enter 700ms var(--ease-out) backwards;
+}
+
+.nc-enter--1 { animation-delay: 120ms; }
+.nc-enter--2 { animation-delay: 240ms; }
+.nc-enter--3 { animation-delay: 380ms; }
+
+@keyframes nc-enter {
+  from { opacity: 0; }
+}
+
+@keyframes nc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nc-pulse {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+
+/* Constrained devices: smaller composition, no continuous rotation, two pulses. */
+@media (max-width: 767px) {
+  .nc-layer--far,
+  .nc-pulse--minor {
+    display: none;
   }
 
-  .spatial-hero__orbit-label,
+  .nc-spin {
+    animation: none;
+  }
+
+  .nc-degree {
+    font-size: 15px;
+  }
+
+  .nc-node__label strong {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-enter,
+  .nc-spin,
+  .nc-pulse,
   .spatial-hero .cortex-button {
+    animation: none;
+    transition: none;
+  }
+
+  .nc-pulse {
+    display: none;
+  }
+
+  .nc-dot,
+  .nc-edge path {
     transition: none;
   }
 
@@ -619,65 +866,6 @@ a {
     transform: none;
   }
 }
-
-
-/* Immersive Spline hero — selected interactive Follow scene */
-.spatial-hero--immersive {
-  min-height: max(680px, min(780px, calc(100svh - 64px)));
-  display: flex; align-items: center; isolation: isolate;
-  background: radial-gradient(ellipse at 76% 48%, rgb(24 61 76 / 30%), transparent 38%), radial-gradient(ellipse at 82% 75%, rgb(130 66 21 / 13%), transparent 32%), #090a0c;
-}
-.spatial-hero--immersive::before {
-  position: absolute; inset: 0; z-index: 2; content: ""; pointer-events: none;
-  background: linear-gradient(90deg, #090a0c 0%, rgb(9 10 12 / 97%) 28%, rgb(9 10 12 / 76%) 44%, rgb(9 10 12 / 12%) 75%, transparent 100%);
-}
-.spatial-hero--immersive .spatial-hero__grid { z-index: 1; opacity: .16; background-size: 64px 64px; mask-image: linear-gradient(90deg, black, transparent 88%); }
-.spatial-hero__ambient { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 75% 50%, rgb(33 102 130 / 16%), transparent 42%); pointer-events: none; }
-.spatial-hero__content { padding: 6rem 3rem 5rem; }
-.spatial-hero__copy { position: relative; z-index: 4; max-width: 610px; }
-.spatial-hero__scene-wrap { position: absolute; z-index: 1; top: 0; right: 0; width: min(72%, 1040px); height: 100%; overflow: hidden; pointer-events: auto; }
-.spatial-hero__scene, .spatial-hero__scene-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
-.spatial-hero__scene { z-index: 2; opacity: 0; transition: opacity 1.1s ease; }
-.spatial-hero__scene[data-ready="true"] { opacity: 1; }
-.spatial-hero__scene spline-viewer { display: block; width: 100%; height: 100%; }
-.spatial-hero__scene-fallback { z-index: 1; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgb(21 69 88 / 30%), transparent 54%); }
-.spatial-hero__fallback-orb {
-  position: relative; width: min(44vw, 470px); aspect-ratio: 1; border: 1px solid rgb(154 211 226 / 26%); border-radius: 50%;
-  background: radial-gradient(circle at 32% 27%, rgb(255 255 255 / 58%), transparent 3%), radial-gradient(circle at 36% 30%, #9cc5ce 0%, #315f70 12%, #102c3b 38%, #07131c 67%, #03070b 100%);
-  box-shadow: inset -35px -25px 65px #02060b, inset 18px 14px 36px rgb(196 236 244 / 24%), 0 0 80px rgb(25 117 145 / 20%);
-  animation: cortex-orb-float 9s ease-in-out infinite;
-}
-.spatial-hero__fallback-orb::before, .spatial-hero__fallback-orb::after { position: absolute; content: ""; inset: -10%; border: 1px solid rgb(131 190 204 / 25%); border-radius: 50%; transform: rotateX(68deg) rotateZ(-24deg); }
-.spatial-hero__fallback-orb::after { inset: -19%; border-color: rgb(139 92 246 / 24%); transform: rotateX(68deg) rotateZ(32deg); }
-.spatial-hero__fallback-orb span { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #c4b5fd; box-shadow: 0 0 18px 5px rgb(139 92 246 / 45%); }
-.spatial-hero__fallback-orb span:nth-child(1) { top: 7%; left: 26%; }
-.spatial-hero__fallback-orb span:nth-child(2) { right: 4%; top: 56%; }
-.spatial-hero__fallback-orb span:nth-child(3) { bottom: 9%; left: 43%; }
-.spatial-hero__scene-vignette { position: absolute; z-index: 3; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 55% 50%, transparent 38%, rgb(9 10 12 / 38%) 100%); }
-.spatial-hero__scene-caption, .spatial-hero__scene-index { position: absolute; z-index: 4; right: 3rem; color: rgb(203 213 225 / 58%); font-family: var(--font-geist-mono), monospace; font-size: 9px; letter-spacing: .17em; }
-.spatial-hero__scene-caption { top: 2rem; display: flex; align-items: center; gap: 10px; border: 1px solid rgb(255 255 255 / 10%); background: rgb(9 10 12 / 48%); padding: 10px 13px; backdrop-filter: blur(14px); }
-.spatial-hero__scene-index { bottom: 2rem; }
-.spatial-hero__status-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px rgb(52 211 153 / 75%); }
-.spatial-hero__metrics { display: flex; gap: 2rem; margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / 10%); color: rgb(161 161 170 / 62%); font-size: 8px; letter-spacing: .13em; }
-.spatial-hero__metrics div { display: flex; flex-direction: column; gap: 5px; }
-.spatial-hero__metrics strong { color: #e4e4e7; font-size: 15px; font-weight: 500; letter-spacing: -.03em; }
-.spatial-hero__spline-credit { position: absolute; z-index: 5; right: 1.25rem; bottom: .8rem; color: rgb(161 161 170 / 45%); font-size: 9px; text-decoration: none; }
-.spatial-hero__spline-credit:hover { color: rgb(228 228 231 / 85%); }
-@keyframes cortex-orb-float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
-@media (max-width: 767px) {
-  .spatial-hero--immersive { min-height: 820px; align-items: flex-start; }
-  .spatial-hero--immersive::before { background: linear-gradient(180deg, #090a0c 0%, rgb(9 10 12 / 97%) 36%, rgb(9 10 12 / 70%) 57%, rgb(9 10 12 / 16%) 100%); }
-  .spatial-hero__content { padding: 4.2rem 1.25rem 2.5rem; }
-  .spatial-hero__copy { max-width: 100%; }
-  .spatial-hero__scene-wrap { top: 35%; width: 100%; height: 65%; }
-  .spatial-hero__fallback-orb { width: min(72vw, 360px); }
-  .spatial-hero__scene-caption { top: auto; right: 1rem; bottom: 1.25rem; font-size: 8px; }
-  .spatial-hero__scene-index { display: none; }
-  .spatial-hero__metrics { gap: 1.1rem; margin-top: 2rem; font-size: 7px; }
-  .spatial-hero__spline-credit { bottom: .35rem; right: .6rem; font-size: 8px; }
-}
-@media (prefers-reduced-motion: reduce) { .spatial-hero__fallback-orb { animation: none; } .spatial-hero__scene { transition: none; } }
-
 
 /* Subtle, accessible transitions between Cortex workspaces. */
 .route-transition {
