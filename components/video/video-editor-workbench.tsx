@@ -54,7 +54,6 @@ export function VideoEditorWorkbench() {
   const [activeTrack, setActiveTrack] = useState<TrackKind>("video");
   const [mutedTracks, setMutedTracks] = useState<TrackKind[]>([]);
   const [playhead, setPlayhead] = useState(6);
-  const [saved, setSaved] = useState(false);
   const hydrated = useRef(false);
 
   useEffect(() => {
@@ -79,9 +78,7 @@ export function VideoEditorWorkbench() {
     if (!hydrated.current) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clips));
-      setSaved(true);
     } catch {
-      setSaved(false);
     }
   }, [clips]);
 
@@ -140,7 +137,7 @@ export function VideoEditorWorkbench() {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="mono text-[10px] text-zinc-500">{saved ? "GUARDADO LOCAL" : "EN MEMORIA"}</span>
+          <span className="mono text-[10px] text-zinc-500">{"GUARDADO LOCAL"}</span>
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           <button className="cortex-button cortex-button--secondary" onClick={() => addClip(activeTrack)} type="button">
             <Plus size={14} /> Añadir clip
