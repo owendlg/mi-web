@@ -24,7 +24,7 @@ const navigationSections = [
       { href: "/", label: "Inicio", icon: LayoutDashboard },
       { href: "/chat", label: "Cortex AI", icon: Bot },
       {
-        href: "/video/create",
+        href: "/video",
         label: "Video Studio",
         icon: Film,
         children: [
@@ -39,7 +39,7 @@ const navigationSections = [
     label: "Intelligence",
     items: [
       {
-        href: "/cerebro",
+        href: "/knowledge",
         label: "Knowledge",
         icon: BrainCircuit,
         children: [
