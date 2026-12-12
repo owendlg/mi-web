@@ -27,7 +27,7 @@ export function SpotlightLink({ href, className = "", children }: SpotlightLinkP
       onPointerMove={handlePointerMove}
     >
       <span className={styles.glow} aria-hidden="true" />
-      <span className={styles.content}>{children}</span>
+      <div className={styles.content}>{children}</div>
     </Link>
   );
 }
