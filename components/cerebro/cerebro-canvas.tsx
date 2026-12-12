@@ -118,9 +118,7 @@ export function CerebroCanvas() {
   const [nodes, setNodes, onNodesChange] = useNodesState<CortexNode>([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [nextBlock, setNextBlock] = useState(1);
   const [hydrated, setHydrated] = useState(false);
-  const [storageState, setStorageState] = useState<"saved" | "unavailable">("saved");
   const selectedNode = nodes.find((node) => node.id === selectedId);
   const selectedMeta = selectedNode ? kindMeta[selectedNode.data.kind] : null;
 
@@ -132,11 +130,6 @@ export function CerebroCanvas() {
         if (isSavedGraph(parsed)) {
           setNodes(parsed.nodes);
           setEdges(parsed.edges);
-          const largestId = parsed.nodes.reduce((largest, node) => {
-            const match = node.id.match(/^block-(\d+)$/);
-            return match ? Math.max(largest, Number(match[1])) : largest;
-          }, 0);
-          setNextBlock(largestId + 1);
         } else {
           setNodes(starterNodes);
         }
@@ -144,7 +137,6 @@ export function CerebroCanvas() {
         setNodes(starterNodes);
       }
     } catch {
-      setStorageState("unavailable");
       setNodes(starterNodes);
     } finally {
       setHydrated(true);
@@ -155,13 +147,15 @@ export function CerebroCanvas() {
     if (!hydrated) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ nodes, edges }));
-      setStorageState("saved");
     } catch {
-      setStorageState("unavailable");
     }
   }, [edges, hydrated, nodes]);
 
   const addBlock = () => {
+    const nextBlock = nodes.reduce((largest, node) => {
+      const match = node.id.match(/^block-(\d+)$/);
+      return match ? Math.max(largest, Number(match[1])) : largest;
+    }, 0) + 1;
     const id = `block-${nextBlock}`;
     const newNode: CortexNode = {
       id,
@@ -180,7 +174,6 @@ export function CerebroCanvas() {
       newNode,
     ]);
     setSelectedId(id);
-    setNextBlock((current) => current + 1);
   };
 
   const connectNodes = useCallback(
@@ -223,7 +216,6 @@ export function CerebroCanvas() {
     setNodes(starterNodes);
     setEdges([]);
     setSelectedId(null);
-    setNextBlock(1);
   };
 
   return (
@@ -235,7 +227,7 @@ export function CerebroCanvas() {
               {nodes.length} nodos / {edges.length} conexiones
             </p>
             <p className="mono mt-1 text-[9px] text-zinc-700">
-              {storageState === "saved" ? "ESTADO LOCAL · GUARDADO" : "ALMACENAMIENTO NO DISPONIBLE"}
+              ALMACENAMIENTO LOCAL · ESTE DISPOSITIVO
             </p>
           </div>
           <div className="flex items-center gap-2">
