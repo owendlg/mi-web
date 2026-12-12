@@ -1,48 +1,51 @@
 # Current Task
 
-**Status:** Ready for Claude Code to start — no implementation branch or PR detected yet  
-**Owner:** Claude Code (implementation); ChatGPT (architecture/review)  
-**Branch:** Create `feature/neural-core-library-adoption` from the latest `main`  
-**PR:** Open a new PR after implementation; do not merge  
+**Status:** In progress — source selection completed; implementation still pending  
+**Owner:** ChatGPT (implementation/review); Owen (merge decision)  
+**Branch:** `feature/chatgpt-neural-core-motion-reactbits`  
+**Base:** `main`  
+**PR:** Do not open until a real code integration and checks are complete  
 **Priority:** High
 
 ## Objective
 
-Revise the merged Neural Core hero so the implementation follows the mandatory library-first/template-first policy. The existing SVG/CSS implementation is already on main; this task is to improve it by actually reusing suitable established libraries, components, effects, or templates where they fit—not merely researching them.
+Improve the merged Neural Core hero with actual reuse of a suitable established library/component. The existing hero is a hand-built SVG/CSS network in `components/home/neural-core.tsx`; replace or augment parts only where a reusable resource provides a meaningful improvement.
 
-## Mandatory instructions
+## Repository inspection
 
-- Read `AGENTS.md`, `CLAUDE.md`, and **`LIBRARY_FIRST_POLICY.md`** before coding.
-- The library-first policy is mandatory. Use and adapt suitable existing resources in the actual implementation.
-- Inspect the current merged hero, package manifest/lockfile, existing skills, and the latest main branch before editing.
-- Use actual reusable resources; do not simply mention React Bits, Motion, R3F/Drei, or templates in a report.
-- Do not install packages indiscriminately. Verify compatibility, maintenance, license, accessibility, bundle/runtime cost, and performance.
-- If no appropriate resource can be used, follow the evidence-based exception process in `LIBRARY_FIRST_POLICY.md`; convenience or preference for hand-written code is not a valid reason.
-- Preserve existing user work. Do not force-push, rewrite history, or merge.
+- Next.js App Router, React 19.3.1, TypeScript, pnpm.
+- Existing dependencies include React Flow and Lucide; no Motion, GSAP, or React Three Fiber dependency is currently declared.
+- Lockfile exists: `pnpm-lock.yaml`. Any dependency addition must update it using pnpm.
+- Current hero already has four working module links, deterministic SVG geometry, parallax, intersection-based pause, and reduced-motion handling. Preserve these behaviors.
 
-## Scope
+## Resource evaluation
 
-- Reassess the current Neural Core hero in `components/home/` and its styles.
-- Explore and integrate suitable reusable library/template resources for the visual/animation experience.
-- Keep the violet Neural Space direction and four real module links.
-- Preserve responsive behavior, keyboard/focus access, reduced-motion support, fallback behavior, and honest labeling of illustrative elements.
-- Update `TECH_STACK.md` only for verified dependency decisions.
-- Update collaboration handoff and changelog.
+- **React Bits (free library):** source-first components, four variants, official MIT + Commons Clause license. Components are copied/adapted into the app, not imported as a package.
+- **React Bits Split Text:** the official installation guide says this component uses GSAP. It is a text entrance effect, not a network visualization; adding GSAP solely for a hero title is disproportionate unless part of a broader justified animation plan.
+- **React Bits Center Flow:** visually relevant to Neural Core, but the documented component is under React Bits Pro. Do not use paid/proprietary source.
+- **Motion for React:** potential option for declarative UI animation; add only if the selected implementation uses it materially and update pnpm lockfile.
+- **React Three Fiber/Drei:** do not add unless a real 3D interaction is selected and tested; current hero is 2D SVG and does not justify a WebGL runtime by default.
+
+## Implementation rules
+
+- Read `AGENTS.md`, `CLAUDE.md`, and `LIBRARY_FIRST_POLICY.md`.
+- Use a real free/compatible library resource in code if a suitable one is found.
+- Do not present research or a documentation-only commit as implementation.
+- No paid React Bits Pro source.
+- No package.json-only dependency changes; update `pnpm-lock.yaml` with pnpm.
+- Preserve violet Neural Space identity, the four real links, mobile layout, keyboard/focus, reduced motion, and honest illustrative labeling.
+- Do not merge.
 
 ## Acceptance criteria
 
-- [ ] Library-first policy read and followed.
-- [ ] At least one suitable existing resource is actually integrated/adapted where one exists.
-- [ ] Handoff names exact resources, versions, licenses, and implementation file paths.
-- [ ] Rejected alternatives have concrete reasons; any from-scratch exception has evidence.
-- [ ] No unnecessary overlapping animation/3D engines or unpinned CDN scripts.
-- [ ] Responsive desktop/mobile, keyboard/focus, contrast, reduced motion, and loading fallback checked.
-- [ ] Typecheck, lint, build, and relevant tests reported with exact outcomes.
-- [ ] Preview or screenshots supplied where available.
-- [ ] New PR opened and left unmerged.
+- [ ] Actual reusable library/component source integrated in app code.
+- [ ] Exact upstream component, source URL, version/commit, license, and adapted file paths documented.
+- [ ] Dependency and pnpm lockfile changes verified, if any.
+- [ ] Rejected alternatives and concrete reasons recorded.
+- [ ] Typecheck, lint, build, accessibility/reduced-motion, responsive behavior reported with actual outcomes.
+- [ ] Preview checked if available.
+- [ ] PR opened and left unmerged.
 
-## Handoff state
+## Handoff
 
-- **Last updated by:** ChatGPT
-- **Last update:** 2026-12-12 — repository-wide library-first policy and corrective handoff are committed to main. GitHub check found no `feature/neural-core-library-adoption` branch and no open PR yet.
-- **Next action:** Start a Claude Code session connected to `owendlg/mi-web`, ask it to read the latest `AGENTS.md`, `CLAUDE.md`, `LIBRARY_FIRST_POLICY.md`, and `collaboration/CURRENT_TASK.md`, then implement on the specified feature branch and open a PR. ChatGPT reviews; Owen decides whether to merge.
+A review note exists at `collaboration/REACT_BITS_SOURCE_REVIEW.md`. It records that the initial candidates were not yet integrated. The branch currently contains documentation only and is not ready for a PR. Next action: locate a suitable free React Bits source component with an inspectable implementation and dependency profile, then integrate it; if none is appropriate, complete the policy's evidence-based exception with concrete source/API inspection and prototype results.
