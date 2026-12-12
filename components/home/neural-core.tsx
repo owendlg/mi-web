@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Particles from "@/components/effects/Particles";
 import { useEffect, useRef } from "react";
 
 /*
@@ -221,6 +222,27 @@ export function NeuralCore() {
 
   return (
     <div className="nc-wrap">
+      <div className="nc-particles" aria-hidden="true">
+        <Particles
+          particleCount={92}
+          particleSpread={7}
+          speed={0.035}
+          particleColors={["#8b5cf6", "#c4b5fd", "#ffffff"]}
+          moveParticlesOnHover={false}
+          particleBaseSize={54}
+          sizeRandomness={0.75}
+          disableRotation={false}
+          pixelRatio={1}
+          glow={0.45}
+          twinkle={0.32}
+          connections
+          connectionDistance={82}
+          clickBurst={false}
+          intro={false}
+          opacity={0.58}
+          className="nc-particles__canvas"
+        />
+      </div>
       <div ref={rootRef} className="nc" data-active="true">
         {/* Static scale: rings, ticks, degree marks */}
         <div className="nc-layer nc-enter nc-enter--0" aria-hidden="true">
