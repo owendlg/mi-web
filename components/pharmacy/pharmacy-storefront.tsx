@@ -20,6 +20,7 @@ type Product = {
   icon: typeof HeartPulse;
   tint: string;
   visual: string;
+  keywords: string[];
 };
 
 const products: Product[] = [
