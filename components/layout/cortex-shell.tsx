@@ -44,7 +44,7 @@ export function CortexShell({ children }: Readonly<{ children: React.ReactNode }
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href="tel:+573000000000" className="hidden rounded-full border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-700 sm:inline-flex">
+            <a href="/#servicios" className="hidden rounded-full border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:border-emerald-300 hover:text-emerald-700 sm:inline-flex">
               ¿Necesitas ayuda?
             </a>
             <Link href="/#catalogo" className="inline-flex h-11 items-center gap-2 rounded-full bg-emerald-600 px-4 text-sm font-bold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-emerald-700">
