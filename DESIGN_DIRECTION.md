@@ -1,85 +1,76 @@
-# Cortex Studio — Design Direction
+# FarmaNova — Design Direction
 
-**Status:** Approved working direction; proposals in this document are not claims of implementation.
+**Status:** Approved working direction for the virtual pharmacy storefront. Product data and prices currently shown are illustrative demo content.
 
-## Creative concept: Neural Space
-Cortex Studio is a focused AI workspace presented as a refined technological laboratory. Its visual language combines:
-- Neural systems: nodes, synapses, branching structures, signal pulses, and connected knowledge.
-- Deep space: depth, sparse stars, orbital paths, atmospheric light, and carefully controlled scale.
-- Scientific instruments: precise labels, grids, telemetry, measured spacing, and purposeful controls.
-- Premium productivity: calm surfaces, clear hierarchy, fast navigation, and minimal friction.
+## Creative concept: Care, made simple
 
-The experience should feel intelligent and immersive without becoming a game, a sci-fi dashboard cliché, or a decorative 3D showcase.
+FarmaNova is a welcoming digital pharmacy and wellbeing shop. The experience should combine the clarity of a trusted pharmacy with the ease of a modern ecommerce store.
+
+- Trust: calm surfaces, clear information, transparent next steps.
+- Discovery: categories, useful search, readable product cards.
+- Care: approachable language without unsupported health promises.
+- Commerce: visible cart state and clear pricing, without pretending a real checkout exists.
+- Mobile-first: comfortable touch targets and simple navigation.
 
 ## Visual foundations
 
-### Color
-| Role | Token / value | Use |
+| Role | Value | Use |
 |---|---|---|
-| Canvas | #0A0A0B | Main application background |
-| Surface | #141416 | Panels and elevated work areas |
-| Primary accent | #8B5CF6 | Primary actions, active navigation, key graph signals |
-| Accent highlight | #C4B5FD | Focus, highlights, restrained luminous details |
-| Positive state | #10B981 | Healthy/ready states only |
-| Text | Existing neutral text tokens | Content and hierarchy |
-| Borders | Existing subtle white/neutral tokens | Structure, not decoration |
+| Canvas | #F7FAF8 | Main page background |
+| Surface | #FFFFFF | Navigation, product cards, panels |
+| Soft surface | #F0F8F3 | Hero and category surfaces |
+| Primary | #059669 | Primary actions and brand |
+| Deep green | #064E3B | Dark promotional bands |
+| Text | #0F172A | Headings and product names |
+| Secondary | #475569 | Supporting copy |
+| Borders | Slate/emerald at low opacity | Separation and structure |
 
-Use the existing CSS variables and semantic classes wherever possible. Violet is the primary identity; green communicates state, not a competing brand accent. Do not reintroduce amber as the primary accent.
+Use green as the primary brand accent. Reserve amber, rose, blue, and violet for product illustrations or semantic contexts, not competing brand identities.
 
-### Composition and typography
-- Prefer asymmetry with clear alignment and intentional negative space.
-- Use editorial scale for landing-page messaging; compact, information-dense hierarchy inside workspaces.
-- Reserve monospace typography for telemetry, identifiers, coordinates, timestamps, and technical metadata.
-- Use tabular numerals for values that update or need column alignment.
-- Avoid repetitive card grids when a list, canvas, timeline, or split workspace better represents the task.
-- Avoid generic purple/blue gradient backgrounds, excessive blur, strong bloom, glassmorphism everywhere, and oversized rounded containers.
+## Composition and typography
 
-## Motion language
-Motion should have a named purpose:
-- Orientation: reveal the active workspace or selected region.
-- Causality: show a signal moving across a graph edge when a real state change occurs.
-- Feedback: acknowledge a user action or changed value.
-- Continuity: make a route transition feel coherent without slowing navigation.
-- Exploration: allow subtle pointer response in the landing hero where it does not obstruct content.
+- Lead with a clear value proposition and one primary call to action.
+- Give product imagery/illustration enough space and keep cards easy to scan.
+- Make prices prominent and format COP values consistently.
+- Use short product descriptions and avoid dense paragraphs.
+- Prefer clear sections and useful whitespace over dashboard-like panels.
+- Keep mobile navigation and the cart easy to reach.
 
-Prefer restrained easing, short durations, interruptible transitions, and opacity/transform. Do not animate every component. Avoid perpetual motion in the video editor, memory editing, or dense productivity surfaces. Respect `prefers-reduced-motion`.
+## Interaction principles
 
-## Spatial and neural visualizations
-Candidate treatments, subject to prototyping and performance validation:
-1. Landing hero: a restrained neural/stellar centerpiece with sparse nodes and a few readable connections. The current Spline scene remains until a replacement is validated.
-2. Cerebro: animate a connection only when an actual graph event or user action justifies it; selection can dim unrelated regions without changing graph meaning.
-3. Memoria: explore category clusters as constellations, but preserve conventional search, filters, lists, and keyboard navigation.
-4. Empty states: use small static or low-cost SVG scenes that explain the next action rather than decorative animation.
-5. Telemetry: animate numeric changes only when real values exist; never fabricate tokens, latency, model status, or activity.
+- Search filters the visible catalog.
+- Category controls expose a selected state.
+- Add-to-cart gives clear feedback and updates quantity/subtotal.
+- Quantity controls are keyboard accessible and have meaningful labels.
+- Favorites are clearly local/demo state until persistence is implemented.
+- No fake stock counters, live delivery ETAs, customer reviews, or payment status.
+- Respect `prefers-reduced-motion`; use short transform/opacity transitions only where they clarify feedback.
+
+## Pharmacy and trust requirements
+
+- Label demo products, prices, promotions, and catalog content as illustrative.
+- Avoid unsupported treatment, prevention, or cure claims.
+- Do not list prescription-only or controlled medicines as ordinary purchasable items.
+- Product details and medicine information require professional and regulatory review before production.
+- Do not collect sensitive health information without a reviewed secure design.
+- The storefront must not imply that it provides diagnosis or replaces a pharmacist/clinician.
 
 ## Responsive and accessibility requirements
-- Desktop 3D must not be required to understand or use the page.
-- Mobile uses a lower-cost composition: fewer particles, reduced pixel ratio, simplified or static fallback.
-- Reserve media dimensions to avoid layout shift and lazy-load noncritical scenes.
-- All controls must be keyboard accessible, have visible focus, and have meaningful labels.
-- Color must not be the only indicator of state.
-- Reduced-motion mode must remove nonessential continuous movement and provide an understandable static alternative.
-- Keep text contrast and touch targets usable.
 
-## Reference lessons
-The research report suggests these transferable lessons:
-- Bruno Simon: optimize scene complexity, bake lighting where appropriate, and simplify mobile rendering.
-- Active Theory: learn from workload isolation and purposeful interactions; do not attempt to reproduce a proprietary engine.
-- Immersive Garden: asset compression and staged loading are more valuable than raw visual complexity.
-- Locomotive: smooth transitions can support narrative, but avoid scroll hijacking in a productivity app.
-- 100,000 Stars: spatial clustering and HTML labels can make large datasets explorable.
-- Allen Brain Explorer: isolate and inspect meaningful regions rather than animate everything.
-- Linear: use restrained light, typography, hierarchy, and microinteractions for everyday usability.
-- React Bits / Aceternity: treat components as evaluated building blocks, not a visual system to copy wholesale.
-
-These are design lessons, not claims that Cortex has implemented the techniques.
+- The catalog must work on narrow mobile screens and wide desktops.
+- All actions must work with keyboard, touch, and pointer.
+- Maintain visible focus and adequate contrast.
+- Use semantic headings, labels, and button names.
+- The shopping cart must announce meaningful changes accessibly.
+- Avoid layout shifts and unnecessary motion.
 
 ## Acceptance checklist
-- [ ] The page has a clear purpose and hierarchy before decoration.
-- [ ] The visual treatment follows the current tokens and does not introduce a competing accent.
-- [ ] Motion has a documented user-facing purpose and can be interrupted.
-- [ ] Reduced-motion and mobile fallbacks exist.
-- [ ] 3D/media loads progressively and does not block critical content.
-- [ ] The page remains usable without WebGL, hover, or pointer input.
-- [ ] No fabricated AI status, telemetry, provider behavior, or backend capability is displayed.
-- [ ] The implementation is checked on narrow and wide viewports.
+
+- [ ] A first-time visitor understands the pharmacy purpose immediately.
+- [ ] Search and category filters work.
+- [ ] Cart quantities and subtotal are correct.
+- [ ] Demo status is clear; no real checkout is implied.
+- [ ] Mobile navigation and layout work.
+- [ ] Keyboard focus and contrast are usable.
+- [ ] Product copy has no unsupported medical claims.
+- [ ] Typecheck, lint, build, and relevant tests are reported.

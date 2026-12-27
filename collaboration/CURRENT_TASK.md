@@ -1,51 +1,53 @@
 # Current Task
 
-**Status:** Implementation integrated; awaiting CI and visual verification  
-**Owner:** ChatGPT (implementation/review); Owen (merge decision)  
-**Branch:** `feature/chatgpt-neural-core-motion-reactbits`  
+**Status:** Storefront implementation complete; awaiting CI and preview verification  
+**Owner:** ChatGPT (implementation); Owen (product decisions and merge approval)  
+**Branch:** `feature/farmacia-virtual`  
 **Base:** `main`  
-**PR:** #19 — open, unmerged; CI/device verification pending  
+**PR:** [#20 — Transformar Cortex Studio en farmacia virtual FarmaNova](https://github.com/owendlg/mi-web/pull/20)  
 **Priority:** High
 
 ## Objective
 
-Improve the merged Neural Core hero with actual reuse of a suitable established library/component. The existing hero is a hand-built SVG/CSS network in `components/home/neural-core.tsx`; replace or augment parts only where a reusable resource provides a meaningful improvement.
+Transform the former Cortex Studio repository into a modern virtual pharmacy storefront while preserving the repository and its Git history. Keep `main` untouched and submit the work through an unmerged pull request.
 
-## Repository inspection
+## Implemented scope
 
-- Next.js App Router, React 19.3.1, TypeScript, pnpm.
-- Existing dependencies include React Flow and Lucide; no Motion, GSAP, or React Three Fiber dependency is currently declared.
-- Lockfile exists: `pnpm-lock.yaml`. Any dependency addition must update it using pnpm.
-- Current hero already has four working module links, deterministic SVG geometry, parallax, intersection-based pause, and reduced-motion handling. Preserve these behaviors.
+- Replaced the homepage with a responsive FarmaNova pharmacy storefront.
+- Replaced the Cortex navigation and brand presentation with pharmacy navigation.
+- Updated document metadata, favicon, package name, and pharmacy theme tokens.
+- Added a sample catalog with search and category filters.
+- Added in-memory favorites and an interactive cart with quantity controls and subtotal.
+- Updated agent, design, library-first, and technology documentation to reflect the pharmacy project.
 
-## Resource evaluation
+## Reused resources
 
-- **React Bits (free library):** source-first components, four variants, official MIT + Commons Clause license. Components are copied/adapted into the app, not imported as a package.
-- **React Bits Split Text:** the official installation guide says this component uses GSAP. It is a text entrance effect, not a network visualization; adding GSAP solely for a hero title is disproportionate unless part of a broader justified animation plan.
-- **React Bits Center Flow:** visually relevant to Neural Core, but the documented component is under React Bits Pro. Do not use paid/proprietary source.
-- **Motion for React:** potential option for declarative UI animation; add only if the selected implementation uses it materially and update pnpm lockfile.
-- **React Three Fiber/Drei:** do not add unless a real 3D interaction is selected and tested; current hero is 2D SVG and does not justify a WebGL runtime by default.
+- Next.js App Router 16.5.1 and React 19.3.1.
+- Tailwind CSS 4.3.5 for layout and responsive styling.
+- lucide-react 1.89.0 for icons.
+- sonner 2.0.8 for interaction feedback.
+- Existing project shell/navigation component was adapted rather than introducing another UI framework.
 
-## Implementation rules
+No new runtime dependency was added.
 
-- Read `AGENTS.md`, `CLAUDE.md`, and `LIBRARY_FIRST_POLICY.md`.
-- Use a real free/compatible library resource in code if a suitable one is found.
-- Do not present research or a documentation-only commit as implementation.
-- No paid React Bits Pro source.
-- No package.json-only dependency changes; update `pnpm-lock.yaml` with pnpm.
-- Preserve violet Neural Space identity, the four real links, mobile layout, keyboard/focus, reduced motion, and honest illustrative labeling.
-- Do not merge.
+## Explicit limitations
+
+- Product records and COP prices are illustrative demo data.
+- Cart and favorites exist only in client memory and reset on reload.
+- Checkout, payment, real orders, delivery, inventory, customer accounts, prescription validation, and admin management are not implemented.
+- Before a commercial launch, product information and pharmacy workflows require professional and Colombian regulatory review.
 
 ## Acceptance criteria
 
-- [x] React Bits Particles source integrated in app code at `components/effects/Particles.tsx` with its CSS.
-- [x] Upstream component, source commit, license, and adapted file paths documented in `components/effects/REACT_BITS_ATTRIBUTION.md`.
-- [x] No runtime package dependencies added; React Bits component is copied source with WebGL2 browser API.
-- [ ] Rejected alternatives and concrete reasons recorded.
-- [ ] Typecheck, lint, build, accessibility/reduced-motion, responsive behavior reported with actual outcomes.
-- [ ] Preview checked if available.
-- [x] PR #19 opened and left unmerged.
+- [x] Cortex Studio homepage replaced by pharmacy storefront.
+- [x] Pharmacy branding and navigation applied.
+- [x] Catalog search and category filters implemented.
+- [x] Cart add/remove/quantity/subtotal interactions implemented.
+- [x] Demo limitations disclosed in the UI and documentation.
+- [ ] Typecheck, lint, build and CI outcomes verified.
+- [ ] Preview checked on mobile and desktop.
+- [ ] Owen reviews and explicitly authorizes merge.
 
-## Handoff
+## Next action
 
-React Bits `Particles` is now layered behind the existing SVG Neural Core. It is configured for 92 particles, low speed, violet/lavender palette, subtle connections, no pointer interaction/click bursts, DPR 1, and `paused` when the user prefers reduced motion. Existing SVG network and four real links remain the primary interface and visual fallback if WebGL2 is unavailable. The source itself uses WebGL2; test on real mobile hardware and verify CI before merging.
+Open the PR, inspect CI, resolve any failures, then provide the preview link and ask Owen to review. Do not merge.

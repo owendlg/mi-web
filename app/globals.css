@@ -907,3 +907,27 @@ a {
     animation: none;
   }
 }
+
+
+/* FarmaNova storefront theme */
+:root {
+  --canvas: #f7faf8;
+  --surface-base: #ffffff;
+  --surface: #f1f7f3;
+  --surface-strong: #e8f2eb;
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --violet: #059669;
+  --violet-bright: #10b981;
+  --phosphor: #10b981;
+  color-scheme: light;
+}
+body {
+  background: var(--canvas);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+::selection { background: rgba(16, 185, 129, 0.2); color: #064e3b; }

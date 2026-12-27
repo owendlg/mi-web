@@ -6,7 +6,7 @@
 
 ## 1. Non-negotiable rule
 
-Cortex Studio follows a **library-first and template-first** development approach.
+FarmaNova follows a **library-first and template-first** development approach.
 
 When a suitable, maintained, compatible library, template, component, effect, starter, or skill exists, agents **MUST use and adapt it** instead of recreating the same capability from scratch.
 
@@ -77,15 +77,15 @@ A visual/UI/animation PR is **not ready for review** until its handoff includes:
 
 A PR that skips the library/template reuse requirement or provides only a theoretical evaluation must be revised before merge.
 
-## 6. Cortex-specific design constraints
+## 6. FarmaNova-specific design constraints
 
-Reused resources must be adapted to Cortex Studio's Neural Space identity:
-- Obsidian canvas `#0A0A0B`, surface `#141416`.
-- Electric violet `#8B5CF6`, lavender `#C4B5FD`.
-- Phosphor green `#10B981` only for positive/healthy states.
-- Premium, purposeful, spatial, editorial design; avoid generic SaaS templates and excessive decorative effects.
-- No fake AI activity, fabricated telemetry, or claims of backend functionality that does not exist.
-- Maintain progressive enhancement and accessible fallbacks for costly 3D/animation.
+Reused resources must be adapted to FarmaNova's pharmacy identity:
+- Light canvas `#F7FAF8`, white surface `#FFFFFF`.
+- Emerald primary `#059669`, deep green `#064E3B`.
+- Clear, calm, accessible ecommerce layouts; avoid dark sci-fi styling, clutter, and misleading promotional patterns.
+- No fake stock, live prices, customer reviews, delivery ETAs, or claims of checkout/backend functionality that does not exist.
+- Label sample products and prices as illustrative. Product and medicine information requires professional and regulatory review before commercial use.
+- Protect sensitive health and customer data; never imply medical diagnosis or replace professional advice.
 
 ## 7. Agent responsibility
 

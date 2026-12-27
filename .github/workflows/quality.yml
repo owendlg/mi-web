@@ -1,11 +1,11 @@
-name: Cortex Studio quality checks
+name: FarmaNova quality checks
 
 on:
   pull_request:
     branches: [main]
   push:
     branches:
-      - feature/cortex-spatial-hero
+      - feature/farmacia-virtual
   workflow_dispatch:
 
 permissions:

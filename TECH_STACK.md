@@ -1,62 +1,73 @@
-# Cortex Studio — Technology Decisions
+# FarmaNova — Technology Decisions
 
-**Status:** Working decision record. Re-check package.json and official documentation before implementation; versions and compatibility can change.
+**Status:** Initial pharmacy storefront implementation. Verify package manifest and lockfile before dependency changes.
 
-## Verified project baseline
-As read from the main-branch package.json during this update:
+## Verified baseline
+
 - Next.js 16.5.1 (App Router)
-- React and React DOM 19.3.1
+- React / React DOM 19.3.1
 - TypeScript
 - Tailwind CSS 4.3.5
-- @xyflow/react 13.1.0
 - lucide-react 1.89.0
 - sonner 2.0.8
+- Existing `@xyflow/react` remains from the former Cortex Studio application and is not used by the pharmacy storefront.
 
-Available project scripts:
-- `npm run typecheck`
-- `npm run lint`
-- `npm run build`
+## Current implementation
 
-No direct Motion, GSAP, Three.js, @react-three/fiber, @react-three/drei, or Lenis dependency was present in package.json at the time of this audit. Spline is currently loaded as a custom element through an external unpkg script in the home hero; that is not a pinned package dependency.
-
-## Decisions
-
-| Technology | Status | Intended responsibility | Conditions |
+| Resource | Version / source | Use | Files |
 |---|---|---|---|
-| Motion for React (`motion`) | Evaluate first / preferred for UI motion | Component transitions, gestures, layout and simple scroll-linked effects | Verify current React 19 / Next.js 16 support, bundle impact, reduced-motion behavior, and whether CSS is sufficient first. |
-| Three.js + React Three Fiber + Drei | Evaluate for a dedicated 3D prototype | Neural/stellar scenes and interactive spatial visualization | Keep isolated behind a client-only lazy-loaded boundary; test mobile fallback, bundle size, GPU cost, and package version compatibility. |
-| GSAP | Conditional | Complex, sequenced timelines where Motion/CSS are insufficient | Do not add for ordinary hover, fade, or simple component transitions. Avoid duplicate ownership of the same animated properties. |
-| Spline | Removed from the home hero (replaced by SVG/CSS Neural Core) | Previously an authored 3D hero scene | The unpinned unpkg loader is gone; no external scripts on the hero. Reconsider WebGL only as a pinned, lazy progressive enhancement. |
-| React Bits | Component reference / selective reuse | Backgrounds, text treatments, small interactions | Review each component's source, license, accessibility, dependencies, and performance before copying. |
-| Aceternity UI | Component reference / selective reuse | Occasional visual effects or compositional patterns | Avoid adopting its whole visual language; verify current peer dependencies and license for each component. |
-| Lenis | Defer / generally avoid in the app shell | Specialized editorial scroll experience only | Do not introduce inertia or scroll hijacking into productivity workflows. |
-| Existing CSS / Web Animations API | Prefer when sufficient | Simple transitions and small effects | Lowest dependency cost; retain reduced-motion support and maintainable ownership. |
-| @xyflow/react | Keep | Cerebro graph canvas | Use existing graph capabilities before introducing another graph engine. |
-| lucide-react / sonner | Keep | Icons and notifications | Use existing project components consistently. |
+| Next.js App Router | 16.5.1 | Routing, layout, page composition | `app/*` |
+| Tailwind CSS | 4.3.5 | Responsive layout and styling | `app/globals.css`, pharmacy components |
+| lucide-react | 1.89.0 | Product, navigation, and action icons | `components/pharmacy/pharmacy-storefront.tsx`, shell |
+| sonner | 2.0.8 | Add-to-cart feedback and demo checkout notice | `components/pharmacy/pharmacy-storefront.tsx` |
+| React state/hooks | React 19.3.1 | Search, categories, cart quantities, favorites | `components/pharmacy/pharmacy-storefront.tsx` |
 
-## Dependency selection checklist
-Before adding any dependency:
-1. Confirm the feature cannot be implemented cleanly with existing CSS, React, or installed packages.
-2. Check official docs, release activity, maintenance, security advisories, license, peer dependencies, and React/Next compatibility.
-3. Estimate initial and route-level bundle impact.
-4. Confirm client-only code is isolated and lazy-loaded when appropriate.
-5. Define a static/mobile/reduced-motion fallback.
-6. Prototype the smallest representative interaction and measure it on a real mobile device.
-7. Record the decision and exact installed version in this document and package lockfile.
+No new runtime dependency was introduced for the initial storefront. The UI composes the existing framework, styling system, icon library, and notification library already present in the repository.
 
-## Runtime and performance rules
-- Keep the initial route payload small; defer 3D until after critical content is available.
-- Avoid loading more than one animation engine for the same interaction.
-- Prefer transform and opacity over layout-triggering animation.
-- Avoid unnecessary per-frame React state updates in 3D scenes; use render-loop values/refs appropriately.
-- Cap device pixel ratio and particle count on mobile/constrained devices.
-- Handle WebGL unsupported, context loss, network failure, and reduced-motion cases.
-- Avoid unversioned CDN scripts. External resources must be pinned and reviewed.
-- Do not report performance as optimized without measurement.
+## Product implementation status
 
-## Current priority
-1. Correct agent documentation and keep it synchronized with the actual repository.
-2. Harden the existing Spline hero integration without changing its art direction until its loading/fallback behavior is verified.
-3. Prototype Motion for a small, real interface transition and measure its cost before adoption.
-4. Prototype one small neural/stellar scene using R3F only if the first three steps demonstrate a clear product benefit.
-5. Consider GSAP only for a specific sequence that the selected UI motion approach cannot handle cleanly.
+Implemented in the current branch:
+- Responsive pharmacy landing/storefront.
+- Search across the sample catalog.
+- Category filtering.
+- Product cards and favorites (in-memory only).
+- Shopping cart with quantity changes and subtotal (in-memory only).
+- Responsive navigation and pharmacy branding.
+
+Not implemented:
+- Authentication or customer accounts.
+- Persistent catalog, inventory, prices, or promotions.
+- Real order creation or order history.
+- Payment gateway, checkout, delivery integration, or shipping rates.
+- Prescription validation or regulated medicine workflows.
+- Admin product management or analytics.
+
+All sample product information and COP prices are illustrative. They must be replaced with reviewed commercial data before launch.
+
+## Decisions and next architecture steps
+
+1. Keep the first storefront dependency-light and use the existing installed libraries.
+2. Before a real checkout, select and integrate a supported backend/database and payment provider; review Colombian commerce, pharmacy, privacy, and health requirements.
+3. Design customer accounts and order tracking only after authentication and persistence are selected.
+4. Add a pharmacy admin area with role-based access before exposing catalog management.
+5. Add automated tests for cart calculations, filters, and checkout validation before production.
+
+## Quality checks
+
+Run `npm run typecheck`, `npm run lint`, and `npm run build`. Report actual outcomes and do not describe the preview as production-ready without regulatory and operational review.
+
+## Motion implementation — 2026-12-27
+
+The storefront motion pass applies the repository skills directly:
+
+- `.claude/skills/animate/SKILL.md` and `RECIPES.md`: CSS transitions for hover/press feedback, transform/opacity for entrances, and the drawer's spatial entry.
+- `.claude/skills/choreograph/SKILL.md`: one entrance per visual group; the hero copy and hero visual enter as separate siblings, while the content inside the visual stays still.
+- `.claude/skills/review-animations/SKILL.md`: hover-only movement is gated to fine pointers, interaction durations stay short, and reduced-motion preferences remove continuous movement.
+- Existing Tailwind CSS and CSS Modules are reused; no animation runtime was added because the selected effects are predetermined and CSS-compositor friendly.
+- Existing lucide-react icons and Sonner feedback remain in use.
+
+Implemented in:
+- `components/pharmacy/pharmacy-motion.module.css`
+- `components/pharmacy/pharmacy-storefront.tsx`
+
+Motion includes a restrained hero entrance, gentle floating feature tiles, hover depth on product/service cards, press feedback on primary actions, and a sliding cart drawer. It does not animate high-frequency search/filter updates or force scroll-triggered reveals on functional catalog content.
