@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, BadgeCheck, Bandage, Check, Clock3, Droplets, Heart, HeartPulse, Minus, PackageCheck, Plus, Search, ShieldCheck, ShoppingBag, Sparkles, Sun, Truck, X } from "lucide-react";
+import { ArrowRight, Bandage, Check, Clock3, Droplets, Heart, HeartPulse, Minus, PackageCheck, Plus, Search, ShieldCheck, ShoppingBag, Sparkles, Sun, Truck, X } from "lucide-react";
 import { toast } from "sonner";
 import { CortexShell } from "@/components/layout/cortex-shell";
 
