@@ -23,16 +23,16 @@ type Product = {
 };
 
 const products: Product[] = [
-  { id: 1, name: "Protector solar FPS 50+", detail: "Protección diaria · 50 ml", category: "Dermocosmética", price: 42900, label: "Favorito", icon: Sun, tint: "bg-[#f3e9d9] text-[#9b7044]", visual: "from-[#f8ead6] to-[#ead3b5]" },
-  { id: 2, name: "Kit de primeros auxilios", detail: "Esenciales para el hogar", category: "Botiquín", price: 32900, icon: Bandage, tint: "bg-[#f4e4df] text-[#a65e51]", visual: "from-[#f4e5df] to-[#e8c9c0]" },
-  { id: 3, name: "Gel antibacterial", detail: "Higiene de manos · 250 ml", category: "Cuidado Diario", price: 8900, label: "Esencial", icon: Droplets, tint: "bg-[#dfece9] text-[#477b72]", visual: "from-[#e0eeea] to-[#c2dcd5]" },
-  { id: 4, name: "Multivitamínico diario", detail: "Suplemento · 30 tabletas", category: "Vitaminas", price: 28900, icon: Sparkles, tint: "bg-[#f2e8d8] text-[#a47b3e]", visual: "from-[#f4ead9] to-[#e6d1aa]" },
-  { id: 5, name: "Crema humectante", detail: "Hidratación · 200 ml", category: "Dermocosmética", price: 21900, icon: Leaf, tint: "bg-[#e3eadf] text-[#63815b]", visual: "from-[#e7eddf] to-[#cdd9c2]" },
-  { id: 6, name: "Termómetro digital", detail: "Uso doméstico", category: "Botiquín", price: 24900, icon: HeartPulse, tint: "bg-[#e2e9ef] text-[#54738a]", visual: "from-[#e5edf2] to-[#cbd9e3]" },
+  { id: 1, name: "Protector solar FPS 50+", detail: "Protección diaria · 50 ml", category: "Dermocosmética", price: 42900, label: "Favorito", icon: Sun, tint: "bg-[#f3e9d9] text-[#9b7044]", visual: "from-[#f8ead6] to-[#ead3b5]", keywords: ["protección solar", "rostro", "piel", "sol"] },
+  { id: 2, name: "Kit de primeros auxilios", detail: "Esenciales para el hogar", category: "Botiquín", price: 32900, icon: Bandage, tint: "bg-[#f4e4df] text-[#a65e51]", visual: "from-[#f4e5df] to-[#e8c9c0]", keywords: ["primeros auxilios", "curaciones", "emergencia doméstica"] },
+  { id: 3, name: "Gel antibacterial", detail: "Higiene de manos · 250 ml", category: "Cuidado Diario", price: 8900, label: "Esencial", icon: Droplets, tint: "bg-[#dfece9] text-[#477b72]", visual: "from-[#e0eeea] to-[#c2dcd5]", keywords: ["higiene de manos", "limpieza", "manos"] },
+  { id: 4, name: "Multivitamínico diario", detail: "Suplemento · 30 tabletas", category: "Vitaminas", price: 28900, icon: Sparkles, tint: "bg-[#f2e8d8] text-[#a47b3e]", visual: "from-[#f4ead9] to-[#e6d1aa]", keywords: ["vitaminas", "suplemento", "bienestar"] },
+  { id: 5, name: "Crema humectante", detail: "Hidratación · 200 ml", category: "Dermocosmética", price: 21900, icon: Leaf, tint: "bg-[#e3eadf] text-[#63815b]", visual: "from-[#e7eddf] to-[#cdd9c2]", keywords: ["piel seca", "hidratación", "piel", "humectación"] },
+  { id: 6, name: "Termómetro digital", detail: "Uso doméstico", category: "Botiquín", price: 24900, icon: HeartPulse, tint: "bg-[#e2e9ef] text-[#54738a]", visual: "from-[#e5edf2] to-[#cbd9e3]", keywords: ["temperatura", "fiebre", "medición"] },
 ];
 
 const categories = ["Todos", "Cuidado Diario", "Dermocosmética", "Vitaminas", "Botiquín"];
-const suggestions = ["Protector solar", "Hidratación", "Botiquín", "Vitaminas"];
+const suggestions = ["Piel seca", "Protección solar", "Higiene de manos", "Botiquín"];
 const money = (value: number) => new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(value);
 const reveal = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0 } };
 
@@ -47,7 +47,7 @@ export function PharmacyStorefront() {
 
   const filtered = useMemo(() => products.filter((product) => {
     const matchesCategory = category === "Todos" || product.category === category;
-    const matchesQuery = `${product.name} ${product.detail} ${product.category}`.toLowerCase().includes(query.trim().toLowerCase());
+    const searchable = `${product.name} ${product.detail} ${product.category} ${product.keywords.join(" ")}`.toLowerCase();\n    const matchesQuery = searchable.includes(query.trim().toLowerCase());
     return matchesCategory && matchesQuery;
   }), [category, query]);
 
@@ -147,7 +147,7 @@ export function PharmacyStorefront() {
 
               <div className="relative mb-5">
                 <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-[#789087]" size={19} />
-                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="¿Qué estás buscando hoy?" aria-label="Buscar productos por nombre o categoría" className="h-[62px] w-full rounded-2xl border border-[#dfe4dc] bg-white pl-14 pr-5 text-sm text-[#173a36] shadow-[0_10px_30px_-25px_rgba(23,58,54,.35)] outline-none transition placeholder:text-[#9aa69f] focus:border-[#79988b] focus:ring-4 focus:ring-[#79988b]/10" />
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Busca productos, categorías o necesidades cotidianas..." aria-label="Buscar productos por nombre o categoría" className="h-[62px] w-full rounded-2xl border border-[#dfe4dc] bg-white pl-14 pr-5 text-sm text-[#173a36] shadow-[0_10px_30px_-25px_rgba(23,58,54,.35)] outline-none transition placeholder:text-[#9aa69f] focus:border-[#79988b] focus:ring-4 focus:ring-[#79988b]/10" />
                 {query && <button type="button" onClick={() => setQuery("")} className="absolute right-4 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-[#7b8e85] hover:bg-[#eef1eb]" aria-label="Limpiar búsqueda"><X size={16} /></button>}
               </div>
               <div className="mb-12 flex flex-wrap items-center gap-2">
