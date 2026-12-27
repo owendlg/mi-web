@@ -128,7 +128,7 @@ export function PharmacyStorefront() {
                 <p className="mt-1 min-h-10 text-xs leading-5 text-slate-500">{product.description}</p>
                 <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
                   <div><p className="text-lg font-black tracking-tight text-slate-900">{money(product.price)}</p>{product.oldPrice && <p className="text-[11px] text-slate-400 line-through">{money(product.oldPrice)}</p>}</div>
-                  <button type="button" onClick={() => addToCart(product)} className="inline-flex h-10 items-center gap-2 rounded-full bg-slate-950 px-4 text-xs font-bold text-white transition hover:bg-emerald-700"><Plus size={15} /> Agregar</button>
+                  <button type="button" onClick={() => addToCart(product)} className={`inline-flex h-10 items-center gap-2 rounded-full bg-slate-950 px-4 text-xs font-bold text-white ${motion.motionPress} hover:bg-emerald-700`}><Plus size={15} /> Agregar</button>
                 </div>
               </div>
             </article>;
@@ -152,7 +152,7 @@ export function PharmacyStorefront() {
         </div>
       </section>
 
-      <button type="button" onClick={() => setCartOpen(true)} className="fixed bottom-5 right-5 z-40 inline-flex h-14 items-center gap-3 rounded-full bg-emerald-600 px-5 text-sm font-extrabold text-white shadow-2xl shadow-emerald-950/25 transition hover:-translate-y-1 hover:bg-emerald-700" aria-label={`Abrir carrito, ${cartCount} productos`}>
+      <button type="button" onClick={() => setCartOpen(true)} className={`fixed bottom-5 right-5 z-40 inline-flex h-14 items-center gap-3 rounded-full bg-emerald-600 px-5 text-sm font-extrabold text-white shadow-2xl shadow-emerald-950/25 ${motion.motionPress} hover:-translate-y-1 hover:bg-emerald-700`} aria-label={`Abrir carrito, ${cartCount} productos`}>
         <span className="relative"><ShoppingBag size={20}/>{cartCount > 0 && <span className="absolute -right-2 -top-2 grid size-5 place-items-center rounded-full bg-white text-[10px] font-black text-emerald-700">{cartCount}</span>}</span> Mi carrito <span className="hidden sm:inline">· {money(total)}</span>
       </button>
 
