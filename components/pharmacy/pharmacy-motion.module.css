@@ -1,0 +1,144 @@
+/* Motion system for the FarmaNova storefront.
+   Adapted from .claude/skills/animate/RECIPES.md and choreograph/SKILL.md.
+   Purpose: first-visit delight, spatial depth, and clear drawer state changes. */
+
+.pharmacyHeroCopy {
+  animation: pharmacy-enter 620ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.pharmacyEyebrow {
+  animation: pharmacy-enter 520ms cubic-bezier(0.23, 1, 0.32, 1) 70ms both;
+}
+
+.pharmacyHeroVisual {
+  animation: pharmacy-enter 760ms cubic-bezier(0.23, 1, 0.32, 1) 100ms both;
+  perspective: 1000px;
+}
+
+.pharmacyHeroPanel {
+  transform: rotateY(-3deg) rotateX(1deg);
+  transform-origin: center;
+  transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.pharmacyTile {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.pharmacyTileOne { animation: pharmacy-float 7s ease-in-out 900ms infinite; }
+.pharmacyTileTwo { animation: pharmacy-float 8s ease-in-out 1.2s infinite reverse; }
+.pharmacyTileThree { animation: pharmacy-float 7.5s ease-in-out 1.4s infinite; }
+.pharmacyTileFour { animation: pharmacy-float 8.5s ease-in-out 1.7s infinite reverse; }
+
+.pharmacyTrustStrip {
+  animation: pharmacy-enter 560ms cubic-bezier(0.23, 1, 0.32, 1) 180ms both;
+}
+
+.productCard {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1), border-color 220ms ease;
+}
+
+.productVisual {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.serviceCard {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.motionPress {
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.motionPress:active {
+  transform: scale(0.97);
+}
+
+.cartBackdrop {
+  animation: pharmacy-backdrop-in 220ms ease-out both;
+}
+
+.cartDrawer {
+  animation: pharmacy-drawer-in 360ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@starting-style {
+  .cartDrawer {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes pharmacy-enter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes pharmacy-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+@keyframes pharmacy-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pharmacy-drawer-in {
+  from { opacity: 0.85; transform: translate3d(28px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pharmacyHeroVisual:hover .pharmacyHeroPanel {
+    transform: rotateY(0) rotateX(0) translateY(-3px);
+    box-shadow: 0 42px 100px -38px rgba(6, 78, 59, 0.36);
+  }
+
+  .pharmacyTile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -22px rgba(6, 78, 59, 0.28);
+  }
+
+  .productCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 48px -30px rgba(6, 78, 59, 0.34);
+  }
+
+  .productCard:hover .productVisual {
+    transform: scale(1.055) rotate(-2deg);
+  }
+
+  .serviceCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px -28px rgba(6, 78, 59, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pharmacyHeroCopy,
+  .pharmacyEyebrow,
+  .pharmacyHeroVisual,
+  .pharmacyTrustStrip,
+  .pharmacyTileOne,
+  .pharmacyTileTwo,
+  .pharmacyTileThree,
+  .pharmacyTileFour,
+  .cartBackdrop,
+  .cartDrawer {
+    animation: none;
+  }
+
+  .pharmacyHeroPanel,
+  .pharmacyTile,
+  .productCard,
+  .productVisual,
+  .serviceCard,
+  .motionPress {
+    transition-duration: 120ms;
+  }
+
+  .pharmacyHeroPanel {
+    transform: none;
+  }
+}
