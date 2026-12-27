@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import motion from "./pharmacy-motion.module.css";
 import { ArrowRight, Bandage, Clock3, Droplets, Heart, HeartPulse, Minus, PackageCheck, Plus, Search, ShieldCheck, ShoppingBag, Sparkles, Sun, Truck, X } from "lucide-react";
