@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #0a0a0b;
-  --surface-base: #101012;
-  --surface: #141416;
-  --surface-strong: #1a1a1d;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --text: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-tertiary: #91919b;
-  --violet: #8b5cf6;
-  --violet-bright: #c4b5fd;
-  --phosphor: #10b981;
+  --canvas: #faf9f6;
+  --surface-base: #f3f3ed;
+  --surface: #ffffff;
+  --surface-strong: #e9eee7;
+  --line: rgba(23, 58, 54, 0.09);
+  --line-strong: rgba(23, 58, 54, 0.16);
+  --text: #173a36;
+  --text-secondary: #64756f;
+  --text-tertiary: #89958d;
+  --violet: #244b42;
+  --violet-bright: #789187;
+  --phosphor: #55796e;
   --danger: #f87171;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --font-geist: "Geist", "Inter", "Segoe UI", sans-serif;
@@ -47,7 +47,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
@@ -91,7 +91,7 @@ a {
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.24);
+  background: rgba(85, 121, 110, 0.2);
   color: var(--text);
 }
 
