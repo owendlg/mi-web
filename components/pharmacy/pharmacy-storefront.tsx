@@ -68,7 +68,7 @@ export function PharmacyStorefront() {
         <div className="pointer-events-none absolute -bottom-52 left-[30%] size-[420px] rounded-full bg-teal-100/70 blur-3xl" />
         <div className="relative mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-24">
           <div className={`max-w-2xl ${motion.pharmacyHeroCopy}`}>
-            <span className={`inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.13em] text-emerald-800 ${motion.pharmacyEyebrow}`}><span className="size-1.5 rounded-full bg-emerald-500" /> Tu farmacia de confianza</span>
+            <span className={`inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.13em] text-emerald-800`}><span className="size-1.5 rounded-full bg-emerald-500" /> Tu farmacia de confianza</span>
             <h1 className="mt-6 text-balance text-5xl font-black leading-[1.02] tracking-[-0.055em] text-slate-950 sm:text-6xl lg:text-[4.5rem]">Cuidarte bien, <span className="text-emerald-600">se siente bien.</span></h1>
             <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">Encuentra productos de farmacia, cuidado personal y bienestar en un solo lugar. Lo que necesitas para sentirte bien, más cerca de ti.</p>
             <div className="mt-8 flex flex-wrap gap-3">
