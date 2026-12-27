@@ -4,7 +4,7 @@
 **Owner:** ChatGPT (implementation); Owen (product decisions and merge approval)  
 **Branch:** `feature/farmacia-virtual`  
 **Base:** `main`  
-**PR:** Pending creation  
+**PR:** [#20 — Transformar Cortex Studio en farmacia virtual FarmaNova](https://github.com/owendlg/mi-web/pull/20)  
 **Priority:** High
 
 ## Objective
