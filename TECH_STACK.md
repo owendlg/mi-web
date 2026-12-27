@@ -55,3 +55,19 @@ All sample product information and COP prices are illustrative. They must be rep
 ## Quality checks
 
 Run `npm run typecheck`, `npm run lint`, and `npm run build`. Report actual outcomes and do not describe the preview as production-ready without regulatory and operational review.
+
+## Motion implementation — 2026-12-27
+
+The storefront motion pass applies the repository skills directly:
+
+- `.claude/skills/animate/SKILL.md` and `RECIPES.md`: CSS transitions for hover/press feedback, transform/opacity for entrances, and the drawer's spatial entry.
+- `.claude/skills/choreograph/SKILL.md`: one entrance per visual group; the hero copy and hero visual enter as separate siblings, while the content inside the visual stays still.
+- `.claude/skills/review-animations/SKILL.md`: hover-only movement is gated to fine pointers, interaction durations stay short, and reduced-motion preferences remove continuous movement.
+- Existing Tailwind CSS and CSS Modules are reused; no animation runtime was added because the selected effects are predetermined and CSS-compositor friendly.
+- Existing lucide-react icons and Sonner feedback remain in use.
+
+Implemented in:
+- `components/pharmacy/pharmacy-motion.module.css`
+- `components/pharmacy/pharmacy-storefront.tsx`
+
+Motion includes a restrained hero entrance, gentle floating feature tiles, hover depth on product/service cards, press feedback on primary actions, and a sliding cart drawer. It does not animate high-frequency search/filter updates or force scroll-triggered reveals on functional catalog content.
