@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type MouseEvent } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Bandage, Check, ChevronDown, Clock3,
+  ArrowRight, ArrowUpRight, Bandage, Check, Clock3,
   Droplets, FileText, Heart, HeartPulse, Leaf, Minus, PackageCheck, Plus,
   Search, ShieldCheck, ShoppingBag, Sparkles, Sun, Truck, UploadCloud, X,
 } from "lucide-react";
@@ -174,7 +174,7 @@ export function PharmacyStorefront() {
                       return <motion.article key={product.id} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: .2, ease: [.23, 1, .32, 1] }} className="group overflow-hidden rounded-[1.5rem] border border-[#e4e7df] bg-white">
                         <div className={`relative flex h-[220px] items-center justify-center overflow-hidden bg-gradient-to-br ${product.visual}`}>
                           <div className="absolute -right-8 -top-12 size-52 rounded-full border border-white/50" /><div className="absolute -right-1 -top-5 size-36 rounded-full border border-white/40" />
-                          <motion.div whileHover={{ y: -5, rotate: -2 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className="relative grid size-32 place-items-center rounded-[2rem] border border-white/70 bg-white/65 shadow-[0_24px_40px_-28px_rgba(40,65,53,.45)] backdrop-blur"><Icon size={54} strokeWidth={1.15} className={product.tint.split(" ").at(-1)} /></motion.div>
+                          <motion.div whileHover={{ y: -5, rotate: -2 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className="relative grid size-32 place-items-center rounded-[2rem] border border-white/70 bg-white/65 shadow-[0_24px_40px_-28px_rgba(40,65,53,.45)] backdrop-blur"><Icon size={54} strokeWidth={1.15} className={product.tint} /></motion.div>
                           {product.label && <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.13em] text-[#547166] backdrop-blur">{product.label}</span>}
                           <button type="button" onClick={() => setFavorites((current) => isFavorite ? current.filter((id) => id !== product.id) : [...current, product.id])} aria-label={isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full border border-white/70 bg-white/80 text-[#688077] transition hover:text-[#a65e66]"><Heart size={16} fill={isFavorite ? "currentColor" : "none"} /></button>
                         </div>
