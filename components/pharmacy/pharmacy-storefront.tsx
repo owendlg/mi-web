@@ -85,52 +85,52 @@ export function PharmacyStorefront() {
   return (
     <MotionConfig reducedMotion="user">
       <CortexShell>
-        <div className="bg-[#faf9f6] text-[#173a36]">
+        <div className="bg-[#fffdf8] text-[#2e2a2d]">
           <section id="inicio" className="relative overflow-hidden px-4 pb-16 pt-12 sm:px-7 lg:px-10 lg:pb-24 lg:pt-20">
-            <div className="pointer-events-none absolute -right-32 top-0 h-[34rem] w-[34rem] rounded-full bg-[#e5ece4] blur-3xl" />
+            <div className="pointer-events-none absolute -right-32 top-0 h-[34rem] w-[34rem] rounded-full bg-[#f8edcf] blur-3xl" />
             <div className="relative mx-auto grid max-w-[1380px] items-center gap-12 lg:grid-cols-[1.04fr_.96fr]">
               <motion.div initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }} className="relative z-10 max-w-[680px]">
-                <motion.p variants={reveal} className="mb-6 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-[#648078]"><span className="h-px w-7 bg-[#648078]" /> Farmacia · cuidado · bienestar</motion.p>
-                <motion.h1 variants={reveal} className="font-serif text-[clamp(3.3rem,7vw,6.6rem)] leading-[.98] tracking-[-.055em] text-[#173a36]">La salud se cuida <em className="font-normal text-[#789187]">todos</em> los días.</motion.h1>
-                <motion.p variants={reveal} className="mt-7 max-w-[510px] text-base leading-7 text-[#64756f] sm:text-lg">Una forma más sencilla y cercana de encontrar lo que necesitas para tu bienestar. Compra con calma, información clara y atención humana.</motion.p>
+                <motion.p variants={reveal} className="mb-6 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-[#8b6b3c]"><span className="h-px w-7 bg-[#8b6b3c]" /> FARMACIA · BELLEZA · BIENESTAR</motion.p>
+                <motion.h1 variants={reveal} className="font-serif text-[clamp(3.3rem,7vw,6.6rem)] leading-[.98] tracking-[-.055em] text-[#2e2a2d]">Tu bienestar merece <em className="font-normal text-[#e18340]">un ritual</em> extraordinario.</motion.h1>
+                <motion.p variants={reveal} className="mt-7 max-w-[510px] text-base leading-7 text-[#64756f] sm:text-lg">Descubre una selección de cuidado personal, dermocosmética y esenciales para sentirte bien cada día. Una experiencia de compra cercana, clara y pensada para ti.</motion.p>
                 <motion.div variants={reveal} className="mt-9 flex flex-wrap items-center gap-3">
-                  <a href="#catalogo" className="group inline-flex h-13 items-center gap-4 rounded-full bg-[#173a36] px-6 text-sm font-semibold text-white shadow-lg shadow-[#173a36]/15 transition hover:bg-[#28564e]">Explorar la tienda <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
-                  <a href="#servicios" className="inline-flex h-13 items-center gap-2 rounded-full border border-[#d9dfd9] px-6 text-sm font-semibold text-[#36564f] transition hover:border-[#8da59b]">Conoce FarmaNova</a>
+                  <a href="#catalogo" className="group inline-flex h-13 items-center gap-4 rounded-full bg-[#2e2a2d] px-6 text-sm font-semibold text-white shadow-lg shadow-[#2e2a2d]/15 transition hover:bg-[#4e3768]">Explorar la tienda <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
+                  <a href="#servicios" className="inline-flex h-13 items-center gap-2 rounded-full border border-[#eadfce] px-6 text-sm font-semibold text-[#3f2b57] transition hover:border-[#8da59b]">Conoce FarmaNova</a>
                 </motion.div>
-                <motion.div variants={reveal} className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[#dfe3dc] pt-6 text-xs text-[#6c7d76]">
-                  <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-[#55796e]" /> Compra informada</span>
-                  <span className="flex items-center gap-2"><PackageCheck size={16} className="text-[#55796e]" /> Catálogo organizado</span>
-                  <span className="flex items-center gap-2"><HeartPulse size={16} className="text-[#55796e]" /> Bienestar primero</span>
+                <motion.div variants={reveal} className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[#eadfce] pt-6 text-xs text-[#6c7d76]">
+                  <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-[#8c6b2e]" /> Compra informada</span>
+                  <span className="flex items-center gap-2"><PackageCheck size={16} className="text-[#8c6b2e]" /> Catálogo organizado</span>
+                  <span className="flex items-center gap-2"><HeartPulse size={16} className="text-[#8c6b2e]" /> Bienestar primero</span>
                 </motion.div>
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 24, rotate: 1.5 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: .75, ease: [.22, 1, .36, 1], delay: .12 }} className="relative mx-auto w-full max-w-[650px]">
-                <div className="relative min-h-[470px] overflow-hidden rounded-[2rem] bg-[#e9eee7] p-5 sm:min-h-[570px] sm:p-8">
-                  <div className="absolute inset-0 opacity-70" style={{ backgroundImage: "radial-gradient(#9aafa2 0.7px, transparent 0.7px)", backgroundSize: "18px 18px" }} />
+                <div className="relative min-h-[470px] overflow-hidden rounded-[2rem] bg-[#fff2dc] p-5 sm:min-h-[570px] sm:p-8">
+                  <div className="absolute inset-0 opacity-35" style={{ backgroundImage: "linear-gradient(135deg, rgba(255,253,248,.9), rgba(255,242,220,.28)), radial-gradient(#3f2b57 0.7px, transparent 0.7px)", backgroundSize: "auto, 18px 18px" }} />
                   <div className="absolute -right-16 -top-16 size-72 rounded-full border border-[#9caf9f]/50" />
                   <div className="absolute -right-2 top-0 size-56 rounded-full border border-[#9caf9f]/40" />
                   <div className="relative z-10 flex items-start justify-between">
                     <div><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#6e8579]">Una pausa para cuidarte</p><p className="mt-2 font-serif text-2xl text-[#24463e] sm:text-3xl">Bienestar, sin complicaciones.</p></div>
                     <span className="grid size-11 place-items-center rounded-full bg-white/75 text-[#44695d]"><Sparkles size={19} /></span>
                   </div>
-                  <motion.div animate={{ y: [0, -7, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute left-[23%] top-[27%] z-10 flex h-[230px] w-[185px] flex-col items-center justify-center rounded-[1.5rem] border border-white/80 bg-[#f8f5ed] shadow-[0_30px_60px_-35px_rgba(31,65,54,.4)] sm:h-[280px] sm:w-[220px]">
+                  <motion.div animate={{ y: [0, -7, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute left-[23%] top-[27%] z-10 flex h-[230px] w-[185px] flex-col items-center justify-center rounded-[1.5rem] border border-white/80 bg-[#fffdf8] shadow-[0_30px_60px_-35px_rgba(31,65,54,.4)] sm:h-[280px] sm:w-[220px]">
                     <div className="relative grid h-[150px] w-[112px] place-items-center rounded-[1.2rem] bg-gradient-to-br from-[#dce7dc] to-[#afc4b5] shadow-inner sm:h-[185px] sm:w-[132px]"><div className="absolute inset-x-5 top-0 h-5 -translate-y-3 rounded-t-md bg-[#f5f1e8]" /><Leaf size={48} strokeWidth={1.2} className="text-[#537b67]" /><span className="absolute bottom-5 font-serif text-[10px] tracking-[.14em] text-[#42614f]">BOTANICAL CARE</span></div>
                     <p className="mt-4 text-[10px] font-semibold uppercase tracking-[.15em] text-[#718278]">Rituales cotidianos</p>
                   </motion.div>
-                  <motion.div animate={{ y: [0, 8, 0], rotate: [0, 1.5, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="absolute right-[8%] top-[38%] z-20 flex h-[175px] w-[145px] flex-col items-center justify-center rounded-[1.3rem] border border-white/80 bg-[#f7f4ed] shadow-[0_25px_50px_-32px_rgba(31,65,54,.42)] sm:h-[210px] sm:w-[175px]">
+                  <motion.div animate={{ y: [0, 8, 0], rotate: [0, 1.5, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="absolute right-[8%] top-[38%] z-20 flex h-[175px] w-[145px] flex-col items-center justify-center rounded-[1.3rem] border border-white/80 bg-[#fffdf8] shadow-[0_25px_50px_-32px_rgba(31,65,54,.42)] sm:h-[210px] sm:w-[175px]">
                     <div className="grid h-[115px] w-[78px] place-items-center rounded-xl bg-gradient-to-br from-[#e7d9c3] to-[#c7ac87]"><Sun size={34} strokeWidth={1.2} className="text-[#795e3e]" /><span className="mt-2 text-[8px] font-bold tracking-[.16em] text-[#795e3e]">DAILY SPF</span></div>
                     <p className="mt-3 text-[10px] font-semibold text-[#718278]">Protección diaria</p>
                   </motion.div>
                   <div className="absolute bottom-5 left-5 right-5 z-20 flex items-center justify-between rounded-2xl border border-white/70 bg-white/75 p-4 shadow-sm backdrop-blur sm:bottom-7 sm:left-7 sm:right-7">
-                    <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-[#e4ece5] text-[#44695d]"><Heart size={18} /></span><div><p className="text-xs font-semibold text-[#29483f]">Pequeños hábitos, grandes cambios</p><p className="mt-1 text-[10px] text-[#809087]">Tu cuidado empieza aquí</p></div></div><ArrowUpRight size={18} className="text-[#668177]" />
+                    <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-[#f8edcf] text-[#44695d]"><Heart size={18} /></span><div><p className="text-xs font-semibold text-[#29483f]">Pequeños hábitos, grandes cambios</p><p className="mt-1 text-[10px] text-[#809087]">Tu cuidado empieza aquí</p></div></div><ArrowUpRight size={18} className="text-[#668177]" />
                   </div>
                 </div>
-                <div className="absolute -bottom-5 -left-4 hidden rounded-full border border-[#d9e1d8] bg-[#faf9f6] px-4 py-2 text-[10px] font-semibold uppercase tracking-[.14em] text-[#688077] shadow-sm sm:block">Cuidarte también puede ser simple</div>
+                <div className="absolute -bottom-5 -left-4 hidden rounded-full border border-[#eadfce] bg-[#fffdf8] px-4 py-2 text-[10px] font-semibold uppercase tracking-[.14em] text-[#6e5a70] shadow-sm sm:block">Cuidarte también puede ser simple</div>
               </motion.div>
             </div>
           </section>
 
-          <section className="border-y border-[#e6e8e1] bg-[#f3f3ed] px-4 py-5 sm:px-7 lg:px-10">
+          <section className="border-y border-[#eadfce] bg-[#fff8e9] px-4 py-5 sm:px-7 lg:px-10">
             <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-4 text-xs text-[#64766e]">
               <span className="flex items-center gap-2"><Truck size={17} /> Opciones de entrega por cobertura</span>
               <span className="hidden h-5 w-px bg-[#d7ddd4] sm:block" />
@@ -143,26 +143,26 @@ export function PharmacyStorefront() {
           <section className="px-4 py-16 sm:px-7 lg:px-10 lg:py-24">
             <div className="mx-auto max-w-[1380px]">
               <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-                <div><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#789187]">Encuentra tu camino</p><h2 className="mt-3 font-serif text-4xl tracking-[-.035em] text-[#173a36] sm:text-5xl">Cuidarte empieza <em className="font-normal text-[#81978d]">por aquí.</em></h2></div>
-                <p className="max-w-sm text-sm leading-6 text-[#718078]">Busca por nombre o explora nuestras categorías. Si tienes dudas sobre síntomas o tratamientos, consulta con un profesional de salud.</p>
+                <div><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#e18340]">Encuentra tu camino</p><h2 className="mt-3 font-serif text-4xl tracking-[-.035em] text-[#2e2a2d] sm:text-5xl">Cuidarte empieza <em className="font-normal text-[#e18340]">por aquí.</em></h2></div>
+                <p className="max-w-sm text-sm leading-6 text-[#6e626d]">Busca por nombre o explora nuestras categorías. Si tienes dudas sobre síntomas o tratamientos, consulta con un profesional de salud.</p>
               </div>
 
               <div className="relative mb-5">
                 <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-[#789087]" size={19} />
-                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Busca productos, categorías o necesidades cotidianas..." aria-label="Buscar productos por nombre o categoría" className="h-[62px] w-full rounded-2xl border border-[#dfe4dc] bg-white pl-14 pr-5 text-sm text-[#173a36] shadow-[0_10px_30px_-25px_rgba(23,58,54,.35)] outline-none transition placeholder:text-[#9aa69f] focus:border-[#79988b] focus:ring-4 focus:ring-[#79988b]/10" />
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Busca productos, categorías o necesidades cotidianas..." aria-label="Buscar productos por nombre o categoría" className="h-[62px] w-full rounded-2xl border border-[#eadfce] bg-white pl-14 pr-5 text-sm text-[#2e2a2d] shadow-[0_10px_30px_-25px_rgba(23,58,54,.35)] outline-none transition placeholder:text-[#9aa69f] focus:border-[#e18340] focus:ring-4 focus:ring-[#e18340]/10" />
                 {query && <button type="button" onClick={() => setQuery("")} className="absolute right-4 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-[#7b8e85] hover:bg-[#eef1eb]" aria-label="Limpiar búsqueda"><X size={16} /></button>}
               </div>
               <div className="mb-12 flex flex-wrap items-center gap-2">
                 <span className="mr-1 text-[10px] font-semibold uppercase tracking-[.14em] text-[#94a198]">Explora:</span>
-                {suggestions.map((term) => <button key={term} type="button" onClick={() => { setQuery(term); setCategory("Todos"); }} className="rounded-full border border-[#dfe4dc] bg-white px-3.5 py-2 text-[11px] font-medium text-[#5f766c] transition hover:border-[#9db2a4] hover:bg-[#f0f3ed]">{term}</button>)}
+                {suggestions.map((term) => <button key={term} type="button" onClick={() => { setQuery(term); setCategory("Todos"); }} className="rounded-full border border-[#eadfce] bg-white px-3.5 py-2 text-[11px] font-medium text-[#6e626d] transition hover:border-[#e6bd72] hover:bg-[#fff8e9]">{term}</button>)}
               </div>
 
               <div id="catalogo" className="scroll-mt-28">
                 <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                  <div><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#8a9a90]">Selección FarmaNova</p><h3 className="mt-2 font-serif text-3xl text-[#173a36]">Lo esencial, bien elegido.</h3></div>
-                  <div className="flex gap-1 overflow-x-auto rounded-full border border-[#e0e5dd] bg-white p-1">
-                    {categories.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className="relative shrink-0 rounded-full px-3.5 py-2.5 text-[10px] font-semibold transition-colors sm:px-4 sm:text-xs" style={{ color: category === item ? "#fff" : "#718078" }}>
-                      {category === item && <motion.span layoutId="category-active" className="absolute inset-0 rounded-full bg-[#244b42]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                  <div><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#8a9a90]">Selección FarmaNova</p><h3 className="mt-2 font-serif text-3xl text-[#2e2a2d]">Lo esencial, bien elegido.</h3></div>
+                  <div className="flex gap-1 overflow-x-auto rounded-full border border-[#eadfce] bg-white p-1">
+                    {categories.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className="relative shrink-0 rounded-full px-3.5 py-2.5 text-[10px] font-semibold transition-colors sm:px-4 sm:text-xs" style={{ color: category === item ? "#fff" : "#6e626d" }}>
+                      {category === item && <motion.span layoutId="category-active" className="absolute inset-0 rounded-full bg-[#3f2b57]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                       <span className="relative z-10">{item}</span>
                     </button>)}
                   </div>
@@ -173,82 +173,82 @@ export function PharmacyStorefront() {
                     {filtered.map((product) => {
                       const Icon = product.icon;
                       const isFavorite = favorites.includes(product.id);
-                      return <motion.article key={product.id} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: .2, ease: [.23, 1, .32, 1] }} className="group overflow-hidden rounded-[1.5rem] border border-[#e4e7df] bg-white">
+                      return <motion.article key={product.id} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: .2, ease: [.23, 1, .32, 1] }} className="group overflow-hidden rounded-[1.5rem] border border-[#eadfce] bg-white">
                         <div className={`relative flex h-[220px] items-center justify-center overflow-hidden bg-gradient-to-br ${product.visual}`}>
                           <div className="absolute -right-8 -top-12 size-52 rounded-full border border-white/50" /><div className="absolute -right-1 -top-5 size-36 rounded-full border border-white/40" />
                           <motion.div whileHover={{ y: -5, rotate: -2 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className="relative grid size-32 place-items-center rounded-[2rem] border border-white/70 bg-white/65 shadow-[0_24px_40px_-28px_rgba(40,65,53,.45)] backdrop-blur"><Icon size={54} strokeWidth={1.15} className={product.tint} /></motion.div>
-                          {product.label && <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.13em] text-[#547166] backdrop-blur">{product.label}</span>}
-                          <button type="button" onClick={() => setFavorites((current) => isFavorite ? current.filter((id) => id !== product.id) : [...current, product.id])} aria-label={isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full border border-white/70 bg-white/80 text-[#688077] transition hover:text-[#a65e66]"><Heart size={16} fill={isFavorite ? "currentColor" : "none"} /></button>
+                          {product.label && <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.13em] text-[#6a4a72] backdrop-blur">{product.label}</span>}
+                          <button type="button" onClick={() => setFavorites((current) => isFavorite ? current.filter((id) => id !== product.id) : [...current, product.id])} aria-label={isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full border border-white/70 bg-white/80 text-[#6e5a70] transition hover:text-[#a65e66]"><Heart size={16} fill={isFavorite ? "currentColor" : "none"} /></button>
                         </div>
                         <div className="p-5">
-                          <p className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#8b9a90]">{product.category}</p>
+                          <p className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#9a8d82]">{product.category}</p>
                           <h4 className="mt-2 text-[17px] font-semibold tracking-[-.02em] text-[#24463e]">{product.name}</h4>
-                          <p className="mt-1 text-xs text-[#89958d]">{product.detail}</p>
-                          <div className="mt-5 flex items-center justify-between border-t border-[#edf0e9] pt-4">
+                          <p className="mt-1 text-xs text-[#82777d]">{product.detail}</p>
+                          <div className="mt-5 flex items-center justify-between border-t border-[#f3eadb] pt-4">
                             <span className="text-base font-semibold text-[#24463e]">{money(product.price)}</span>
-                            <motion.button whileTap={{ scale: .96 }} type="button" onClick={() => addToCart(product)} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#244b42] px-4 text-xs font-semibold text-white transition hover:bg-[#38665a]"><Plus size={14} /> Añadir</motion.button>
+                            <motion.button whileTap={{ scale: .96 }} type="button" onClick={() => addToCart(product)} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#3f2b57] px-4 text-xs font-semibold text-white transition hover:bg-[#5b4078]"><Plus size={14} /> Añadir</motion.button>
                           </div>
                         </div>
                       </motion.article>;
                     })}
                   </AnimatePresence>
                 </motion.div>
-                {filtered.length === 0 && <div className="rounded-3xl border border-dashed border-[#cfd8ce] py-16 text-center"><Search className="mx-auto text-[#9aaa9e]" size={27} /><p className="mt-3 font-semibold text-[#36564f]">No encontramos coincidencias</p><p className="mt-1 text-sm text-[#829087]">Prueba otro término o cambia la categoría.</p></div>}
-                <p className="mt-5 text-[10px] leading-5 text-[#9aa59d]">Catálogo y precios de demostración. No constituyen una oferta comercial ni una recomendación médica.</p>
+                {filtered.length === 0 && <div className="rounded-3xl border border-dashed border-[#cfd8ce] py-16 text-center"><Search className="mx-auto text-[#9aaa9e]" size={27} /><p className="mt-3 font-semibold text-[#3f2b57]">No encontramos coincidencias</p><p className="mt-1 text-sm text-[#829087]">Prueba otro término o cambia la categoría.</p></div>}
+                <p className="mt-5 text-[10px] leading-5 text-[#9a8d82]">Catálogo y precios de demostración. No constituyen una oferta comercial ni una recomendación médica.</p>
               </div>
             </div>
           </section>
 
           <section id="servicios" className="scroll-mt-24 px-4 pb-20 sm:px-7 lg:px-10 lg:pb-28">
             <div className="mx-auto max-w-[1380px]">
-              <div className="mb-8 max-w-2xl"><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#82958a]">Más que una tienda</p><h2 className="mt-3 font-serif text-4xl tracking-[-.04em] text-[#173a36] sm:text-5xl">Todo lo que necesitas, <em className="font-normal text-[#81978d]">en un mismo lugar.</em></h2></div>
+              <div className="mb-8 max-w-2xl"><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#e18340]">Más que una tienda</p><h2 className="mt-3 font-serif text-4xl tracking-[-.04em] text-[#2e2a2d] sm:text-5xl">Todo lo que necesitas, <em className="font-normal text-[#e18340]">en un mismo lugar.</em></h2></div>
               <div className="grid auto-rows-[220px] gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <motion.article whileHover={{ y: -4 }} className="relative flex flex-col justify-between overflow-hidden rounded-[1.6rem] bg-[#244b42] p-7 text-white md:col-span-2 md:row-span-2 md:min-h-[460px]">
+                <motion.article whileHover={{ y: -4 }} className="relative flex flex-col justify-between overflow-hidden rounded-[1.6rem] bg-[#3f2b57] p-7 text-white md:col-span-2 md:row-span-2 md:min-h-[460px]">
                   <div className="absolute -right-16 -top-12 size-72 rounded-full border border-white/15" /><div className="absolute -right-2 top-2 size-48 rounded-full border border-white/10" />
-                  <div className="relative"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><Truck size={23} /></span><p className="mt-8 text-[10px] font-semibold uppercase tracking-[.2em] text-[#c0d2c6]">A tu ritmo</p><h3 className="mt-3 max-w-sm font-serif text-4xl leading-[1.05] sm:text-5xl">Lo que necesitas, más cerca.</h3><p className="mt-4 max-w-sm text-sm leading-6 text-[#d0ded5]">Consulta las opciones de entrega disponibles para tu zona antes de realizar tu compra.</p></div>
+                  <div className="relative"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><Truck size={23} /></span><p className="mt-8 text-[10px] font-semibold uppercase tracking-[.2em] text-[#f8e7bd]">A tu ritmo</p><h3 className="mt-3 max-w-sm font-serif text-4xl leading-[1.05] sm:text-5xl">Lo que necesitas, más cerca.</h3><p className="mt-4 max-w-sm text-sm leading-6 text-[#f8e7bd]">Consulta las opciones de entrega disponibles para tu zona antes de realizar tu compra.</p></div>
                   <a href="#catalogo" className="relative inline-flex items-center gap-3 text-xs font-semibold text-white">Explorar catálogo <ArrowUpRight size={16} /></a>
                 </motion.article>
-                <motion.article whileHover={{ y: -4 }} className="flex flex-col justify-between rounded-[1.6rem] border border-[#e2e7df] bg-[#f0f1eb] p-6">
-                  <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#55786b]"><FileText size={21} /></span><div><h3 className="font-serif text-2xl text-[#24463e]">Fórmula médica</h3><p className="mt-2 text-xs leading-5 text-[#78877e]">Selecciona tu documento para una futura gestión farmacéutica.</p></div>
+                <motion.article whileHover={{ y: -4 }} className="flex flex-col justify-between rounded-[1.6rem] border border-[#eadfce] bg-[#fff3e2] p-6">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#8c6b2e]"><FileText size={21} /></span><div><h3 className="font-serif text-2xl text-[#24463e]">Fórmula médica</h3><p className="mt-2 text-xs leading-5 text-[#78877e]">Selecciona tu documento para una futura gestión farmacéutica.</p></div>
                 </motion.article>
-                <motion.article whileHover={{ y: -4 }} className="flex flex-col justify-between rounded-[1.6rem] border border-[#e2e7df] bg-white p-6">
-                  <span className="grid size-11 place-items-center rounded-2xl bg-[#e9efea] text-[#55786b]"><HeartPulse size={21} /></span><div><h3 className="font-serif text-2xl text-[#24463e]">Orientación cercana</h3><p className="mt-2 text-xs leading-5 text-[#78877e]">La información responsable también hace parte del cuidado.</p></div>
+                <motion.article whileHover={{ y: -4 }} className="flex flex-col justify-between rounded-[1.6rem] border border-[#eadfce] bg-white p-6">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-[#f8edcf] text-[#8c6b2e]"><HeartPulse size={21} /></span><div><h3 className="font-serif text-2xl text-[#24463e]">Orientación cercana</h3><p className="mt-2 text-xs leading-5 text-[#78877e]">La información responsable también hace parte del cuidado.</p></div>
                 </motion.article>
-                <motion.article whileHover={{ y: -4 }} className="flex flex-col justify-between rounded-[1.6rem] border border-[#e2e7df] bg-white p-6">
+                <motion.article whileHover={{ y: -4 }} className="flex flex-col justify-between rounded-[1.6rem] border border-[#eadfce] bg-white p-6">
                   <span className="grid size-11 place-items-center rounded-2xl bg-[#f1e9dc] text-[#9b7044]"><Sun size={21} /></span><div><h3 className="font-serif text-2xl text-[#24463e]">Dermocosmética</h3><p className="mt-2 text-xs leading-5 text-[#78877e]">Encuentra productos para acompañar tu rutina diaria.</p></div>
                 </motion.article>
-                <motion.article whileHover={{ y: -4 }} className="flex flex-col justify-between rounded-[1.6rem] border border-[#e2e7df] bg-[#e6eee7] p-6">
-                  <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#55786b]"><ShieldCheck size={21} /></span><div><h3 className="font-serif text-2xl text-[#24463e]">Compra informada</h3><p className="mt-2 text-xs leading-5 text-[#78877e]">Consulta siempre las indicaciones y a profesionales de salud.</p></div>
+                <motion.article whileHover={{ y: -4 }} className="flex flex-col justify-between rounded-[1.6rem] border border-[#eadfce] bg-[#f8edcf] p-6">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#8c6b2e]"><ShieldCheck size={21} /></span><div><h3 className="font-serif text-2xl text-[#24463e]">Compra informada</h3><p className="mt-2 text-xs leading-5 text-[#78877e]">Consulta siempre las indicaciones y a profesionales de salud.</p></div>
                 </motion.article>
               </div>
 
-              <div className="mt-5 flex flex-col justify-between gap-5 rounded-[1.6rem] border border-[#dfe5dc] bg-white p-5 sm:flex-row sm:items-center sm:p-7">
-                <div className="flex items-center gap-4"><span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#edf2ec] text-[#55786b]"><UploadCloud size={22} /></span><div><p className="font-semibold text-[#24463e]">¿Tienes una fórmula médica?</p><p className="mt-1 text-xs text-[#849188]">PDF, JPG o PNG · máximo 10 MB · selección local de demostración.</p>{fileName && <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#55786b]"><Check size={14} /> {fileName}</p>}</div></div>
+              <div className="mt-5 flex flex-col justify-between gap-5 rounded-[1.6rem] border border-[#eadfce] bg-white p-5 sm:flex-row sm:items-center sm:p-7">
+                <div className="flex items-center gap-4"><span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#f8edcf] text-[#8c6b2e]"><UploadCloud size={22} /></span><div><p className="font-semibold text-[#24463e]">¿Tienes una fórmula médica?</p><p className="mt-1 text-xs text-[#849188]">PDF, JPG o PNG · máximo 10 MB · selección local de demostración.</p>{fileName && <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#8c6b2e]"><Check size={14} /> {fileName}</p>}</div></div>
                 <input ref={uploadRef} type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={handleFile} className="hidden" />
-                <button type="button" onClick={() => uploadRef.current?.click()} className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[#cbd8ce] px-5 text-xs font-semibold text-[#36594e] transition hover:border-[#79988b] hover:bg-[#f4f6f1]"><UploadCloud size={16} /> Seleccionar fórmula</button>
+                <button type="button" onClick={() => uploadRef.current?.click()} className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[#eadfce] px-5 text-xs font-semibold text-[#3f2b57] transition hover:border-[#e18340] hover:bg-[#fff8e9]"><UploadCloud size={16} /> Seleccionar fórmula</button>
               </div>
             </div>
           </section>
 
-          <section id="ofertas" className="scroll-mt-24 bg-[#e9eee7] px-4 py-16 sm:px-7 lg:px-10">
+          <section id="ofertas" className="scroll-mt-24 bg-[#fff2dc] px-4 py-16 sm:px-7 lg:px-10">
             <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-7 md:flex-row md:items-center">
-              <div className="max-w-2xl"><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#809287]">Un momento para ti</p><h2 className="mt-3 font-serif text-4xl tracking-[-.04em] text-[#173a36] sm:text-5xl">El bienestar está en los detalles.</h2><p className="mt-4 text-sm leading-6 text-[#718078]">Explora una selección de productos pensados para acompañar tus hábitos cotidianos.</p></div>
-              <a href="#catalogo" className="inline-flex h-12 items-center gap-3 rounded-full bg-[#244b42] px-6 text-xs font-semibold text-white transition hover:bg-[#38665a]">Ver selección <ArrowRight size={16} /></a>
+              <div className="max-w-2xl"><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#e18340]">Un momento para ti</p><h2 className="mt-3 font-serif text-4xl tracking-[-.04em] text-[#2e2a2d] sm:text-5xl">El bienestar está en los detalles.</h2><p className="mt-4 text-sm leading-6 text-[#6e626d]">Explora una selección de productos pensados para acompañar tus hábitos cotidianos.</p></div>
+              <a href="#catalogo" className="inline-flex h-12 items-center gap-3 rounded-full bg-[#3f2b57] px-6 text-xs font-semibold text-white transition hover:bg-[#5b4078]">Ver selección <ArrowRight size={16} /></a>
             </div>
           </section>
 
-          <motion.button type="button" onClick={() => setCartOpen(true)} whileTap={{ scale: .97 }} className="fixed bottom-5 right-5 z-40 inline-flex h-14 items-center gap-3 rounded-full border border-white/20 bg-[#173a36] px-5 text-sm font-semibold text-white shadow-[0_16px_40px_-16px_rgba(23,58,54,.65)] transition hover:bg-[#28564e]" aria-label={`Abrir bolsa, ${cartCount} artículos`}>
-            <span className="relative"><ShoppingBag size={19} />{cartCount > 0 && <span className="absolute -right-2 -top-2 grid size-5 place-items-center rounded-full bg-[#d9e6d8] text-[10px] font-bold text-[#244b42]">{cartCount}</span>}</span><span>Tu bolsa</span>{cartCount > 0 && <span className="border-l border-white/20 pl-3 text-xs text-[#d7e4db]">{money(total)}</span>}
+          <motion.button type="button" onClick={() => setCartOpen(true)} whileTap={{ scale: .97 }} className="fixed bottom-5 right-5 z-40 inline-flex h-14 items-center gap-3 rounded-full border border-white/20 bg-[#2e2a2d] px-5 text-sm font-semibold text-white shadow-[0_16px_40px_-16px_rgba(23,58,54,.65)] transition hover:bg-[#4e3768]" aria-label={`Abrir bolsa, ${cartCount} artículos`}>
+            <span className="relative"><ShoppingBag size={19} />{cartCount > 0 && <span className="absolute -right-2 -top-2 grid size-5 place-items-center rounded-full bg-[#d9e6d8] text-[10px] font-bold text-[#3f2b57]">{cartCount}</span>}</span><span>Tu bolsa</span>{cartCount > 0 && <span className="border-l border-white/20 pl-3 text-xs text-[#f8e7bd]">{money(total)}</span>}
           </motion.button>
 
           <AnimatePresence>
             {cartOpen && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .18 }} className="fixed inset-0 z-50 flex justify-end bg-[#142c28]/40 backdrop-blur-sm" role="presentation" onClick={() => setCartOpen(false)}>
-              <motion.aside initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", stiffness: 330, damping: 34 }} role="dialog" aria-modal="true" aria-label="Tu bolsa de compra" onClick={(event: MouseEvent<HTMLElement>) => event.stopPropagation()} className="flex h-full w-full max-w-[430px] flex-col bg-[#faf9f6] shadow-2xl">
-                <div className="flex items-center justify-between border-b border-[#e4e7df] px-6 py-5"><div><p className="font-serif text-2xl text-[#173a36]">Tu bolsa</p><p className="mt-1 text-[11px] text-[#87958c]">{cartCount} artículo(s)</p></div><button type="button" onClick={() => setCartOpen(false)} aria-label="Cerrar bolsa" className="grid size-10 place-items-center rounded-full border border-[#e0e5dd] text-[#557168]"><X size={18} /></button></div>
+              <motion.aside initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", stiffness: 330, damping: 34 }} role="dialog" aria-modal="true" aria-label="Tu bolsa de compra" onClick={(event: MouseEvent<HTMLElement>) => event.stopPropagation()} className="flex h-full w-full max-w-[430px] flex-col bg-[#fffdf8] shadow-2xl">
+                <div className="flex items-center justify-between border-b border-[#eadfce] px-6 py-5"><div><p className="font-serif text-2xl text-[#2e2a2d]">Tu bolsa</p><p className="mt-1 text-[11px] text-[#82777d]">{cartCount} artículo(s)</p></div><button type="button" onClick={() => setCartOpen(false)} aria-label="Cerrar bolsa" className="grid size-10 place-items-center rounded-full border border-[#eadfce] text-[#557168]"><X size={18} /></button></div>
                 <div className="flex-1 overflow-y-auto px-6 py-5">
-                  {cartItems.length === 0 ? <div className="py-20 text-center"><ShoppingBag className="mx-auto text-[#a6b3aa]" size={32} /><p className="mt-4 font-semibold text-[#36564f]">Tu bolsa está vacía</p><p className="mt-1 text-xs text-[#8a9890]">Añade productos para verlos aquí.</p></div> : <div className="space-y-4">{cartItems.map((product) => { const Icon = product.icon; return <div key={product.id} className="flex gap-4 border-b border-[#e6e9e2] pb-4"><span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${product.tint}`}><Icon size={23} /></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-[#24463e]">{product.name}</p><p className="mt-1 text-xs text-[#87958c]">{money(product.price)}</p><div className="mt-3 flex items-center gap-3"><button type="button" onClick={() => changeQuantity(product.id, -1)} aria-label="Restar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Minus size={12} /></button><span className="text-xs font-semibold text-[#36564f]">{cart[product.id]}</span><button type="button" onClick={() => changeQuantity(product.id, 1)} aria-label="Sumar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Plus size={12} /></button></div></div><p className="text-sm font-semibold text-[#24463e]">{money(product.price * cart[product.id])}</p></div>; })}</div>}
+                  {cartItems.length === 0 ? <div className="py-20 text-center"><ShoppingBag className="mx-auto text-[#b5a6ae]" size={32} /><p className="mt-4 font-semibold text-[#3f2b57]">Tu bolsa está vacía</p><p className="mt-1 text-xs text-[#82777d]">Añade productos para verlos aquí.</p></div> : <div className="space-y-4">{cartItems.map((product) => { const Icon = product.icon; return <div key={product.id} className="flex gap-4 border-b border-[#e6e9e2] pb-4"><span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${product.tint}`}><Icon size={23} /></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-[#24463e]">{product.name}</p><p className="mt-1 text-xs text-[#82777d]">{money(product.price)}</p><div className="mt-3 flex items-center gap-3"><button type="button" onClick={() => changeQuantity(product.id, -1)} aria-label="Restar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Minus size={12} /></button><span className="text-xs font-semibold text-[#3f2b57]">{cart[product.id]}</span><button type="button" onClick={() => changeQuantity(product.id, 1)} aria-label="Sumar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Plus size={12} /></button></div></div><p className="text-sm font-semibold text-[#24463e]">{money(product.price * cart[product.id])}</p></div>; })}</div>}
                 </div>
-                <div className="border-t border-[#e3e7df] px-6 py-5"><div className="flex items-center justify-between"><span className="text-xs text-[#7e8d84]">Subtotal de demostración</span><span className="text-xl font-semibold text-[#173a36]">{money(total)}</span></div><button type="button" disabled={cartItems.length === 0} onClick={() => toast.info("Los pedidos y pagos reales se habilitarán en una siguiente etapa.")} className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#244b42] text-xs font-semibold text-white transition hover:bg-[#38665a] disabled:cursor-not-allowed disabled:opacity-40">Continuar <ArrowRight size={16} /></button><p className="mt-3 text-center text-[10px] leading-4 text-[#9aa59d]">No se procesa ningún pedido ni pago real.</p></div>
+                <div className="border-t border-[#eadfce] px-6 py-5"><div className="flex items-center justify-between"><span className="text-xs text-[#7e8d84]">Subtotal de demostración</span><span className="text-xl font-semibold text-[#2e2a2d]">{money(total)}</span></div><button type="button" disabled={cartItems.length === 0} onClick={() => toast.info("Los pedidos y pagos reales se habilitarán en una siguiente etapa.")} className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#3f2b57] text-xs font-semibold text-white transition hover:bg-[#5b4078] disabled:cursor-not-allowed disabled:opacity-40">Continuar <ArrowRight size={16} /></button><p className="mt-3 text-center text-[10px] leading-4 text-[#9a8d82]">No se procesa ningún pedido ni pago real.</p></div>
               </motion.aside>
             </motion.div>}
           </AnimatePresence>
