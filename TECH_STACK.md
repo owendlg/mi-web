@@ -10,6 +10,7 @@
 - Tailwind CSS 4.3.5
 - lucide-react 1.89.0
 - sonner 2.0.8
+- motion 14.14.0 (MIT)
 - Existing `@xyflow/react` remains from the former Cortex Studio application and is not used by the pharmacy storefront.
 
 ## Current implementation
@@ -20,9 +21,10 @@
 | Tailwind CSS | 4.3.5 | Responsive layout and styling | `app/globals.css`, pharmacy components |
 | lucide-react | 1.89.0 | Product, navigation, and action icons | `components/pharmacy/pharmacy-storefront.tsx`, shell |
 | sonner | 2.0.8 | Add-to-cart feedback and demo checkout notice | `components/pharmacy/pharmacy-storefront.tsx` |
+| Motion for React | 14.14.0 (MIT) | Spring interactions, product layout transitions, filter enter/exit, hero reveal, and cart drawer presence | `components/pharmacy/pharmacy-storefront.tsx` |
 | React state/hooks | React 19.3.1 | Search, categories, cart quantities, favorites | `components/pharmacy/pharmacy-storefront.tsx` |
 
-No new runtime dependency was introduced for the initial storefront. The UI composes the existing framework, styling system, icon library, and notification library already present in the repository.
+The first visual pass used the existing icon and toast libraries but relied on custom CSS for motion. The follow-up corrects that gap by adding the repository-recommended Motion for React package and using its actual components and presence/layout APIs. CSS remains for static styling; animation behavior is driven by Motion where spring, gesture, layout, and exit behavior are useful.
 
 ## Product implementation status
 
@@ -60,14 +62,14 @@ Run `npm run typecheck`, `npm run lint`, and `npm run build`. Report actual outc
 
 The storefront motion pass applies the repository skills directly:
 
-- `.claude/skills/animate/SKILL.md` and `RECIPES.md`: CSS transitions for hover/press feedback, transform/opacity for entrances, and the drawer's spatial entry.
-- `.claude/skills/choreograph/SKILL.md`: one entrance per visual group; the hero copy and hero visual enter as separate siblings, while the content inside the visual stays still.
-- `.claude/skills/review-animations/SKILL.md`: hover-only movement is gated to fine pointers, interaction durations stay short, and reduced-motion preferences remove continuous movement.
-- Existing Tailwind CSS and CSS Modules are reused; no animation runtime was added because the selected effects are predetermined and CSS-compositor friendly.
-- Existing lucide-react icons and Sonner feedback remain in use.
+- `.claude/skills/animate/SKILL.md` and `RECIPES.md`: Motion springs for spatial feedback, presence animations for the cart drawer, and layout/enter/exit transitions for catalog filtering.
+- `.claude/skills/choreograph/SKILL.md`: a single authored hero entrance with the copy and visual entering as siblings; no repeated reveal on every catalog item scroll.
+- `.claude/skills/review-animations/SKILL.md`: short feedback durations, spring interactions, reduced-motion support through `MotionConfig reducedMotion="user"`, and no continuous decorative loops.
+- `.claude/skills/pick-ui-library/SKILL.md`: selected Motion for React because this surface needs spring, layout, gesture, and exit animation capabilities; CSS remains for static styling.
+- Existing lucide-react icons and Sonner notifications remain in use.
 
 Implemented in:
-- `components/pharmacy/pharmacy-motion.module.css`
 - `components/pharmacy/pharmacy-storefront.tsx`
+- `package.json` and `pnpm-lock.yaml`
 
-Motion includes a restrained hero entrance, gentle floating feature tiles, hover depth on product/service cards, press feedback on primary actions, and a sliding cart drawer. It does not animate high-frequency search/filter updates or force scroll-triggered reveals on functional catalog content.
+Motion now powers the hero entrance, interactive feature tiles, product card hover and filtering transitions, favorite/add-to-cart press feedback, the promotional section reveal, and the cart drawer enter/exit. Search keystrokes and category controls themselves are not animated to avoid adding latency to frequent interactions.
