@@ -48,7 +48,8 @@ export function PharmacyStorefront() {
 
   const filtered = useMemo(() => products.filter((product) => {
     const matchesCategory = category === "Todos" || product.category === category;
-    const searchable = `${product.name} ${product.detail} ${product.category} ${product.keywords.join(" ")}`.toLowerCase();\n    const matchesQuery = searchable.includes(query.trim().toLowerCase());
+    const searchable = `${product.name} ${product.detail} ${product.category} ${product.keywords.join(" ")}`.toLowerCase();
+    const matchesQuery = searchable.includes(query.trim().toLowerCase());
     return matchesCategory && matchesQuery;
   }), [category, query]);
 
