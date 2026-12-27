@@ -1,86 +1,73 @@
-# Cortex Studio — Shared Agent Guidelines
+# FarmaNova — Shared Agent Guidelines
 
-These rules are the shared source of truth for every coding agent (ChatGPT, Claude Code, Copilot, and contributors). Read this file before planning or changing code. Tool-specific files may add instructions but must not contradict it.
+These rules are the shared source of truth for every coding agent (ChatGPT, Claude Code, Copilot, and contributors). Read this file before planning or changing code.
 
 ## Mandatory library-first rule
 
-- **Before every visual, UI, animation, interaction, or component task, read `LIBRARY_FIRST_POLICY.md`. This is mandatory, not optional.**
-- Use suitable existing templates, libraries, components, effects, and project skills in the actual implementation. Do not merely list or evaluate them and then recreate the same thing manually.
-- Prefer adapting quality existing resources over building equivalent functionality from scratch. Custom code is for integration, theming, composition, and genuinely missing behavior.
-- If no suitable resource can be used, follow the documented exception process in `LIBRARY_FIRST_POLICY.md`; inspect real alternatives and record concrete blockers. Convenience or a preference for hand-written code is not a valid exception.
-- A visual PR is not ready for review until the handoff identifies the resources actually reused, versions/licenses, file paths, alternatives rejected, and checks. Reviewers must verify this requirement.
-- This policy applies to ChatGPT, Claude Code, Copilot, and contributors regardless of whether an individual task prompt repeats it.
+- Before every visual, UI, interaction, or component task, read `LIBRARY_FIRST_POLICY.md`.
+- Reuse suitable installed libraries, components, templates, and project skills in the actual implementation. Do not merely list resources and recreate their functionality manually.
+- Prefer adapting maintained resources. Custom code is for integration, theming, composition, and genuinely missing behavior.
+- Record actual resources reused, versions/licenses, paths, alternatives considered, and checks in the task handoff.
+- This policy applies to every contributor and agent.
 
 ## Product truth
-- Cortex Studio is an AI-tool workspace built with Next.js App Router, React, TypeScript, and Tailwind CSS.
-- Do not claim that a screen, integration, provider, automation, model call, cloud sync, export, or backend capability works unless the implementation and its tests prove it.
-- Clearly distinguish implemented behavior, local-only persistence, mock/demo data, and future proposals.
-- Preserve existing user work. Never use destructive Git operations, force-push, rewrite history, or merge a PR unless Owen explicitly authorizes that exact action.
 
-## Current verified stack
+- FarmaNova is a virtual pharmacy and wellbeing storefront built with Next.js App Router, React, TypeScript, and Tailwind CSS.
+- Clearly distinguish implemented interactions, demo catalog data, local in-memory state, and future backend functionality.
+- Do not claim that checkout, payment, inventory, delivery, prescription validation, customer accounts, or order fulfillment work until implemented and tested.
+- Never present illustrative prices, products, stock, promotions, or delivery promises as live commercial information.
+- Pharmacy operations in Colombia must be reviewed against applicable health, advertising, data-protection, and commerce requirements before launch. Do not bypass prescription requirements or imply that online content replaces professional advice.
+- Preserve user work. Never use destructive Git operations, force-push, rewrite history, or merge a PR unless Owen explicitly authorizes that exact action.
+
+## Verified technology baseline
+
 - Next.js 16.5.1 (App Router)
 - React / React DOM 19.3.1
 - TypeScript
 - Tailwind CSS 4.3.5
-- @xyflow/react 13.1.0
 - lucide-react 1.89.0
 - sonner 2.0.8
-- No direct Motion, GSAP, Three.js, React Three Fiber, Drei, or Lenis dependency is currently part of the verified package manifest. Re-check package.json before relying on this statement.
+- Existing `@xyflow/react` remains in the repository from the previous project; do not add new graph features to the pharmacy without a product need.
 
-## Shared visual direction: Neural Space
-Cortex should feel like a refined, spatial AI laboratory: neural structures, scientific visualization, deep-space atmosphere, precise instrument-like controls, and restrained motion. The product must remain legible, fast, accessible, and useful.
+Re-check `package.json` and the lockfile before adding or changing dependencies.
 
-### Design tokens
-- Canvas: #0A0A0B
-- Surface: #141416
-- Primary accent: electric violet #8B5CF6
-- Violet highlight: #C4B5FD
-- Healthy/positive state: phosphor green #10B981
-- Use existing semantic tokens where available; do not scatter new hard-coded colors.
-- Violet is the current primary accent. Do not restore amber as the primary brand color.
-- Avoid generic purple-blue gradients, excessive neon glow, repetitive rounded cards, decorative noise, and predictable template layouts.
-- Use restrained borders, purposeful hierarchy, deliberate spacing, and typography suited to the task. Use tabular numerals for telemetry and aligned numeric values.
+## Product design direction
 
-## Motion and interaction principles
-- Animation must communicate hierarchy, state, causality, or orientation—not merely decorate.
-- Prefer short, interruptible transitions and transform/opacity where possible. Avoid animating layout-heavy properties.
-- Respect prefers-reduced-motion in CSS and JavaScript. Provide static/lightweight alternatives for essential visual content.
-- Do not add continuous motion to frequently used work surfaces (video editor, memory editing, dense graph controls).
-- Avoid scroll hijacking and artificial inertia inside the application shell.
-- Keep keyboard, pointer, and touch interactions equally usable. Never make hover the only way to discover or operate a control.
-- Use loading states that reflect real work; do not fabricate live telemetry or AI activity.
+FarmaNova should feel like a modern, welcoming, trustworthy pharmacy: clear product information, calm whitespace, accessible controls, readable prices, and a restrained emerald-green identity.
 
-## 3D, media, and performance
-- Treat 3D as progressive enhancement, not a prerequisite for using the product.
-- Lazy-load nonessential scenes after critical content; reserve dimensions to prevent layout shift.
-- Provide a static/CSS/SVG fallback, especially on mobile and reduced-motion settings.
-- Limit device pixel ratio, particle count, post-processing, and expensive effects on constrained devices.
-- Avoid shipping multiple animation/3D engines for overlapping responsibilities.
-- Pin external scripts to explicit versions or use a reviewed package integration. Do not load floating latest versions from a CDN.
-- Measure real device performance before approving a visual effect.
+- Canvas: #F7FAF8
+- Surface: #FFFFFF
+- Primary: #059669
+- Deep green: #064E3B
+- Text: #0F172A
+- Secondary text: #475569
+- Use green for primary actions and healthy/positive states; use semantic colors sparingly.
+- Avoid dark sci-fi visuals, excessive gradients, clutter, misleading badges, and generic template repetition.
+- Prioritize product discovery, legibility, trust, and a frictionless mobile experience.
 
-## Dependencies and skills
-- Inspect the existing package manifest, lockfile, framework compatibility, maintenance, license, bundle impact, and security before adding a dependency.
-- Prefer existing project skills and reusable components. Read the relevant skill instructions before implementation; do not assume a skill exists without checking its file.
-- Do not add libraries indiscriminately; however, when a suitable maintained resource exists, the library-first policy requires agents to use and adapt it rather than reimplement it.
-- Record dependency decisions and their rationale in TECH_STACK.md.
+## Commerce, privacy, and safety
 
-## Engineering workflow
-1. Inspect the relevant route, components, styles, tests, and current Git status/branch before editing.
-2. For visual/UI work, complete the library/template-first workflow in `LIBRARY_FIRST_POLICY.md` before choosing a custom implementation.
-3. Keep each task scoped. Avoid unrelated refactors and do not overwrite concurrent work.
-4. Follow existing TypeScript, React, Next.js, and Tailwind conventions. Keep components accessible and responsive.
-5. Add or update tests when behavior changes.
-6. Run the available checks: `npm run typecheck`, `npm run lint`, and `npm run build` (plus relevant tests).
-7. Report commands actually run and their actual outcomes. Never claim checks passed if they were not executed.
-8. Use a feature branch and open a PR for review. Do not merge it without explicit authorization.
+- No real order, payment, inventory, delivery, or prescription workflow exists unless code and tests prove it.
+- Do not collect sensitive health information without a reviewed, secure, purpose-limited implementation.
+- Never expose customer details or credentials in source code, logs, screenshots, or collaboration notes.
+- Product descriptions must be factual and must not make unsupported therapeutic claims.
+- Prescription-only and controlled medicines require appropriate validation and legal review; do not present them as ordinary add-to-cart products.
+- Make demo data visibly distinguishable from real catalog data.
+
+## Accessibility and engineering workflow
+
+1. Inspect the current branch, working tree, relevant routes/components, dependencies, and task handoff.
+2. Follow `LIBRARY_FIRST_POLICY.md` before visual or interaction work.
+3. Keep changes scoped and preserve existing user work.
+4. Use semantic HTML, keyboard-accessible controls, visible focus, responsive layouts, and reduced-motion support.
+5. Add/update tests when behavior changes.
+6. Run `npm run typecheck`, `npm run lint`, and `npm run build`; report exact outcomes.
+7. Never claim checks passed if they were not executed.
+8. Use a feature branch and open a PR. Do not merge without explicit authorization.
 
 ## Collaboration protocol
-- The shared handoff board lives in `collaboration/`. Read `collaboration/README.md` and `collaboration/CURRENT_TASK.md` before starting or resuming a cross-agent task.
-- ChatGPT issues scoped implementation handoffs in `collaboration/CHATGPT_TO_CLAUDE.md`; Claude Code returns its report in `collaboration/CLAUDE_TO_CHATGPT.md`.
-- Record durable cross-phase decisions in `collaboration/DECISIONS.md` and append handoff events to `collaboration/CHANGELOG.md`.
-- Update task status, owner, branch, PR, scope, and next action whenever the active task changes.
-- These files are a version-controlled message board, not live chat or automatic notifications. Changes must be committed and pushed before another agent can read them.
-- One agent owns implementation while the other reviews. Do not edit the same source files concurrently.
-- Keep secrets, credentials, tokens, and personal data out of the collaboration folder.
-- This file is the common contract. `CLAUDE.md` contains Claude Code-specific entry points and reminders.
+
+- Read `collaboration/README.md` and `collaboration/CURRENT_TASK.md` before resuming cross-agent work.
+- Record durable decisions in `collaboration/DECISIONS.md` and append events to `collaboration/CHANGELOG.md`.
+- Keep task owner, branch, PR, scope, status, and next action current.
+- One agent owns implementation while another reviews; do not edit the same files concurrently.
