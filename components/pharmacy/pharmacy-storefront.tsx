@@ -68,11 +68,11 @@ export function PharmacyStorefront() {
         <div className="pointer-events-none absolute -bottom-52 left-[30%] size-[420px] rounded-full bg-teal-100/70 blur-3xl" />
         <div className="relative mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-24">
           <motion.div className="max-w-2xl" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}>
-            <h1 className="mt-0 text-balance text-5xl font-black leading-[1.02] tracking-[-0.055em] text-slate-950 sm:text-6xl lg:text-[4.5rem]">Cuidarte bien, <span className="text-emerald-600">se siente bien.</span></h1>
+            <h1 className="mt-0 text-balance text-5xl font-black leading-[1.02] tracking-[-0.035em] text-slate-950 sm:text-6xl lg:text-[4.5rem]">Cuidarte bien, <span className="text-emerald-600">se siente bien.</span></h1>
             <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">Encuentra productos de farmacia, cuidado personal y bienestar en un solo lugar. Lo que necesitas para sentirte bien, más cerca de ti.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#catalogo" whileTap={{ scale: 0.97 }} className="inline-flex h-12 items-center gap-3 rounded-full bg-emerald-600 px-6 text-sm font-bold text-white shadow-xl shadow-emerald-900/15 transition-colors hover:bg-emerald-700">Explorar productos <ArrowRight size={17} /></motion.a>
-              <a href="#servicios" whileTap={{ scale: 0.97 }} className="inline-flex h-12 items-center rounded-full border border-slate-300 bg-white/70 px-6 text-sm font-bold text-slate-700 transition-colors hover:border-emerald-400 hover:text-emerald-700">Conoce nuestros servicios</motion.a>
+              <motion.a href="#catalogo" whileTap={{ scale: 0.97 }} className="inline-flex h-12 items-center gap-3 rounded-full bg-emerald-600 px-6 text-sm font-bold text-white shadow-xl shadow-emerald-900/15 transition-colors hover:bg-emerald-700">Explorar productos <ArrowRight size={17} /></motion.a>
+              <motion.a href="#servicios" whileTap={{ scale: 0.97 }} className="inline-flex h-12 items-center rounded-full border border-slate-300 bg-white/70 px-6 text-sm font-bold text-slate-700 transition-colors hover:border-emerald-400 hover:text-emerald-700">Conoce nuestros servicios</motion.a>
             </div>
             <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-emerald-900/10 pt-6">
               <div><ShieldCheck className="mb-2 text-emerald-700" size={20} /><p className="text-xs font-bold text-slate-800">Compra segura</p><p className="mt-1 text-[11px] text-slate-500">Experiencia protegida</p></div>
@@ -91,8 +91,8 @@ export function PharmacyStorefront() {
                 <motion.div whileHover={{ y: -5, scale: 1.015 }} transition={{ type: "spring", stiffness: 280, damping: 24 }} className="mt-[-2rem] flex min-h-40 flex-col justify-between rounded-3xl bg-violet-50 p-5"><div className="grid size-14 place-items-center rounded-2xl bg-white text-violet-600 shadow-sm"><HeartPulse size={28} /></div><div><p className="text-sm font-extrabold text-slate-900">Bienestar diario</p><p className="mt-1 text-xs text-slate-500">Piensa en ti</p></div></motion.div>
               </div>
               <div className="mt-5 flex items-center gap-3 rounded-2xl bg-slate-950 px-4 py-3 text-white"><span className="grid size-9 place-items-center rounded-xl bg-emerald-500"><Heart size={18} /></span><div><p className="text-xs font-bold">Tu salud merece atención</p><p className="mt-0.5 text-[10px] text-slate-400">Compra con información clara y responsable</p></div></div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
