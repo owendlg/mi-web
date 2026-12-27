@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { HeartPulse, Menu, PackageSearch, ShoppingBag, Sparkles, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const links = [
   { href: "/#inicio", label: "Inicio", icon: HeartPulse },
@@ -13,10 +12,8 @@ const links = [
 ];
 
 export function CortexShell({ children }: Readonly<{ children: React.ReactNode }>) {
-  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => setMenuOpen(false), [pathname]);
 
   return (
     <div className="min-h-dvh bg-[var(--canvas)] text-[var(--text)]">
