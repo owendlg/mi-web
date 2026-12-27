@@ -73,3 +73,21 @@ Implemented in:
 - `package.json` and `pnpm-lock.yaml`
 
 Motion now powers the hero entrance, interactive feature tiles, product card hover and filtering transitions, favorite/add-to-cart press feedback, the promotional section reveal, and the cart drawer enter/exit. Search keystrokes and category controls themselves are not animated to avoid adding latency to frequent interactions.
+
+
+## Editorial storefront redesign — 2026-12-27
+
+The storefront now follows a warm clinical-editorial direction: bone-white canvas, deep botanical green, restrained borders, serif display typography, asymmetrical hero composition, and a varied bento services layout. The floating navigation uses a translucent glass surface.
+
+### UI and interaction choices
+
+- **Motion 14.14.0** remains the single animation engine (`motion/react`): hero choreography, restrained product-card feedback, animated category indicator via `layoutId`, and the live cart slide-over.
+- **Aceternity UI patterns** informed the bento service composition and interactive section treatments. The components are adapted as local source rather than adding a second animation runtime; official registry: https://ui.aceternity.com/components.
+- **Tailwind CSS 4** remains responsible for responsive composition and visual tokens.
+- **lucide-react** supplies consistent iconography; **Sonner** provides interaction feedback.
+- Contextual catalog search indexes product names, categories, and descriptive keywords for everyday-care queries. It does not diagnose symptoms or recommend medication.
+- Prescription upload currently selects a local file and validates its size/type at the browser input. It does not upload or transmit the document; a secure backend and pharmacist workflow are required before production.
+
+### Current boundaries
+
+The catalog and COP prices remain illustrative. Cart and favorites are in-memory only. No payment, real order, prescription processing, pharmacist consultation, delivery booking, or inventory service is connected.
