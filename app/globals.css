@@ -931,3 +931,26 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 ::selection { background: rgba(16, 185, 129, 0.2); color: #064e3b; }
+
+
+/* FarmaNova · Glamour Hub inspired palette adaptation */
+:root {
+  --canvas: #fffdf8;
+  --surface-base: #fff8e9;
+  --surface: #ffffff;
+  --surface-strong: #fff2dc;
+  --line: rgba(46, 42, 45, 0.10);
+  --line-strong: rgba(46, 42, 45, 0.18);
+  --text: #2e2a2d;
+  --text-secondary: #6e626d;
+  --text-tertiary: #82777d;
+  --violet: #3f2b57;
+  --violet-bright: #e18340;
+  --phosphor: #edc047;
+  --danger: #b94d4d;
+}
+body { background: #fffdf8; color: #2e2a2d; }
+::selection { background: rgba(237, 192, 71, .35); color: #2e2a2d; }
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline-color: #e18340;
+}
