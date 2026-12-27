@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type MouseEvent } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowRight, Bandage, Clock3, Droplets, Heart, HeartPulse, Minus, PackageCheck, Plus, Search, ShieldCheck, ShoppingBag, Sparkles, Sun, Truck, X } from "lucide-react";
 import { toast } from "sonner";
@@ -159,7 +159,7 @@ export function PharmacyStorefront() {
 
       <AnimatePresence>
       {cartOpen && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="fixed inset-0 z-50 flex justify-end bg-slate-950/40 backdrop-blur-sm" role="presentation" onClick={() => setCartOpen(false)}>
-        <motion.aside initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", stiffness: 320, damping: 34 }} role="dialog" aria-modal="true" aria-label="Tu carrito" onClick={(event) => event.stopPropagation()} className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+        <motion.aside initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", stiffness: 320, damping: 34 }} role="dialog" aria-modal="true" aria-label="Tu carrito" onClick={(event: MouseEvent<HTMLDivElement>) => event.stopPropagation()} className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
           <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5"><div><p className="text-lg font-black text-slate-900">Tu carrito</p><p className="text-xs text-slate-500">{cartCount} producto(s) seleccionados</p></div><button type="button" onClick={() => setCartOpen(false)} aria-label="Cerrar carrito" className="grid size-10 place-items-center rounded-full bg-slate-100 text-slate-600"><X size={18}/></button></div>
           <div className="flex-1 overflow-y-auto px-6 py-5">
             {cartItems.length === 0 ? <div className="py-20 text-center"><ShoppingBag className="mx-auto text-slate-300" size={34}/><p className="mt-4 font-bold text-slate-800">Tu carrito está vacío</p><p className="mt-1 text-sm text-slate-500">Agrega productos del catálogo para comenzar.</p></div> : <div className="space-y-4">{cartItems.map((product)=>{const Icon=product.icon;return <div key={product.id} className="flex gap-4 border-b border-slate-100 pb-4"><span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${product.tone}`}><Icon size={25}/></span><div className="min-w-0 flex-1"><p className="text-sm font-bold text-slate-900">{product.name}</p><p className="mt-1 text-xs text-slate-500">{money(product.price)}</p><div className="mt-3 flex items-center gap-3"><button type="button" onClick={()=>changeQuantity(product.id,-1)} className="grid size-7 place-items-center rounded-full border border-slate-200 text-slate-600" aria-label="Restar uno"><Minus size={13}/></button><span className="text-xs font-bold text-slate-800">{cart[product.id]}</span><button type="button" onClick={()=>changeQuantity(product.id,1)} className="grid size-7 place-items-center rounded-full border border-slate-200 text-slate-600" aria-label="Agregar uno más"><Plus size={13}/></button></div></div><p className="text-sm font-extrabold text-slate-900">{money(product.price*cart[product.id])}</p></div>})}</div>}
