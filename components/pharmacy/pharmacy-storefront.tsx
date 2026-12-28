@@ -181,6 +181,54 @@ export function PharmacyStorefront() {
             </div>
           </section>
 
+          <section aria-labelledby="categorias-title" className="bg-white px-4 py-14 sm:px-7 lg:px-10 lg:py-20">
+            <div className="mx-auto max-w-[1380px]">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#3b8290]">Encuentra lo que necesitas</p>
+                  <h2 id="categorias-title" className="mt-2 font-serif text-3xl tracking-[-.035em] text-[#18364d] sm:text-4xl">Compra por <em className="font-normal text-[#3b8290]">categoría.</em></h2>
+                  <p className="mt-2 max-w-lg text-sm leading-6 text-[#718592]">Explora nuestras líneas de cuidado y llega más rápido a los productos que buscas.</p>
+                </div>
+                <button type="button" onClick={() => { setCategory("Todos"); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="inline-flex h-10 items-center gap-2 self-start rounded-full border border-[#dce8ee] px-4 text-xs font-semibold text-[#315b73] transition hover:border-[#3b8290] hover:bg-[#f4f8fa] sm:self-auto">Ver todo el catálogo <ArrowUpRight size={15}/></button>
+              </div>
+
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                {[
+                  { name: "Cuidado diario", value: "Cuidado Diario", detail: "Higiene y esenciales", icon: Droplets, tone: "bg-[#eaf3f7] text-[#3b8290]" },
+                  { name: "Dermocosmética", value: "Dermocosmética", detail: "Piel y protección", icon: Sun, tone: "bg-[#f3f6ed] text-[#66836e]" },
+                  { name: "Vitaminas", value: "Vitaminas", detail: "Bienestar cotidiano", icon: Sparkles, tone: "bg-[#eef1f8] text-[#617b9a]" },
+                  { name: "Botiquín", value: "Botiquín", detail: "Cuidado en casa", icon: Bandage, tone: "bg-[#f8efeb] text-[#a36e62]" },
+                  { name: "Bienestar", value: "Todos", detail: "Descubre la selección", icon: HeartPulse, tone: "bg-[#edf4f2] text-[#4d827a]" },
+                ].map(({ name, value, detail, icon: Icon, tone }) => (
+                  <motion.button key={name} type="button" whileHover={{ y: -4 }} whileTap={{ scale: .98 }} onClick={() => { setCategory(value); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="group flex min-h-[178px] flex-col items-start justify-between rounded-[1.4rem] border border-[#e1ebef] bg-[#fbfdfe] p-4 text-left transition hover:border-[#9fc4d0] hover:bg-[#f4f9fb] hover:shadow-[0_18px_35px_-28px_rgba(24,54,77,.45)] sm:min-h-[194px] sm:p-5">
+                    <span className={`grid size-12 place-items-center rounded-2xl transition group-hover:scale-105 ${tone}`}><Icon size={23} strokeWidth={1.7}/></span>
+                    <span><span className="block text-sm font-semibold text-[#18364d]">{name}</span><span className="mt-1 block text-[10px] text-[#81939d]">{detail}</span></span>
+                    <span className="flex size-7 items-center justify-center self-end rounded-full border border-[#dce8ee] text-[#3b8290] transition group-hover:border-[#3b8290] group-hover:bg-[#3b8290] group-hover:text-white"><ArrowUpRight size={14}/></span>
+                  </motion.button>
+                ))}
+              </div>
+
+              <div className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_.85fr]">
+                <div className="relative isolate overflow-hidden rounded-[1.7rem] bg-[#18364d] p-6 text-white sm:p-9">
+                  <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 size-72 rounded-full border border-white/15 sm:size-96"/>
+                  <div aria-hidden="true" className="absolute -bottom-32 right-[25%] -z-10 size-64 rounded-full border border-white/10"/>
+                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#b8d5df]">Una rutina que te hace bien</p>
+                  <h3 className="mt-3 max-w-md font-serif text-3xl leading-tight sm:text-4xl">Pequeños hábitos, grandes cuidados.</h3>
+                  <p className="mt-3 max-w-md text-xs leading-6 text-white/75 sm:text-sm">Encuentra esenciales para tu día a día y construye una rutina de bienestar a tu manera.</p>
+                  <button type="button" onClick={() => { setCategory("Cuidado Diario"); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-xs font-bold text-[#18364d] transition hover:bg-[#dcecf1]">Explorar cuidado diario <ArrowUpRight size={15}/></button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <button type="button" onClick={() => { setCategory("Dermocosmética"); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="group flex min-h-[210px] flex-col justify-between rounded-[1.7rem] border border-[#dce8ee] bg-[#edf4f7] p-4 text-left transition hover:bg-[#e2eef3] sm:p-5">
+                    <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#3b8290]"><Sun size={21}/></span><span><span className="block font-serif text-xl text-[#18364d]">Cuida tu piel</span><span className="mt-1 block text-[10px] text-[#718592]">Hidratación y protección</span></span><ArrowUpRight size={17} className="self-end text-[#3b8290] transition group-hover:translate-x-1 group-hover:-translate-y-1"/>
+                  </button>
+                  <button type="button" onClick={() => { setCategory("Botiquín"); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="group flex min-h-[210px] flex-col justify-between rounded-[1.7rem] border border-[#e6e9e2] bg-[#f4f6f1] p-4 text-left transition hover:bg-[#eaf0e7] sm:p-5">
+                    <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#66836e]"><Bandage size={21}/></span><span><span className="block font-serif text-xl text-[#18364d]">Tenlo a mano</span><span className="mt-1 block text-[10px] text-[#718592]">Esenciales para el hogar</span></span><ArrowUpRight size={17} className="self-end text-[#66836e] transition group-hover:translate-x-1 group-hover:-translate-y-1"/>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section className="border-y border-[#dce8ee] bg-[#eaf3f7] px-4 py-5 sm:px-7 lg:px-10">
             <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-4 text-xs text-[#64766e]">
               <span className="flex items-center gap-2"><Truck size={17} /> Opciones de entrega por cobertura</span>
