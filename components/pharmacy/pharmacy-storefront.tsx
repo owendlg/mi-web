@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type ChangeEvent, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type MouseEvent } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   ArrowRight, ArrowUpRight, Bandage, Check, Clock3,
@@ -44,6 +44,8 @@ export function PharmacyStorefront() {
   const [cartOpen, setCartOpen] = useState(false);
   const [favorites, setFavorites] = useState<number[]>([]);
   const [fileName, setFileName] = useState("");
+  const [activePromo, setActivePromo] = useState(0);
+  const [promoPaused, setPromoPaused] = useState(false);
   const uploadRef = useRef<HTMLInputElement>(null);
 
   const filtered = useMemo(() => products.filter((product) => {
@@ -52,6 +54,23 @@ export function PharmacyStorefront() {
     const matchesQuery = searchable.includes(query.trim().toLowerCase());
     return matchesCategory && matchesQuery;
   }), [category, query]);
+
+
+  const promoSlides = [
+    { eyebrow: "ESPECIAL DE TEMPORADA", title: "Pequeños cuidados, grandes beneficios.", description: "Explora productos esenciales para tu rutina diaria y encuentra tus favoritos en FarmaNova.", tag: "Selección destacada", note: "Cuidado diario", icon: HeartPulse, tint: "from-[#3f2b57] to-[#604477]" },
+    { eyebrow: "DERMOCOSMÉTICA", title: "Tu piel merece un cuidado especial.", description: "Descubre opciones de hidratación y protección para acompañar tu rutina de cuidado personal.", tag: "Favoritos para tu piel", note: "Protección y bienestar", icon: Sun, tint: "from-[#a65e51] to-[#e18340]" },
+    { eyebrow: "PROMOCIONES FARMANOVA", title: "Pronto, más razones para cuidarte.", description: "Este espacio estará dedicado a descuentos, novedades y productos seleccionados. Explora el catálogo disponible.", tag: "Novedades y descuentos", note: "Ofertas por descubrir", icon: Sparkles, tint: "from-[#8b6b3c] to-[#c49a45]" },
+  ];
+
+  useEffect(() => {
+    if (promoPaused) return;
+    const timer = window.setInterval(() => setActivePromo((current) => (current + 1) % promoSlides.length), 5000);
+    return () => window.clearInterval(timer);
+  }, [promoPaused, promoSlides.length]);
+
+  function changePromo(direction: number) {
+    setActivePromo((current) => (current + direction + promoSlides.length) % promoSlides.length);
+  }
 
   const cartItems = products.filter((product) => (cart[product.id] ?? 0) > 0);
   const cartCount = Object.values(cart).reduce((sum, amount) => sum + amount, 0);
@@ -135,6 +154,55 @@ export function PharmacyStorefront() {
                 </div>
                 <div className="absolute -bottom-5 -left-3 hidden rounded-full border border-[#eadfce] bg-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[.14em] text-[#6e5a70] shadow-sm sm:block">Cuidado confiable para cada día</div>
               </motion.div>
+            </div>
+          </section>
+
+
+          <section aria-label="Promociones y productos destacados" className="bg-[#fffdf8] px-4 pb-12 pt-5 sm:px-7 lg:px-10 lg:pb-16">
+            <div className="mx-auto max-w-[1380px]">
+              <div
+                className="relative isolate overflow-hidden rounded-[2rem] shadow-[0_25px_70px_-42px_rgba(63,43,87,.55)]"
+                onMouseEnter={() => setPromoPaused(true)}
+                onMouseLeave={() => setPromoPaused(false)}
+                onFocusCapture={() => setPromoPaused(true)}
+                onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPromoPaused(false); }}
+                onTouchStart={() => setPromoPaused(true)}
+                onTouchEnd={() => setPromoPaused(false)}
+              >
+                <AnimatePresence mode="wait">
+                  {promoSlides.map((slide, index) => index === activePromo && (
+                    <motion.div key={index} initial={{ opacity: 0, x: 22 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -22 }} transition={{ duration: .42, ease: "easeOut" }} className={`relative min-h-[300px] overflow-hidden bg-gradient-to-br ${slide.tint} px-6 py-9 text-white sm:min-h-[340px] sm:px-12 sm:py-12 lg:px-16`}>
+                      <div aria-hidden="true" className="absolute -right-12 -top-28 size-80 rounded-full border border-white/15 sm:right-12 sm:size-[26rem]" />
+                      <div aria-hidden="true" className="absolute -bottom-36 right-[18%] size-72 rounded-full border border-white/10" />
+                      <div className="relative z-10 grid items-center gap-8 md:grid-cols-[1fr_auto]">
+                        <div className="max-w-2xl">
+                          <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#f8d98a]">{slide.eyebrow}</p>
+                          <h2 className="mt-4 max-w-xl font-serif text-4xl leading-[1.03] tracking-[-.035em] sm:text-5xl lg:text-6xl">{slide.title}</h2>
+                          <p className="mt-5 max-w-lg text-sm leading-6 text-white/80 sm:text-base">{slide.description}</p>
+                          <div className="mt-7 flex flex-wrap items-center gap-3">
+                            <a href="#catalogo" className="inline-flex h-12 items-center gap-3 rounded-full bg-[#edc047] px-5 text-xs font-bold text-[#2e2a2d] transition hover:bg-white">Explorar productos <ArrowUpRight size={16}/></a>
+                            <span className="rounded-full border border-white/30 px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-white/90">{slide.tag}</span>
+                          </div>
+                        </div>
+                        <div className="hidden md:flex md:justify-center">
+                          <div className="grid size-44 place-items-center rounded-[2.5rem] border border-white/25 bg-white/10 shadow-2xl backdrop-blur-sm lg:size-56">
+                            <slide.icon size={88} strokeWidth={1} className="text-[#f8d98a]"/>
+                          </div>
+                        </div>
+                      </div>
+                      <p className="absolute bottom-5 right-7 hidden text-[9px] font-semibold uppercase tracking-[.18em] text-white/55 sm:block">{slide.note}</p>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+                <div className="absolute bottom-5 left-6 z-20 flex items-center gap-2 sm:left-12">
+                  {promoSlides.map((slide, index) => <button key={slide.eyebrow} type="button" onClick={() => setActivePromo(index)} aria-label={`Ver promoción ${index + 1}`} aria-current={activePromo === index} className={`h-1.5 rounded-full transition-all ${activePromo === index ? "w-8 bg-[#edc047]" : "w-3 bg-white/50 hover:bg-white"}`} />)}
+                </div>
+                <div className="absolute bottom-4 right-5 z-20 flex items-center gap-2 sm:bottom-5 sm:right-7">
+                  <button type="button" onClick={() => changePromo(-1)} aria-label="Promoción anterior" className="grid size-9 place-items-center rounded-full border border-white/35 bg-black/10 text-white backdrop-blur transition hover:bg-white/20"><ArrowRight size={15} className="rotate-180"/></button>
+                  <button type="button" onClick={() => changePromo(1)} aria-label="Siguiente promoción" className="grid size-9 place-items-center rounded-full border border-white/35 bg-black/10 text-white backdrop-blur transition hover:bg-white/20"><ArrowRight size={15}/></button>
+                </div>
+              </div>
+              <p className="mt-3 text-right text-[10px] text-[#9a8d84]">Contenido promocional de demostración; descuentos y precios estarán sujetos a campañas reales.</p>
             </div>
           </section>
 
