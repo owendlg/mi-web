@@ -16,9 +16,6 @@ export function CortexShell({ children }: Readonly<{ children: React.ReactNode }
 
   return (
     <div className="min-h-dvh bg-[#f6fafc] text-[#1e2e3b]">
-      <div className="bg-[#18364d] px-4 py-2.5 text-center text-[9px] font-semibold uppercase tracking-[.2em] text-[#eaf3f7] sm:text-[10px]">
-        Un detalle para ti · descubre una nueva forma de cuidarte
-      </div>
       <header className="sticky top-0 z-40 mx-auto max-w-[1480px] px-3 pt-3 sm:px-6">
         <div className="relative rounded-[1.35rem] border border-[#dce8ee] bg-[#f6fafc]/95 shadow-[0_14px_45px_-30px_rgba(24,54,77,.42)] backdrop-blur-xl">
           <div className="mx-auto flex min-h-[76px] items-center justify-between gap-3 px-4 sm:px-7">
@@ -26,7 +23,6 @@ export function CortexShell({ children }: Readonly<{ children: React.ReactNode }
               <span className="grid size-11 place-items-center rounded-2xl bg-[#18364d] text-[#a7c7d2]"><HeartPulse size={22} strokeWidth={1.8} /></span>
               <span className="leading-tight">
                 <span className="block font-serif text-[23px] font-semibold tracking-[-.055em] text-[#1e2e3b]">Farma<span className="text-[#3b8290]">Nova</span></span>
-                <span className="hidden text-[8px] font-semibold uppercase tracking-[.2em] text-[#81939d] sm:block">Cuidado que inspira</span>
               </span>
             </Link>
 
