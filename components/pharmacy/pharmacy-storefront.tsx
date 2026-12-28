@@ -105,7 +105,7 @@ export function PharmacyStorefront() {
     <MotionConfig reducedMotion="user">
       <CortexShell>
         <div className="bg-[#f6fafc] text-[#1e2e3b]">
-          <section aria-label="Atención médica y farmacéutica" className="relative overflow-hidden bg-[#f4f8fa] px-4 pb-14 pt-10 sm:px-7 lg:px-10 lg:pb-20 lg:pt-16">
+          <section id="inicio" aria-label="Atención médica y farmacéutica" className="relative overflow-hidden bg-[#f4f8fa] px-4 pb-14 pt-10 sm:px-7 lg:px-10 lg:pb-20 lg:pt-16">
             <div className="mx-auto grid max-w-[1380px] items-center gap-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
               <div className="max-w-xl">
                 <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#3b8290]"><span className="h-px w-8 bg-[#3b8290]"/> CUIDADO Y CONFIANZA EN CADA MOMENTO</p>
