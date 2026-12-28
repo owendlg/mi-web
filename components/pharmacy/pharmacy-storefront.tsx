@@ -105,60 +105,7 @@ export function PharmacyStorefront() {
     <MotionConfig reducedMotion="user">
       <CortexShell>
         <div className="bg-[#fffdf8] text-[#2e2a2d]">
-          <section id="inicio" className="relative isolate overflow-hidden bg-[#fffdf8] px-4 pb-16 pt-10 sm:px-7 lg:px-10 lg:pb-24 lg:pt-16">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-24 h-[34rem] w-[34rem] rounded-full bg-[#f8edcf] blur-3xl" />
-            <div className="relative mx-auto grid max-w-[1380px] items-center gap-10 lg:grid-cols-[.92fr_1.08fr] lg:gap-14">
-              <motion.div initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }} className="relative z-10 max-w-[620px]">
-                <motion.p variants={reveal} className="mb-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-[#8b6b3c]"><span className="h-px w-7 bg-[#8b6b3c]" /> TU FARMACIA · SALUD · BIENESTAR</motion.p>
-                <motion.h1 variants={reveal} className="font-serif text-[clamp(3.1rem,6.5vw,6rem)] leading-[.98] tracking-[-.055em] text-[#2e2a2d]">Tu farmacia de confianza, <em className="font-normal text-[#e18340]">más cerca.</em></motion.h1>
-                <motion.p variants={reveal} className="mt-7 max-w-[510px] text-base leading-7 text-[#64756f] sm:text-lg">Encuentra medicamentos de venta libre, cuidado personal, dermocosmética y productos para tu bienestar en un solo lugar. FarmaNova te ayuda a encontrar lo que necesitas con información clara y atención cercana.</motion.p>
-                <motion.div variants={reveal} className="mt-9 flex flex-wrap items-center gap-3">
-                  <a href="#catalogo" className="group inline-flex h-13 items-center gap-4 rounded-full bg-[#3f2b57] px-6 text-sm font-semibold text-white shadow-lg shadow-[#3f2b57]/15 transition hover:bg-[#563b70]">Ver productos <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
-                  <a href="#servicios" className="inline-flex h-13 items-center gap-2 rounded-full border border-[#eadfce] px-6 text-sm font-semibold text-[#3f2b57] transition hover:border-[#e18340] hover:bg-[#fff8e9]">Nuestros servicios</a>
-                </motion.div>
-                <motion.div variants={reveal} className="mt-10 grid max-w-[510px] grid-cols-3 gap-3 border-t border-[#eadfce] pt-6">
-                  <div className="flex flex-col gap-2"><span className="grid size-10 place-items-center rounded-xl bg-[#fff2dc] text-[#3f2b57]"><ShieldCheck size={19}/></span><span className="text-[11px] font-semibold leading-4 text-[#6e626d]">Compra informada</span></div>
-                  <div className="flex flex-col gap-2"><span className="grid size-10 place-items-center rounded-xl bg-[#f8edcf] text-[#8b6b3c]"><PackageCheck size={19}/></span><span className="text-[11px] font-semibold leading-4 text-[#6e626d]">Productos para tu salud</span></div>
-                  <div className="flex flex-col gap-2"><span className="grid size-10 place-items-center rounded-xl bg-[#f7e8e0] text-[#a65e51]"><HeartPulse size={19}/></span><span className="text-[11px] font-semibold leading-4 text-[#6e626d]">Bienestar diario</span></div>
-                </motion.div>
-              </motion.div>
-
-              <motion.div initial={{ opacity: 0, y: 24, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .75, ease: [.22, 1, .36, 1], delay: .12 }} className="relative mx-auto w-full max-w-[690px]">
-                <div className="relative min-h-[440px] overflow-hidden rounded-[2rem] border border-[#eadfce] bg-[#f7eee2] p-5 shadow-[0_35px_90px_-45px_rgba(63,43,87,.38)] sm:min-h-[550px] sm:p-8">
-                  <div aria-hidden="true" className="absolute inset-0 opacity-60" style={{ backgroundImage: "linear-gradient(135deg, rgba(255,253,248,.94), rgba(248,237,207,.55)), radial-gradient(#3f2b57 0.7px, transparent 0.7px)", backgroundSize: "auto, 19px 19px" }} />
-                  <div className="absolute -right-20 -top-24 size-80 rounded-full border border-[#edc047]/60" />
-                  <div className="absolute -right-4 -top-10 size-64 rounded-full border border-[#e18340]/25" />
-                  <div className="relative z-10 flex items-center justify-between">
-                    <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8b6b3c]">FarmaNova · farmacia</p><p className="mt-2 font-serif text-2xl text-[#2e2a2d] sm:text-3xl">Salud a tu alcance.</p></div>
-                    <span className="grid size-12 place-items-center rounded-2xl bg-[#3f2b57] text-[#edc047] shadow-lg"><HeartPulse size={24}/></span>
-                  </div>
-
-                  <div className="absolute inset-x-5 top-[23%] bottom-[15%] z-10 grid grid-cols-[1fr_1.12fr_1fr] gap-2 sm:inset-x-9 sm:gap-4">
-                    <div className="flex flex-col justify-center gap-3 rounded-2xl border border-white/80 bg-white/65 p-2 shadow-sm backdrop-blur sm:p-4">
-                      <div className="rounded-xl bg-[#fff2dc] p-3 text-center"><div className="mx-auto grid size-10 place-items-center rounded-lg bg-[#e18340] text-white"><Plus size={23}/></div><p className="mt-2 text-[8px] font-bold uppercase tracking-wider text-[#6e626d] sm:text-[10px]">Primeros auxilios</p></div>
-                      <div className="rounded-xl bg-[#f8edcf] p-3 text-center"><div className="mx-auto h-12 w-8 rounded-md border border-[#e5c98c] bg-gradient-to-b from-white to-[#f4dca0] shadow-sm"/><p className="mt-2 text-[8px] font-bold uppercase tracking-wider text-[#6e626d] sm:text-[10px]">Cuidado diario</p></div>
-                    </div>
-                    <div className="flex flex-col justify-center gap-3 rounded-2xl border border-white/80 bg-white/75 p-2 shadow-md backdrop-blur sm:p-4">
-                      <div className="rounded-xl bg-[#3f2b57] p-3 text-white"><div className="flex items-center justify-between"><span className="text-[8px] font-bold uppercase tracking-[.16em] text-[#edc047] sm:text-[10px]">Tu farmacia</span><HeartPulse size={16} className="text-[#edc047]"/></div><div className="mt-3 flex items-center justify-center"><div className="relative grid size-20 place-items-center rounded-2xl bg-white text-[#3f2b57] shadow-inner sm:size-28"><div className="absolute h-12 w-4 rounded-sm bg-[#e18340] sm:h-16"/><div className="absolute h-4 w-12 rounded-sm bg-[#e18340] sm:w-16"/></div></div><p className="mt-3 text-center font-serif text-lg text-white sm:text-xl">FarmaNova</p></div>
-                      <div className="flex items-center justify-center gap-2 rounded-xl bg-[#fff8e9] px-2 py-3 text-center"><ShieldCheck size={16} className="shrink-0 text-[#8b6b3c]"/><span className="text-[8px] font-semibold text-[#6e626d] sm:text-[10px]">Orientación responsable</span></div>
-                    </div>
-                    <div className="flex flex-col justify-center gap-3 rounded-2xl border border-white/80 bg-white/65 p-2 shadow-sm backdrop-blur sm:p-4">
-                      <div className="rounded-xl bg-[#f7e8e0] p-3 text-center"><div className="mx-auto grid size-10 place-items-center rounded-full bg-[#e18340] text-white"><HeartPulse size={20}/></div><p className="mt-2 text-[8px] font-bold uppercase tracking-wider text-[#6e626d] sm:text-[10px]">Bienestar</p></div>
-                      <div className="rounded-xl bg-[#eee7f2] p-3 text-center"><div className="mx-auto flex h-8 w-12 items-center justify-center rounded-full border border-[#3f2b57]/20 bg-white"><span className="h-5 w-5 rounded-full bg-[#edc047]"/></div><p className="mt-2 text-[8px] font-bold uppercase tracking-wider text-[#6e626d] sm:text-[10px]">Vitaminas</p></div>
-                    </div>
-                  </div>
-
-                  <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-5 left-5 right-5 z-20 flex items-center justify-between rounded-2xl border border-white/80 bg-white/90 p-3 shadow-lg backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:p-4">
-                    <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-[#f8edcf] text-[#3f2b57]"><Truck size={18}/></span><div><p className="text-xs font-semibold text-[#2e2a2d]">Tu farmacia, más cerca</p><p className="mt-1 text-[10px] text-[#82777d]">Consulta las opciones de atención y entrega.</p></div></div><ArrowUpRight size={18} className="text-[#e18340]"/>
-                  </motion.div>
-                </div>
-                <div className="absolute -bottom-5 -left-3 hidden rounded-full border border-[#eadfce] bg-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[.14em] text-[#6e5a70] shadow-sm sm:block">Cuidado confiable para cada día</div>
-              </motion.div>
-            </div>
-          </section>
-
-
-          <section aria-label="Promociones y productos destacados" className="bg-[#fffdf8] px-4 pb-12 pt-5 sm:px-7 lg:px-10 lg:pb-16">
+          <section id="inicio" aria-label="Promociones y productos destacados" className="scroll-mt-24 bg-[#fffdf8] px-4 pb-12 pt-10 sm:px-7 lg:px-10 lg:pb-16">
             <div className="mx-auto max-w-[1380px]">
               <div
                 className="relative isolate overflow-hidden rounded-[2rem] shadow-[0_25px_70px_-42px_rgba(63,43,87,.55)]"
