@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type MouseEvent } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
-  ArrowRight, ArrowUpRight, Bandage, Check, Clock3,
+  ArrowRight, ArrowUpRight, Bandage, Check, Clock3, House, LayoutGrid, Tag,
   Droplets, FileText, Heart, HeartPulse, Leaf, Minus, PackageCheck, Plus,
   Search, ShieldCheck, ShoppingBag, Sparkles, Sun, Truck, UploadCloud, X,
 } from "lucide-react";
@@ -104,32 +104,17 @@ export function PharmacyStorefront() {
   return (
     <MotionConfig reducedMotion="user">
       <CortexShell>
-        <div className="bg-[#f6fafc] text-[#1e2e3b]">
-          <section id="inicio" aria-label="Atención médica y farmacéutica" className="relative overflow-hidden bg-[#f4f8fa] px-4 pb-14 pt-10 sm:px-7 lg:px-10 lg:pb-20 lg:pt-16">
-            <div className="mx-auto grid max-w-[1380px] items-center gap-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
-              <div className="max-w-xl">
-                <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#3b8290]"><span className="h-px w-8 bg-[#3b8290]"/> CUIDADO Y CONFIANZA EN CADA MOMENTO</p>
-                <h1 className="mt-5 font-serif text-[2.65rem] leading-[1.04] tracking-[-.04em] text-[#18364d] sm:text-5xl lg:text-[4.25rem]">Tu salud merece una atención <em className="font-normal text-[#3b8290]">cercana.</em></h1>
-                <p className="mt-6 max-w-lg text-sm leading-7 text-[#607482] sm:text-base">Encuentra productos para tu bienestar y descubre una farmacia que pone en el centro lo más importante: tu salud.</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a href="#catalogo" className="inline-flex h-12 items-center gap-3 rounded-full bg-[#18364d] px-6 text-xs font-bold text-white shadow-lg shadow-[#18364d]/15 transition hover:-translate-y-0.5 hover:bg-[#315b73]">Ver productos <ArrowUpRight size={16}/></a>
-                  <a href="#servicios" className="inline-flex h-12 items-center rounded-full border border-[#cbdce4] bg-white px-6 text-xs font-semibold text-[#315b73] transition hover:bg-[#eaf3f7]">Conoce nuestros servicios</a>
-                </div>
-                <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#dce8ee] pt-5 text-[11px] font-medium text-[#607482]">
-                  <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-[#3b8290]"/> Compra informada</span>
-                  <span className="flex items-center gap-2"><HeartPulse size={16} className="text-[#3b8290]"/> Bienestar diario</span>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-3 sm:gap-5">
-                <figure className="group relative mt-8 overflow-hidden rounded-[1.7rem] bg-[#dce8ee] shadow-xl shadow-[#18364d]/10 sm:mt-12">
-                  <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="Profesional de salud atendiendo a un paciente" className="h-[280px] w-full object-cover transition duration-700 group-hover:scale-[1.04] sm:h-[420px]"/>
-                  <figcaption className="absolute inset-x-3 bottom-3 rounded-xl border border-white/60 bg-white/90 p-3 text-xs font-semibold text-[#18364d] shadow-lg backdrop-blur sm:inset-x-4 sm:bottom-4 sm:p-4">Atención médica cercana</figcaption>
-                </figure>
-                <figure className="group relative overflow-hidden rounded-[1.7rem] bg-[#dce8ee] shadow-xl shadow-[#18364d]/10">
-                  <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=85" alt="Estanterías y productos de una farmacia" className="h-[280px] w-full object-cover transition duration-700 group-hover:scale-[1.04] sm:h-[420px]"/>
-                  <figcaption className="absolute inset-x-3 bottom-3 rounded-xl border border-white/60 bg-white/90 p-3 text-xs font-semibold text-[#18364d] shadow-lg backdrop-blur sm:inset-x-4 sm:bottom-4 sm:p-4">Acompañamiento farmacéutico</figcaption>
-                </figure>
-              </div>
+        <div className="bg-[#f6fafc] pb-24 text-[#1e2e3b] md:pb-0">
+          <section id="inicio" aria-label="Fotografías destacadas de FarmaNova" className="bg-[#f4f8fa] px-3 pb-7 pt-4 sm:px-7 sm:pb-10 sm:pt-6 lg:px-10">
+            <div className="mx-auto grid max-w-[1380px] grid-cols-2 gap-3 sm:gap-5">
+              <a href="#catalogo" className="group relative min-h-[300px] overflow-hidden rounded-[1.5rem] bg-[#dce8ee] shadow-lg shadow-[#18364d]/10 sm:min-h-[480px] sm:rounded-[2rem]">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=90" alt="Profesional de salud en consulta" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"/>
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102d43]/75 to-transparent px-4 pb-4 pt-16 text-xs font-semibold text-white sm:px-6 sm:pb-6 sm:text-base">Consulta y cuidado</span>
+              </a>
+              <a href="#catalogo" className="group relative mt-7 min-h-[300px] overflow-hidden rounded-[1.5rem] bg-[#dce8ee] shadow-lg shadow-[#18364d]/10 sm:mt-12 sm:min-h-[480px] sm:rounded-[2rem]">
+                <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1100&q=90" alt="Interior de una farmacia con productos de salud" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"/>
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102d43]/75 to-transparent px-4 pb-4 pt-16 text-xs font-semibold text-white sm:px-6 sm:pb-6 sm:text-base">Explora la farmacia</span>
+              </a>
             </div>
           </section>
 
@@ -181,7 +166,7 @@ export function PharmacyStorefront() {
             </div>
           </section>
 
-          <section aria-labelledby="categorias-title" className="bg-white px-4 py-14 sm:px-7 lg:px-10 lg:py-20">
+          <section id="categorias" aria-labelledby="categorias-title" className="scroll-mt-24 bg-white px-4 py-14 sm:px-7 lg:px-10 lg:py-20">
             <div className="mx-auto max-w-[1380px]">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
@@ -336,9 +321,15 @@ export function PharmacyStorefront() {
             </div>
           </section>
 
-          <motion.button type="button" onClick={() => setCartOpen(true)} whileTap={{ scale: .97 }} className="fixed bottom-5 right-5 z-40 inline-flex h-14 items-center gap-3 rounded-full border border-white/20 bg-[#1e2e3b] px-5 text-sm font-semibold text-white shadow-[0_16px_40px_-16px_rgba(23,58,54,.65)] transition hover:bg-[#4e3768]" aria-label={`Abrir bolsa, ${cartCount} artículos`}>
-            <span className="relative"><ShoppingBag size={19} />{cartCount > 0 && <span className="absolute -right-2 -top-2 grid size-5 place-items-center rounded-full bg-[#d9e6d8] text-[10px] font-bold text-[#18364d]">{cartCount}</span>}</span><span>Tu bolsa</span>{cartCount > 0 && <span className="border-l border-white/20 pl-3 text-xs text-[#f8e7bd]">{money(total)}</span>}
-          </motion.button>
+          <nav aria-label="Navegación inferior" className="fixed inset-x-0 bottom-0 z-40 border-t border-[#dce8ee] bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 shadow-[0_-12px_35px_-25px_rgba(24,54,77,.35)] backdrop-blur-xl md:hidden">
+            <div className="mx-auto grid max-w-lg grid-cols-5 gap-1">
+              <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[#18364d] transition hover:bg-[#edf4f7]"><House size={20}/><span className="text-[10px] font-semibold">Inicio</span></button>
+              <button type="button" onClick={() => document.getElementById("categorias")?.scrollIntoView({ behavior: "smooth" })} className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[#607482] transition hover:bg-[#edf4f7]"><LayoutGrid size={20}/><span className="text-[10px] font-medium">Categorías</span></button>
+              <button type="button" onClick={() => setCartOpen(true)} className="relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[#607482] transition hover:bg-[#edf4f7]"><ShoppingBag size={20}/>{cartCount > 0 && <span className="absolute right-5 top-1 grid min-w-4 place-items-center rounded-full bg-[#3b8290] px-1 text-[9px] font-bold text-white">{cartCount}</span>}<span className="text-[10px] font-medium">Bolsa</span></button>
+              <button type="button" onClick={() => document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" })} className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[#607482] transition hover:bg-[#edf4f7]"><Tag size={20}/><span className="text-[10px] font-medium">Ofertas</span></button>
+              <button type="button" onClick={() => document.getElementById("servicios")?.scrollIntoView({ behavior: "smooth" })} className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[#607482] transition hover:bg-[#edf4f7]"><HeartPulse size={20}/><span className="text-[10px] font-medium">Servicios</span></button>
+            </div>
+          </nav>
 
           <AnimatePresence>
             {cartOpen && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .18 }} className="fixed inset-0 z-50 flex justify-end bg-[#142c28]/40 backdrop-blur-sm" role="presentation" onClick={() => setCartOpen(false)}>
