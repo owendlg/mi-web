@@ -1,74 +1,56 @@
 @import "tailwindcss";
 
-/* Identidad visual global de FarmaNova */
 :root {
   color-scheme: light;
-  --color-marca: #07358f;
-  --color-marca-secundario: #1554d1;
+  --color-marca: #0056b3;
+  --color-marca-oscuro: #003f86;
+  --color-marca-claro: #eaf3ff;
+  --color-menta: #45d6ad;
+  --color-menta-oscuro: #087f62;
   --color-fondo: #ffffff;
-  --color-superficie: #f3f6fb;
-  --color-superficie-alterna: #e8eef8;
-  --color-texto: #202b3a;
-  --color-texto-secundario: #526174;
-  --color-borde: #dce5f2;
+  --color-superficie: #f5f8fc;
+  --color-superficie-alterna: #edf3fa;
+  --color-texto: #172b4d;
+  --color-texto-secundario: #52647a;
+  --color-borde: #dce5ef;
   --color-peligro: #b42318;
-  --fuente-principal: Arial, Helvetica, sans-serif;
-  --radio-pequeno: 4px;
-  --radio-medio: 8px;
+  --familia-titulos: var(--fuente-titulos), "Plus Jakarta Sans", sans-serif;
+  --familia-cuerpo: var(--fuente-texto), Inter, Arial, sans-serif;
   --ancho-contenido: 1480px;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  min-height: 100%;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--color-fondo);
   color: var(--color-texto);
-  font-family: var(--fuente-principal);
+  font-family: var(--familia-cuerpo);
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--familia-titulos);
+  font-weight: 600;
 }
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-marca-secundario);
+  outline: 2px solid var(--color-marca);
   outline-offset: 3px;
 }
-
-::selection {
-  background: rgb(21 84 209 / 18%);
-  color: var(--color-marca);
+:where(.precio, .descuento, .gramaje, [data-numerico="true"]) {
+  font-variant-numeric: tabular-nums;
 }
+::selection { background: rgb(0 86 179 / 16%); color: var(--color-marca-oscuro); }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
   }
 }
