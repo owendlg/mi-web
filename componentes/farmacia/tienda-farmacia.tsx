@@ -81,7 +81,7 @@ export function TiendaFarmacia() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <PharmacyShell>
+      <EstructuraFarmacia>
         <div className="bg-[#f6fafc] pb-24 text-[#1e2e3b] md:pb-0">
           <section id="inicio" aria-label="Bienvenido a FarmaNova" className="bg-white">
             <div
@@ -328,7 +328,7 @@ export function TiendaFarmacia() {
             </motion.div>}
           </AnimatePresence>
         </div>
-      </PharmacyShell>
+      </EstructuraFarmacia>
     </MotionConfig>
   );
 }
