@@ -19,8 +19,8 @@ const fuenteTexto = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "FARMADON | Tu farmacia digital",
-  description: "FARMADON: productos de cuidado personal, bienestar y farmacia en un solo lugar.",
+  title: "FarMaDon | Tu farmacia digital",
+  description: "FarMaDon: productos de cuidado personal, bienestar y farmacia en un solo lugar.",
   icons: { icon: "/icon.svg" },
 };
 
