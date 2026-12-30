@@ -8,7 +8,7 @@ import {
   Search, ShieldCheck, ShoppingBag, Sparkles, Sun, Truck, UploadCloud, X,
 } from "lucide-react";
 import { toast } from "sonner";
-import { CortexShell } from "@/components/layout/cortex-shell";
+import { CortexShell } from "@/components/layout/pharmacy-shell";
 
 type Product = {
   id: number;
@@ -103,7 +103,7 @@ export function PharmacyStorefront() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <CortexShell>
+      <PharmacyShell>
         <div className="bg-[#f6fafc] pb-24 text-[#1e2e3b] md:pb-0">
           <section id="inicio" aria-label="Bienvenido a FarmaNova" className="bg-white">
             <div
@@ -350,7 +350,7 @@ export function PharmacyStorefront() {
             </motion.div>}
           </AnimatePresence>
         </div>
-      </CortexShell>
+      </PharmacyShell>
     </MotionConfig>
   );
 }
