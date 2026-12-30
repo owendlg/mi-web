@@ -1,41 +1,25 @@
 # Claude Code — FarmaNova
 
-Before planning or editing, read the repository-root `AGENTS.md` and `LIBRARY_FIRST_POLICY.md`. The library-first policy is mandatory for every agent.
+Before planning or editing, read `AGENTS.md`, `LIBRARY_FIRST_POLICY.md`, `DESIGN_DIRECTION.md`, and `TECH_STACK.md`.
 
-Also consult:
-- `DESIGN_DIRECTION.md` for the pharmacy visual direction.
-- `TECH_STACK.md` for verified dependencies and technology decisions.
-- `collaboration/README.md` for the handoff protocol.
-- `collaboration/CURRENT_TASK.md` and the latest handoff messages before resuming work.
+## Product scope
+This repository is exclusively the FarmaNova pharmacy and wellbeing storefront. Do not add unrelated AI workspace, graph editor, video editor, memory, or Cortex Studio features.
 
-## Non-negotiable implementation rule
+FarmaNova is currently a demonstration storefront. Catalog data and COP prices are illustrative. Do not imply real checkout, payment, inventory, delivery, prescription validation, customer accounts, or order processing.
 
-For every visual, UI, interaction, or component task, actually reuse and adapt suitable existing templates, libraries, components, and skills. Do not simply research or mention them and then recreate equivalent functionality from scratch.
-
-Inspect real resources first. Report exact resource names, versions/licenses, and file paths. Custom code should connect, theme, compose, and extend reused resources—not unnecessarily recreate their capabilities.
-
-## Workflow
-
-1. Inspect the current branch, working tree, relevant files, package manifest, and recent changes.
-2. Read applicable skill instructions under `.claude/skills/`; verify each exact file exists.
-3. Keep implementation scoped and avoid concurrent edits to files owned by another agent.
-4. Do not install dependencies, create branches, open PRs, or merge unless explicitly authorized by the task owner.
-5. Follow `AGENTS.md` and update the collaboration handoff when assigned.
-6. Before handoff, report changed files, resources reused, versions/licenses, decisions, exact commands and outcomes, limitations, and next action.
-
-## Verified baseline (re-check before relying on it)
-
-Next.js 16.5.1, React 19.3.1, Tailwind CSS 4.3.5, TypeScript, `lucide-react`, and `sonner`. Check `package.json` and `pnpm-lock.yaml` before changing dependencies.
-
-## Product and safety truth
-
-FarmaNova is a pharmacy/wellbeing storefront. Do not claim checkout, payments, stock, delivery, prescription validation, customer accounts, or real orders exist without verified implementation. Clearly label demo catalog data and illustrative prices. Do not provide unsupported medical claims or treat the site as a substitute for a healthcare professional. Any Colombian pharmacy operation requires appropriate regulatory, privacy, and commercial review.
+## Implementation workflow
+1. Inspect the current branch, working tree, relevant files, package manifest, lockfile, and recent changes.
+2. Read applicable skills under `.claude/skills/` and verify the exact files exist.
+3. For visual/UI/animation work, actually reuse suitable installed libraries, components, templates, and skills. Do not merely list resources and recreate their capabilities.
+4. Preserve existing user work; avoid destructive resets and unrelated refactors.
+5. Use semantic HTML, accessible controls, visible focus, responsive layouts, and reduced-motion support.
+6. Update documentation when product or technology decisions change.
+7. Do not install dependencies or merge PRs without explicit authorization.
 
 ## Quality
-
 Run and report:
-- `npm run typecheck`
-- `npm run lint`
-- `npm run build`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm build`
 
-Check responsive behavior, keyboard/focus, contrast, and reduced motion. Never claim a command passed unless it was executed.
+Never claim a command passed unless it was executed. Do not claim the storefront is production-ready without operational, privacy, and Colombian regulatory review.
