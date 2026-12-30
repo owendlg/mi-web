@@ -14,8 +14,8 @@
   --color-texto-secundario: #52647a;
   --color-borde: #dce5ef;
   --color-peligro: #b42318;
-  --fuente-titulos: var(--fuente-titulos), "Plus Jakarta Sans", sans-serif;
-  --fuente-cuerpo: var(--fuente-texto), Inter, Arial, sans-serif;
+  --familia-titulos: var(--fuente-titulos), "Plus Jakarta Sans", sans-serif;
+  --familia-cuerpo: var(--fuente-texto), Inter, Arial, sans-serif;
   --ancho-contenido: 1480px;
 }
 
@@ -26,13 +26,13 @@ body {
   margin: 0;
   background: var(--color-fondo);
   color: var(--color-texto);
-  font-family: var(--fuente-cuerpo);
+  font-family: var(--familia-cuerpo);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--fuente-titulos);
+  font-family: var(--familia-titulos);
   font-weight: 600;
 }
 button, input, textarea, select { font: inherit; }
