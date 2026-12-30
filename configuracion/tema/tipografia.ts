@@ -1,0 +1,2 @@
+/** Familias tipográficas y escala de tamaños de FarmaNova. */
+export const tipografia={familias:{texto:'var(--font-farmanova-sans), "Segoe UI", Arial, sans-serif',titulos:'var(--font-farmanova-display), Georgia, serif',monoespaciada:'var(--font-farmanova-mono), Consolas, monospace'},escala:{portada:"clamp(2.5rem, 5vw, 4.5rem)",tituloPagina:"clamp(1.75rem, 3vw, 2.5rem)",tituloSeccion:"clamp(1.35rem, 2.5vw, 2rem)",texto:"1rem",pequeno:"0.875rem",metadato:"0.6875rem"}} as const;

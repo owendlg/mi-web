@@ -1,0 +1,3 @@
+import { Bandage, HeartPulse } from "lucide-react";
+import type { Producto } from "@/tipos/producto";
+export const productosBotiquin:Producto[]=[{id:2,nombre:"Kit de primeros auxilios",detalle:"Esenciales para el hogar",categoria:"Botiquín",precio:32900,icono:Bandage,tono:"bg-[#f7e8e0] text-[#4c8292]",visual:"from-[#f4e5df] to-[#e8c9c0]",palabrasClave:["primeros auxilios","curaciones","emergencia doméstica"]},{id:6,nombre:"Termómetro digital",detalle:"Uso doméstico",categoria:"Botiquín",precio:24900,icono:HeartPulse,tono:"bg-[#eee8f2] text-[#54738a]",visual:"from-[#eee8f2] to-[#d9cde4]",palabrasClave:["temperatura","fiebre","medición"]}];
