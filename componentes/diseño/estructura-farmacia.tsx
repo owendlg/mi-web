@@ -17,7 +17,7 @@ export function EstructuraFarmacia({ children }: Readonly<{ children: React.Reac
   return (
     <div className="min-h-dvh bg-[#ffffff] text-[#172b4d]">
       <header className="sticky top-0 z-40 mx-auto max-w-[1480px] px-3 pt-3 sm:px-6">
-        <div className="relative rounded-xl border border-[#dce5ef] bg-[#ffffff]/95 shadow-[0_14px_45px_-30px_rgba(24,54,77,.42)] backdrop-blur-xl">
+        <div className="relative rounded-md border border-[#dce5ef] bg-[#ffffff]/95 shadow-[0_14px_45px_-30px_rgba(24,54,77,.42)] backdrop-blur-xl">
           <div className="mx-auto flex min-h-[76px] items-center justify-between gap-3 px-4 sm:px-7">
             <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="FarMaDon, inicio">
               <span className="grid size-11 place-items-center rounded-md bg-[#0056b3] text-[#ffffff]"><HeartPulse size={22} strokeWidth={1.8} /></span>
@@ -32,7 +32,7 @@ export function EstructuraFarmacia({ children }: Readonly<{ children: React.Reac
 
             <div className="flex items-center gap-2">
               <Link href="/#servicios" className="hidden rounded-md px-3 py-2 text-[11px] font-semibold text-[#52647a] transition hover:text-[#0056b3] sm:inline-flex">¿Necesitas ayuda?</Link>
-              <Link href="/#catalogo" className="inline-flex h-11 items-center gap-2 rounded-md bg-[#0056b3] px-5 text-[11px] font-semibold text-white transition hover:bg-[#0056b3]"><ShoppingBag size={15} /><span className="hidden sm:inline">Comprar ahora</span></Link>
+              <Link href="/#catalogo" className="inline-flex h-11 items-center gap-2 rounded-md bg-[#0056b3]/95 px-5 text-[11px] font-semibold text-white backdrop-blur-sm transition hover:bg-[#0056b3]/85"><ShoppingBag size={15} /><span className="hidden sm:inline">Comprar ahora</span></Link>
               <button type="button" className="grid size-10 place-items-center rounded-md border border-[#dce5ef] text-[#0056b3] xl:hidden" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}>{menuOpen ? <X size={18} /> : <Menu size={18} />}</button>
             </div>
           </div>

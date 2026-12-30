@@ -85,7 +85,7 @@ export function TiendaFarmacia() {
         <div className="bg-[#f6fafc] pb-24 text-[#1e2e3b] md:pb-0">
           <section id="inicio" aria-label="Bienvenido a FarMaDon" className="bg-white">
             <div
-              className="relative isolate mx-auto max-w-[1500px] overflow-hidden rounded-2xl bg-[#0056b3]"
+              className="relative isolate mx-auto max-w-[1500px] overflow-hidden bg-[#0056b3]"
               onMouseEnter={() => setPromoPaused(true)}
               onMouseLeave={() => setPromoPaused(false)}
               onFocusCapture={() => setPromoPaused(true)}
@@ -106,7 +106,7 @@ export function TiendaFarmacia() {
                         <p className="text-[11px] font-bold uppercase tracking-[.24em] text-[#b9d7ff]">{slide.eyebrow}</p>
                         <h1 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.04] tracking-[-.04em] sm:text-5xl lg:text-7xl">{slide.title}</h1>
                         <p className="mt-5 max-w-lg text-sm leading-7 text-white/85 sm:text-base">{slide.description}</p>
-                        <a href="#catalogo" className="mt-8 inline-flex h-12 items-center gap-3 bg-white px-6 text-sm font-semibold text-[#0056b3] transition hover:bg-[#eaf2ff]">{slide.action}<ArrowRight size={17}/></a>
+                        <a href="#catalogo" className="mt-8 inline-flex h-12 items-center gap-3 rounded-lg bg-white/90 px-6 text-sm font-semibold text-[#0056b3] backdrop-blur-sm transition hover:bg-white/80">{slide.action}<ArrowRight size={17}/></a>
                       </div>
                     </div>
                   </motion.div>
@@ -128,7 +128,7 @@ export function TiendaFarmacia() {
                 <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#0056b3]">Novedades FarMaDon</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0056b3] sm:text-3xl">Descubre y cuida de ti</h2></div>
                 <a href="#catalogo" className="hidden items-center gap-2 text-sm font-semibold text-[#0056b3] sm:inline-flex">Ver catálogo <ArrowUpRight size={16}/></a>
               </div>
-              <div className="relative isolate overflow-hidden rounded-2xl border border-[#dce5f2] shadow-[0_18px_55px_-42px_rgba(7,53,143,.5)]" onMouseEnter={() => setPromoPaused(true)} onMouseLeave={() => setPromoPaused(false)} onFocusCapture={() => setPromoPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPromoPaused(false); }} onTouchStart={() => setPromoPaused(true)} onTouchEnd={() => setPromoPaused(false)}>
+              <div className="relative isolate overflow-hidden border border-[#dce5f2] shadow-[0_18px_55px_-42px_rgba(7,53,143,.5)]" onMouseEnter={() => setPromoPaused(true)} onMouseLeave={() => setPromoPaused(false)} onFocusCapture={() => setPromoPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPromoPaused(false); }} onTouchStart={() => setPromoPaused(true)} onTouchEnd={() => setPromoPaused(false)}>
                 <AnimatePresence mode="wait">
                   {promoSlides.map((slide, index) => index === activePromo % promoSlides.length && (
                     <motion.div key={index} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -18 }} transition={{ duration: .4 }} className="relative min-h-[250px] overflow-hidden bg-[#0056b3] px-6 py-9 text-white sm:min-h-[290px] sm:px-12 sm:py-12">
@@ -137,7 +137,7 @@ export function TiendaFarmacia() {
                         <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#b9d7ff]">{slide.eyebrow}</p>
                         <h2 className="mt-3 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{slide.title}</h2>
                         <p className="mt-3 max-w-lg text-sm leading-6 text-white/80">{slide.description}</p>
-                        <a href="#catalogo" className="mt-5 inline-flex h-11 items-center gap-2 bg-white px-5 text-xs font-bold text-[#0056b3] hover:bg-[#eaf2ff]">Explorar productos <ArrowUpRight size={15}/></a>
+                        <a href="#catalogo" className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-white/90 px-5 text-xs font-bold text-[#0056b3] backdrop-blur-sm transition hover:bg-white/80">Explorar productos <ArrowUpRight size={15}/></a>
                       </div>
                     </motion.div>
                   ))}
@@ -159,7 +159,7 @@ export function TiendaFarmacia() {
                   <h2 id="categorias-title" className="mt-2 font-[family-name:var(--fuente-titulos)] text-3xl tracking-[-.035em] text-[#003f86] sm:text-4xl">Compra por <em className="font-normal text-[#087f62]">categoría.</em></h2>
                   <p className="mt-2 max-w-lg text-sm leading-6 text-[#718592]">Explora nuestras líneas de cuidado y llega más rápido a los productos que buscas.</p>
                 </div>
-                <button type="button" onClick={() => { setCategory("Todos"); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="inline-flex h-10 items-center gap-2 self-start rounded-full border border-[#dce8ee] px-4 text-xs font-semibold text-[#004b9c] transition hover:border-[#087f62] hover:bg-[#f4f8fa] sm:self-auto">Ver todo el catálogo <ArrowUpRight size={15}/></button>
+                <button type="button" onClick={() => { setCategory("Todos"); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="inline-flex h-10 items-center gap-2 self-start rounded-lg border border-[#dce8ee] bg-white/80 px-4 text-xs font-semibold text-[#004b9c] backdrop-blur-sm transition hover:border-[#087f62] hover:bg-[#f4f8fa]/90 sm:self-auto">Ver todo el catálogo <ArrowUpRight size={15}/></button>
               </div>
 
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -185,7 +185,7 @@ export function TiendaFarmacia() {
                   <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#b8d5df]">Una rutina que te hace bien</p>
                   <h3 className="mt-3 max-w-md font-[family-name:var(--fuente-titulos)] text-3xl leading-tight sm:text-4xl">Pequeños hábitos, grandes cuidados.</h3>
                   <p className="mt-3 max-w-md text-xs leading-6 text-white/75 sm:text-sm">Encuentra esenciales para tu día a día y construye una rutina de bienestar a tu manera.</p>
-                  <button type="button" onClick={() => { setCategory("Cuidado Diario"); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-xs font-bold text-[#003f86] transition hover:bg-[#dcecf1]">Explorar cuidado diario <ArrowUpRight size={15}/></button>
+                  <button type="button" onClick={() => { setCategory("Cuidado Diario"); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-white/90 px-5 text-xs font-bold text-[#003f86] backdrop-blur-sm transition hover:bg-white/80">Explorar cuidado diario <ArrowUpRight size={15}/></button>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <button type="button" onClick={() => { setCategory("Dermocosmética"); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="group flex min-h-[210px] flex-col justify-between rounded-[1.7rem] border border-[#dce8ee] bg-[#edf4f7] p-4 text-left transition hover:bg-[#e2eef3] sm:p-5">
@@ -255,7 +255,7 @@ export function TiendaFarmacia() {
                           <p className="mt-1 text-xs text-[#718592]">{product.detalle}</p>
                           <div className="mt-5 flex items-center justify-between border-t border-[#eaf1f4] pt-4">
                             <span className="text-base font-semibold text-[#1e2e3b]">{formatearPrecio(product.precio)}</span>
-                            <motion.button whileTap={{ scale: .96 }} type="button" onClick={() => addToCart(product)} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#45d6ad] px-4 text-xs font-semibold text-[#073b32] transition hover:bg-[#35c49c]"><Plus size={14} /> Añadir</motion.button>
+                            <motion.button whileTap={{ scale: .96 }} type="button" onClick={() => addToCart(product)} className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#45d6ad]/90 px-4 text-xs font-semibold text-[#073b32] backdrop-blur-sm transition hover:bg-[#35c49c]/85"><Plus size={14} /> Añadir</motion.button>
                           </div>
                         </div>
                       </motion.article>;
