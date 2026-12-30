@@ -1,0 +1,3 @@
+import { Leaf, Sun } from "lucide-react";
+import type { Producto } from "@/tipos/producto";
+export const productosDermocosmetica:Producto[]=[{id:1,nombre:"Protector solar FPS 50+",detalle:"Protección diaria · 50 ml",categoria:"Dermocosmética",precio:42900,etiqueta:"Favorito",icono:Sun,tono:"bg-[#f3e9d9] text-[#9b7044]",visual:"from-[#f8ead6] to-[#ead3b5]",palabrasClave:["protección solar","rostro","piel","sol"]},{id:5,nombre:"Crema humectante",detalle:"Hidratación · 200 ml",categoria:"Dermocosmética",precio:21900,icono:Leaf,tono:"bg-[#e5f0f4] text-[#63815b]",visual:"from-[#e5f0f4] to-[#a7c7d2]",palabrasClave:["piel seca","hidratación","piel","humectación"]}];
