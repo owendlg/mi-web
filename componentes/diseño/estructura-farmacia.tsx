@@ -19,7 +19,7 @@ export function EstructuraFarmacia({ children }: Readonly<{ children: React.Reac
       <header className="sticky top-0 z-40 mx-auto max-w-[1480px] px-3 pt-3 sm:px-6">
         <div className="relative rounded-md border border-[#dce5ef] bg-[#ffffff]/95 shadow-[0_14px_45px_-30px_rgba(24,54,77,.42)] backdrop-blur-xl">
           <div className="mx-auto flex min-h-[76px] items-center justify-between gap-3 px-4 sm:px-7">
-            <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="FARMADON, inicio">
+            <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="FarMaDon, inicio">
               <span className="grid size-11 place-items-center rounded-md bg-[#0056b3] text-[#ffffff]"><HeartPulse size={22} strokeWidth={1.8} /></span>
               <span className="leading-tight">
                 <span className="block font-[family-name:var(--fuente-titulos)] text-[23px] font-semibold tracking-[-.055em] text-[#172b4d]">FARMA<span className="text-[#0056b3]">DON</span></span>
@@ -42,9 +42,9 @@ export function EstructuraFarmacia({ children }: Readonly<{ children: React.Reac
       <main className="min-w-0">{children}</main>
       <footer className="border-t border-[#dce5ef] bg-[#f3f5f8]">
         <div className="mx-auto flex max-w-[1380px] flex-col gap-5 px-4 py-10 sm:px-7 md:flex-row md:items-center md:justify-between lg:px-10">
-          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-md bg-[#0056b3] text-[#ffffff]"><HeartPulse size={19} /></span><div><p className="font-[family-name:var(--fuente-titulos)] text-xl font-semibold text-[#172b4d]">FARMADON</p><p className="text-[10px] text-[#718096]">Cuidado que inspira.</p></div></div>
+          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-md bg-[#0056b3] text-[#ffffff]"><HeartPulse size={19} /></span><div><p className="font-[family-name:var(--fuente-titulos)] text-xl font-semibold text-[#172b4d]">FarMaDon</p><p className="text-[10px] text-[#718096]">Cuidado que inspira.</p></div></div>
           <p className="max-w-xl text-[10px] leading-5 text-[#52647a]">Tienda demostrativa. La disponibilidad, los precios, la venta de medicamentos y los servicios farmacéuticos deberán validarse antes de operar comercialmente.</p>
-          <p className="text-[10px] font-medium text-[#9a8d82]">© {new Date().getFullYear()} FARMADON</p>
+          <p className="text-[10px] font-medium text-[#9a8d82]">© {new Date().getFullYear()} FarMaDon</p>
         </div>
       </footer>
     </div>
