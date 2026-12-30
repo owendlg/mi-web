@@ -8,7 +8,7 @@ import {
   Search, ShieldCheck, ShoppingBag, Sparkles, Sun, Truck, UploadCloud, X,
 } from "lucide-react";
 import { toast } from "sonner";
-import { CortexShell } from "@/components/layout/pharmacy-shell";
+import { PharmacyShell } from "@/components/layout/pharmacy-shell";
 
 type Product = {
   id: number;
