@@ -116,8 +116,8 @@ export function TiendaFarmacia() {
                 {[0,1].map((index) => <button key={index} type="button" onClick={() => setActivePromo(index)} aria-label={`Ver portada ${index+1}`} aria-current={activePromo % 2 === index} className={`h-1.5 transition-all ${activePromo % 2 === index ? "w-10 bg-white" : "w-5 bg-white/50"}`} />)}
               </div>
               <div className="absolute bottom-4 right-5 z-20 flex gap-2 sm:bottom-6 sm:right-8">
-                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Imagen anterior" className="grid size-10 place-items-center rounded-full bg-transparent text-white transition hover:text-white/75 focus-visible:outline-white"><ArrowRight size={17} className="rotate-180"/></button>
-                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Siguiente imagen" className="grid size-10 place-items-center rounded-full bg-transparent text-white transition hover:text-white/75 focus-visible:outline-white"><ArrowRight size={17}/></button>
+                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Imagen anterior" className="grid size-10 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25 hover:text-white focus-visible:outline-white"><ArrowRight size={17} className="rotate-180"/></button>
+                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Siguiente imagen" className="grid size-10 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25 hover:text-white focus-visible:outline-white"><ArrowRight size={17}/></button>
               </div>
             </div>
           </section>
@@ -143,8 +143,8 @@ export function TiendaFarmacia() {
                   ))}
                 </AnimatePresence>
                 <div className="absolute bottom-4 right-5 z-20 flex gap-2">
-                  <button type="button" onClick={() => changePromo(-1)} aria-label="Promoción anterior" className="grid size-9 place-items-center rounded-full bg-transparent text-white transition hover:text-white/75 focus-visible:outline-white"><ArrowRight size={15} className="rotate-180"/></button>
-                  <button type="button" onClick={() => changePromo(1)} aria-label="Siguiente promoción" className="grid size-9 place-items-center rounded-full bg-transparent text-white transition hover:text-white/75 focus-visible:outline-white"><ArrowRight size={15}/></button>
+                  <button type="button" onClick={() => changePromo(-1)} aria-label="Promoción anterior" className="grid size-9 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25 hover:text-white focus-visible:outline-white"><ArrowRight size={15} className="rotate-180"/></button>
+                  <button type="button" onClick={() => changePromo(1)} aria-label="Siguiente promoción" className="grid size-9 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25 hover:text-white focus-visible:outline-white"><ArrowRight size={15}/></button>
                 </div>
               </div>
               <p className="mt-3 text-right text-[10px] text-[#7b8797]">Contenido promocional de demostración; descuentos y precios estarán sujetos a campañas reales.</p>
