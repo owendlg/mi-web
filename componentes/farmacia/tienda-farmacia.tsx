@@ -85,7 +85,7 @@ export function TiendaFarmacia() {
         <div className="bg-[#f6fafc] pb-24 text-[#1e2e3b] md:pb-0">
           <section id="inicio" aria-label="Bienvenido a FarMaDon" className="bg-white">
             <div
-              className="relative isolate mx-auto max-w-[1500px] overflow-hidden bg-[#0056b3]"
+              className="relative isolate mx-auto max-w-[1500px] overflow-hidden rounded-2xl bg-[#0056b3]"
               onMouseEnter={() => setPromoPaused(true)}
               onMouseLeave={() => setPromoPaused(false)}
               onFocusCapture={() => setPromoPaused(true)}
@@ -116,8 +116,8 @@ export function TiendaFarmacia() {
                 {[0,1].map((index) => <button key={index} type="button" onClick={() => setActivePromo(index)} aria-label={`Ver portada ${index+1}`} aria-current={activePromo % 2 === index} className={`h-1.5 transition-all ${activePromo % 2 === index ? "w-10 bg-white" : "w-5 bg-white/50"}`} />)}
               </div>
               <div className="absolute bottom-4 right-5 z-20 flex gap-2 sm:bottom-6 sm:right-8">
-                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Imagen anterior" className="grid size-10 place-items-center border border-white/60 bg-[#0056b3]/35 text-white transition hover:bg-white hover:text-[#0056b3]"><ArrowRight size={17} className="rotate-180"/></button>
-                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Siguiente imagen" className="grid size-10 place-items-center border border-white/60 bg-[#0056b3]/35 text-white transition hover:bg-white hover:text-[#0056b3]"><ArrowRight size={17}/></button>
+                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Imagen anterior" className="grid size-10 place-items-center bg-transparent text-white transition hover:text-white/75 focus-visible:outline-white"><ArrowRight size={17} className="rotate-180"/></button>
+                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Siguiente imagen" className="grid size-10 place-items-center bg-transparent text-white transition hover:text-white/75 focus-visible:outline-white"><ArrowRight size={17}/></button>
               </div>
             </div>
           </section>
@@ -128,7 +128,7 @@ export function TiendaFarmacia() {
                 <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#0056b3]">Novedades FarMaDon</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0056b3] sm:text-3xl">Descubre y cuida de ti</h2></div>
                 <a href="#catalogo" className="hidden items-center gap-2 text-sm font-semibold text-[#0056b3] sm:inline-flex">Ver catálogo <ArrowUpRight size={16}/></a>
               </div>
-              <div className="relative isolate overflow-hidden border border-[#dce5f2] shadow-[0_18px_55px_-42px_rgba(7,53,143,.5)]" onMouseEnter={() => setPromoPaused(true)} onMouseLeave={() => setPromoPaused(false)} onFocusCapture={() => setPromoPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPromoPaused(false); }} onTouchStart={() => setPromoPaused(true)} onTouchEnd={() => setPromoPaused(false)}>
+              <div className="relative isolate overflow-hidden rounded-2xl border border-[#dce5f2] shadow-[0_18px_55px_-42px_rgba(7,53,143,.5)]" onMouseEnter={() => setPromoPaused(true)} onMouseLeave={() => setPromoPaused(false)} onFocusCapture={() => setPromoPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPromoPaused(false); }} onTouchStart={() => setPromoPaused(true)} onTouchEnd={() => setPromoPaused(false)}>
                 <AnimatePresence mode="wait">
                   {promoSlides.map((slide, index) => index === activePromo % promoSlides.length && (
                     <motion.div key={index} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -18 }} transition={{ duration: .4 }} className="relative min-h-[250px] overflow-hidden bg-[#0056b3] px-6 py-9 text-white sm:min-h-[290px] sm:px-12 sm:py-12">
@@ -143,8 +143,8 @@ export function TiendaFarmacia() {
                   ))}
                 </AnimatePresence>
                 <div className="absolute bottom-4 right-5 z-20 flex gap-2">
-                  <button type="button" onClick={() => changePromo(-1)} aria-label="Promoción anterior" className="grid size-9 place-items-center border border-white/40 text-white hover:bg-white/15"><ArrowRight size={15} className="rotate-180"/></button>
-                  <button type="button" onClick={() => changePromo(1)} aria-label="Siguiente promoción" className="grid size-9 place-items-center border border-white/40 text-white hover:bg-white/15"><ArrowRight size={15}/></button>
+                  <button type="button" onClick={() => changePromo(-1)} aria-label="Promoción anterior" className="grid size-9 place-items-center bg-transparent text-white transition hover:text-white/75 focus-visible:outline-white"><ArrowRight size={15} className="rotate-180"/></button>
+                  <button type="button" onClick={() => changePromo(1)} aria-label="Siguiente promoción" className="grid size-9 place-items-center bg-transparent text-white transition hover:text-white/75 focus-visible:outline-white"><ArrowRight size={15}/></button>
                 </div>
               </div>
               <p className="mt-3 text-right text-[10px] text-[#7b8797]">Contenido promocional de demostración; descuentos y precios estarán sujetos a campañas reales.</p>
