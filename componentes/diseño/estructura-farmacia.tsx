@@ -11,7 +11,7 @@ const links = [
   { href: "/#servicios", label: "Servicios", icon: ShoppingBag },
 ];
 
-export function PharmacyShell({ children }: Readonly<{ children: React.ReactNode }>) {
+export function EstructuraFarmacia({ children }: Readonly<{ children: React.ReactNode }>) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (

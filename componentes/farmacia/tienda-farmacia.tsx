@@ -8,14 +8,14 @@ import {
   Search, ShieldCheck, ShoppingBag, Sparkles, Sun, Truck, UploadCloud, X,
 } from "lucide-react";
 import { toast } from "sonner";
-import { PharmacyShell } from "@/components/layout/pharmacy-shell";
+import { EstructuraFarmacia } from "@/componentes/diseño/estructura-farmacia";
 import { productos } from "@/datos/productos";
 import { categorias, sugerencias, formatearPrecio } from "@/datos/catalogo";
 import type { Producto } from "@/tipos/producto";
 
 const reveal = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0 } };
 
-export function PharmacyStorefront() {
+export function TiendaFarmacia() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todos");
   const [cart, setCart] = useState<Record<number, number>>({});
