@@ -1,76 +1,53 @@
 # FarmaNova — Design Direction
 
-**Status:** Approved working direction for the virtual pharmacy storefront. Product data and prices currently shown are illustrative demo content.
+**Product:** pharmacy and wellbeing storefront.  
+**Status:** active visual direction based on the approved blue-and-white landing-page reference. Catalog data and prices are illustrative.
 
-## Creative concept: Care, made simple
-
-FarmaNova is a welcoming digital pharmacy and wellbeing shop. The experience should combine the clarity of a trusted pharmacy with the ease of a modern ecommerce store.
-
-- Trust: calm surfaces, clear information, transparent next steps.
-- Discovery: categories, useful search, readable product cards.
-- Care: approachable language without unsupported health promises.
-- Commerce: visible cart state and clear pricing, without pretending a real checkout exists.
-- Mobile-first: comfortable touch targets and simple navigation.
+## Creative concept
+A clear, trustworthy pharmacy experience that feels modern, professional, and approachable. Product discovery and access to care should be immediate.
 
 ## Visual foundations
-
 | Role | Value | Use |
 |---|---|---|
-| Canvas | #F7FAF8 | Main page background |
-| Surface | #FFFFFF | Navigation, product cards, panels |
-| Soft surface | #F0F8F3 | Hero and category surfaces |
-| Primary | #059669 | Primary actions and brand |
-| Deep green | #064E3B | Dark promotional bands |
-| Text | #0F172A | Headings and product names |
-| Secondary | #475569 | Supporting copy |
-| Borders | Slate/emerald at low opacity | Separation and structure |
+| Primary navy | #07358F | Institutional bands, headings, strong surfaces |
+| Action blue | #1554D1 | Primary actions, links, active states |
+| White | #FFFFFF | Main canvas and cards |
+| Soft gray | #F3F5F8 | Secondary surfaces and product image backgrounds |
+| Main text | #202B3A | Headings and product names |
+| Secondary text | #526174 | Supporting copy |
+| Border | #DCE5F2 | Subtle dividers and card edges |
 
-Use green as the primary brand accent. Reserve amber, rose, blue, and violet for product illustrations or semantic contexts, not competing brand identities.
-
-## Composition and typography
-
-- Lead with a clear value proposition and one primary call to action.
-- Give product imagery/illustration enough space and keep cards easy to scan.
-- Make prices prominent and format COP values consistently.
-- Use short product descriptions and avoid dense paragraphs.
-- Prefer clear sections and useful whitespace over dashboard-like panels.
+## Composition
+- Use a clean white header with simple navigation and one clear primary action.
+- The home page should lead with a wide photographic carousel.
+- Follow with a concise introduction, a strong blue institutional band, product discovery, values, and service information.
+- Give product imagery space and keep cards easy to scan.
+- Prefer square or subtly rounded corners (approximately 4–8px); avoid pill-shaped cards and excessive rounding.
+- Use generous whitespace and clear section hierarchy.
 - Keep mobile navigation and the cart easy to reach.
 
-## Interaction principles
-
-- Search filters the visible catalog.
+## Interaction and accessibility
+- Search filters the visible sample catalog.
 - Category controls expose a selected state.
 - Add-to-cart gives clear feedback and updates quantity/subtotal.
-- Quantity controls are keyboard accessible and have meaningful labels.
-- Favorites are clearly local/demo state until persistence is implemented.
-- No fake stock counters, live delivery ETAs, customer reviews, or payment status.
-- Respect `prefers-reduced-motion`; use short transform/opacity transitions only where they clarify feedback.
+- Quantity controls must be keyboard accessible and have meaningful labels.
+- Favorites are local/demo state until persistence is implemented.
+- Respect `prefers-reduced-motion`; animation should clarify feedback, not distract.
+- Maintain visible focus, sufficient contrast, semantic headings, and usable touch targets.
 
 ## Pharmacy and trust requirements
-
-- Label demo products, prices, promotions, and catalog content as illustrative.
+- Label demo products, prices, and promotions as illustrative.
 - Avoid unsupported treatment, prevention, or cure claims.
-- Do not list prescription-only or controlled medicines as ordinary purchasable items.
-- Product details and medicine information require professional and regulatory review before production.
+- Do not present prescription-only or controlled medicines as ordinary purchasable items.
 - Do not collect sensitive health information without a reviewed secure design.
-- The storefront must not imply that it provides diagnosis or replaces a pharmacist/clinician.
-
-## Responsive and accessibility requirements
-
-- The catalog must work on narrow mobile screens and wide desktops.
-- All actions must work with keyboard, touch, and pointer.
-- Maintain visible focus and adequate contrast.
-- Use semantic headings, labels, and button names.
-- The shopping cart must announce meaningful changes accessibly.
-- Avoid layout shifts and unnecessary motion.
+- The storefront must not imply diagnosis or replace a pharmacist or clinician.
 
 ## Acceptance checklist
-
-- [ ] A first-time visitor understands the pharmacy purpose immediately.
+- [ ] Visitors understand the pharmacy purpose immediately.
 - [ ] Search and category filters work.
 - [ ] Cart quantities and subtotal are correct.
 - [ ] Demo status is clear; no real checkout is implied.
 - [ ] Mobile navigation and layout work.
-- [ ] Keyboard focus and contrast are usable.
+- [ ] Keyboard focus, contrast, and reduced motion are usable.
 - [ ] Product copy has no unsupported medical claims.
 - [ ] Typecheck, lint, build, and relevant tests are reported.
