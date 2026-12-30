@@ -9,32 +9,10 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { PharmacyShell } from "@/components/layout/pharmacy-shell";
+import { productos } from "@/datos/productos";
+import { categorias, sugerencias, formatearPrecio } from "@/datos/catalogo";
+import type { Producto } from "@/tipos/producto";
 
-type Product = {
-  id: number;
-  name: string;
-  detail: string;
-  category: string;
-  price: number;
-  label?: string;
-  icon: typeof HeartPulse;
-  tint: string;
-  visual: string;
-  keywords: string[];
-};
-
-const products: Product[] = [
-  { id: 1, name: "Protector solar FPS 50+", detail: "Protección diaria · 50 ml", category: "Dermocosmética", price: 42900, label: "Favorito", icon: Sun, tint: "bg-[#f3e9d9] text-[#9b7044]", visual: "from-[#f8ead6] to-[#ead3b5]", keywords: ["protección solar", "rostro", "piel", "sol"] },
-  { id: 2, name: "Kit de primeros auxilios", detail: "Esenciales para el hogar", category: "Botiquín", price: 32900, icon: Bandage, tint: "bg-[#f7e8e0] text-[#4c8292]", visual: "from-[#f4e5df] to-[#e8c9c0]", keywords: ["primeros auxilios", "curaciones", "emergencia doméstica"] },
-  { id: 3, name: "Gel antibacterial", detail: "Higiene de manos · 250 ml", category: "Cuidado Diario", price: 8900, label: "Esencial", icon: Droplets, tint: "bg-[#f5e9d8] text-[#3b8290]", visual: "from-[#f8edcf] to-[#a7c7d2]", keywords: ["higiene de manos", "limpieza", "manos"] },
-  { id: 4, name: "Multivitamínico diario", detail: "Suplemento · 30 tabletas", category: "Vitaminas", price: 28900, icon: Sparkles, tint: "bg-[#f2e8d8] text-[#a47b3e]", visual: "from-[#f4ead9] to-[#e6d1aa]", keywords: ["vitaminas", "suplemento", "bienestar"] },
-  { id: 5, name: "Crema humectante", detail: "Hidratación · 200 ml", category: "Dermocosmética", price: 21900, icon: Leaf, tint: "bg-[#e5f0f4] text-[#63815b]", visual: "from-[#e5f0f4] to-[#a7c7d2]", keywords: ["piel seca", "hidratación", "piel", "humectación"] },
-  { id: 6, name: "Termómetro digital", detail: "Uso doméstico", category: "Botiquín", price: 24900, icon: HeartPulse, tint: "bg-[#eee8f2] text-[#54738a]", visual: "from-[#eee8f2] to-[#d9cde4]", keywords: ["temperatura", "fiebre", "medición"] },
-];
-
-const categories = ["Todos", "Cuidado Diario", "Dermocosmética", "Vitaminas", "Botiquín"];
-const suggestions = ["Piel seca", "Protección solar", "Higiene de manos", "Botiquín"];
-const money = (value: number) => new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(value);
 const reveal = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0 } };
 
 export function PharmacyStorefront() {
@@ -48,9 +26,9 @@ export function PharmacyStorefront() {
   const [promoPaused, setPromoPaused] = useState(false);
   const uploadRef = useRef<HTMLInputElement>(null);
 
-  const filtered = useMemo(() => products.filter((product) => {
-    const matchesCategory = category === "Todos" || product.category === category;
-    const searchable = `${product.name} ${product.detail} ${product.category} ${product.keywords.join(" ")}`.toLowerCase();
+  const filtered = useMemo(() => productos.filter((product) => {
+    const matchesCategory = category === "Todos" || product.categoria === category;
+    const searchable = `${product.nombre} ${product.detalle} ${product.categoria} ${product.palabrasClave.join(" ")}`.toLowerCase();
     const matchesQuery = searchable.includes(query.trim().toLowerCase());
     return matchesCategory && matchesQuery;
   }), [category, query]);
@@ -72,13 +50,13 @@ export function PharmacyStorefront() {
     setActivePromo((current) => (current + direction + promoSlides.length) % promoSlides.length);
   }
 
-  const cartItems = products.filter((product) => (cart[product.id] ?? 0) > 0);
+  const cartItems = productos.filter((product) => (cart[product.id] ?? 0) > 0);
   const cartCount = Object.values(cart).reduce((sum, amount) => sum + amount, 0);
-  const total = cartItems.reduce((sum, product) => sum + product.price * cart[product.id], 0);
+  const total = cartItems.reduce((sum, product) => sum + product.precio * cart[product.id], 0);
 
-  function addToCart(product: Product) {
+  function addToCart(product: Producto) {
     setCart((current) => ({ ...current, [product.id]: (current[product.id] ?? 0) + 1 }));
-    toast.success("Añadido a tu bolsa", { description: product.name });
+    toast.success("Añadido a tu bolsa", { description: product.nombre });
   }
 
   function changeQuantity(id: number, amount: number) {
@@ -245,14 +223,14 @@ export function PharmacyStorefront() {
               </div>
               <div className="mb-12 flex flex-wrap items-center gap-2">
                 <span className="mr-1 text-[10px] font-semibold uppercase tracking-[.14em] text-[#94a198]">Explora:</span>
-                {suggestions.map((term) => <button key={term} type="button" onClick={() => { setQuery(term); setCategory("Todos"); }} className="rounded-full border border-[#dce8ee] bg-white px-3.5 py-2 text-[11px] font-medium text-[#607482] transition hover:border-[#e6bd72] hover:bg-[#eaf3f7]">{term}</button>)}
+                {sugerencias.map((term) => <button key={term} type="button" onClick={() => { setQuery(term); setCategory("Todos"); }} className="rounded-full border border-[#dce8ee] bg-white px-3.5 py-2 text-[11px] font-medium text-[#607482] transition hover:border-[#e6bd72] hover:bg-[#eaf3f7]">{term}</button>)}
               </div>
 
               <div id="catalogo" className="scroll-mt-28">
                 <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#78909d]">Selección FarmaNova</p><h3 className="mt-2 font-serif text-3xl text-[#1e2e3b]">Lo esencial, bien elegido.</h3></div>
                   <div className="flex gap-1 overflow-x-auto rounded-full border border-[#dce8ee] bg-white p-1">
-                    {categories.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className="relative shrink-0 rounded-full px-3.5 py-2.5 text-[10px] font-semibold transition-colors sm:px-4 sm:text-xs" style={{ color: category === item ? "#fff" : "#607482" }}>
+                    {categorias.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className="relative shrink-0 rounded-full px-3.5 py-2.5 text-[10px] font-semibold transition-colors sm:px-4 sm:text-xs" style={{ color: category === item ? "#fff" : "#607482" }}>
                       {category === item && <motion.span layoutId="category-active" className="absolute inset-0 rounded-full bg-[#18364d]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                       <span className="relative z-10">{item}</span>
                     </button>)}
@@ -262,21 +240,21 @@ export function PharmacyStorefront() {
                 <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <AnimatePresence mode="popLayout" initial={false}>
                     {filtered.map((product) => {
-                      const Icon = product.icon;
+                      const Icon = product.icono;
                       const isFavorite = favorites.includes(product.id);
                       return <motion.article key={product.id} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: .2, ease: [.23, 1, .32, 1] }} className="group overflow-hidden rounded-[1.5rem] border border-[#dce8ee] bg-white">
                         <div className={`relative flex h-[220px] items-center justify-center overflow-hidden bg-gradient-to-br ${product.visual}`}>
                           <div className="absolute -right-8 -top-12 size-52 rounded-full border border-white/50" /><div className="absolute -right-1 -top-5 size-36 rounded-full border border-white/40" />
-                          <motion.div whileHover={{ y: -5, rotate: -2 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className="relative grid size-32 place-items-center rounded-[2rem] border border-white/70 bg-white/65 shadow-[0_24px_40px_-28px_rgba(40,65,53,.45)] backdrop-blur"><Icon size={54} strokeWidth={1.15} className={product.tint} /></motion.div>
-                          {product.label && <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.13em] text-[#6a4a72] backdrop-blur">{product.label}</span>}
+                          <motion.div whileHover={{ y: -5, rotate: -2 }} transition={{ type: "spring", stiffness: 260, damping: 22 }} className="relative grid size-32 place-items-center rounded-[2rem] border border-white/70 bg-white/65 shadow-[0_24px_40px_-28px_rgba(40,65,53,.45)] backdrop-blur"><Icon size={54} strokeWidth={1.15} className={product.tono} /></motion.div>
+                          {product.etiqueta && <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.13em] text-[#6a4a72] backdrop-blur">{product.etiqueta}</span>}
                           <button type="button" onClick={() => setFavorites((current) => isFavorite ? current.filter((id) => id !== product.id) : [...current, product.id])} aria-label={isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full border border-white/70 bg-white/80 text-[#6e5a70] transition hover:text-[#a65e66]"><Heart size={16} fill={isFavorite ? "currentColor" : "none"} /></button>
                         </div>
                         <div className="p-5">
-                          <p className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#9a8d82]">{product.category}</p>
-                          <h4 className="mt-2 text-[17px] font-semibold tracking-[-.02em] text-[#1e2e3b]">{product.name}</h4>
-                          <p className="mt-1 text-xs text-[#718592]">{product.detail}</p>
+                          <p className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#9a8d82]">{product.categoria}</p>
+                          <h4 className="mt-2 text-[17px] font-semibold tracking-[-.02em] text-[#1e2e3b]">{product.nombre}</h4>
+                          <p className="mt-1 text-xs text-[#718592]">{product.detalle}</p>
                           <div className="mt-5 flex items-center justify-between border-t border-[#eaf1f4] pt-4">
-                            <span className="text-base font-semibold text-[#1e2e3b]">{money(product.price)}</span>
+                            <span className="text-base font-semibold text-[#1e2e3b]">{formatearPrecio(product.precio)}</span>
                             <motion.button whileTap={{ scale: .96 }} type="button" onClick={() => addToCart(product)} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#18364d] px-4 text-xs font-semibold text-white transition hover:bg-[#315b73]"><Plus size={14} /> Añadir</motion.button>
                           </div>
                         </div>
@@ -343,9 +321,9 @@ export function PharmacyStorefront() {
               <motion.aside initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", stiffness: 330, damping: 34 }} role="dialog" aria-modal="true" aria-label="Tu bolsa de compra" onClick={(event: MouseEvent<HTMLElement>) => event.stopPropagation()} className="flex h-full w-full max-w-[430px] flex-col bg-[#f6fafc] shadow-2xl">
                 <div className="flex items-center justify-between border-b border-[#dce8ee] px-6 py-5"><div><p className="font-serif text-2xl text-[#1e2e3b]">Tu bolsa</p><p className="mt-1 text-[11px] text-[#718592]">{cartCount} artículo(s)</p></div><button type="button" onClick={() => setCartOpen(false)} aria-label="Cerrar bolsa" className="grid size-10 place-items-center rounded-full border border-[#dce8ee] text-[#557168]"><X size={18} /></button></div>
                 <div className="flex-1 overflow-y-auto px-6 py-5">
-                  {cartItems.length === 0 ? <div className="py-20 text-center"><ShoppingBag className="mx-auto text-[#b5a6ae]" size={32} /><p className="mt-4 font-semibold text-[#18364d]">Tu bolsa está vacía</p><p className="mt-1 text-xs text-[#718592]">Añade productos para verlos aquí.</p></div> : <div className="space-y-4">{cartItems.map((product) => { const Icon = product.icon; return <div key={product.id} className="flex gap-4 border-b border-[#e6e9e2] pb-4"><span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${product.tint}`}><Icon size={23} /></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-[#1e2e3b]">{product.name}</p><p className="mt-1 text-xs text-[#718592]">{money(product.price)}</p><div className="mt-3 flex items-center gap-3"><button type="button" onClick={() => changeQuantity(product.id, -1)} aria-label="Restar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Minus size={12} /></button><span className="text-xs font-semibold text-[#18364d]">{cart[product.id]}</span><button type="button" onClick={() => changeQuantity(product.id, 1)} aria-label="Sumar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Plus size={12} /></button></div></div><p className="text-sm font-semibold text-[#1e2e3b]">{money(product.price * cart[product.id])}</p></div>; })}</div>}
+                  {cartItems.length === 0 ? <div className="py-20 text-center"><ShoppingBag className="mx-auto text-[#b5a6ae]" size={32} /><p className="mt-4 font-semibold text-[#18364d]">Tu bolsa está vacía</p><p className="mt-1 text-xs text-[#718592]">Añade productos para verlos aquí.</p></div> : <div className="space-y-4">{cartItems.map((product) => { const Icon = product.icono; return <div key={product.id} className="flex gap-4 border-b border-[#e6e9e2] pb-4"><span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${product.tono}`}><Icon size={23} /></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-[#1e2e3b]">{product.nombre}</p><p className="mt-1 text-xs text-[#718592]">{formatearPrecio(product.precio)}</p><div className="mt-3 flex items-center gap-3"><button type="button" onClick={() => changeQuantity(product.id, -1)} aria-label="Restar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Minus size={12} /></button><span className="text-xs font-semibold text-[#18364d]">{cart[product.id]}</span><button type="button" onClick={() => changeQuantity(product.id, 1)} aria-label="Sumar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Plus size={12} /></button></div></div><p className="text-sm font-semibold text-[#1e2e3b]">{formatearPrecio(product.precio * cart[product.id])}</p></div>; })}</div>}
                 </div>
-                <div className="border-t border-[#dce8ee] px-6 py-5"><div className="flex items-center justify-between"><span className="text-xs text-[#7e8d84]">Subtotal de demostración</span><span className="text-xl font-semibold text-[#1e2e3b]">{money(total)}</span></div><button type="button" disabled={cartItems.length === 0} onClick={() => toast.info("Los pedidos y pagos reales se habilitarán en una siguiente etapa.")} className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#18364d] text-xs font-semibold text-white transition hover:bg-[#315b73] disabled:cursor-not-allowed disabled:opacity-40">Continuar <ArrowRight size={16} /></button><p className="mt-3 text-center text-[10px] leading-4 text-[#9a8d82]">No se procesa ningún pedido ni pago real.</p></div>
+                <div className="border-t border-[#dce8ee] px-6 py-5"><div className="flex items-center justify-between"><span className="text-xs text-[#7e8d84]">Subtotal de demostración</span><span className="text-xl font-semibold text-[#1e2e3b]">{formatearPrecio(total)}</span></div><button type="button" disabled={cartItems.length === 0} onClick={() => toast.info("Los pedidos y pagos reales se habilitarán en una siguiente etapa.")} className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#18364d] text-xs font-semibold text-white transition hover:bg-[#315b73] disabled:cursor-not-allowed disabled:opacity-40">Continuar <ArrowRight size={16} /></button><p className="mt-3 text-center text-[10px] leading-4 text-[#9a8d82]">No se procesa ningún pedido ni pago real.</p></div>
               </motion.aside>
             </motion.div>}
           </AnimatePresence>
