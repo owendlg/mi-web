@@ -35,9 +35,9 @@ export function TiendaFarmacia() {
 
 
   const promoSlides = [
-    { eyebrow: "ESPECIAL DE TEMPORADA", title: "Pequeños cuidados, grandes beneficios.", description: "Explora productos esenciales para tu rutina diaria y encuentra tus favoritos en FARMADON.", tag: "Selección destacada", note: "Cuidado diario", icon: HeartPulse, tint: "from-[#003f86] to-[#004b9c]" },
+    { eyebrow: "ESPECIAL DE TEMPORADA", title: "Pequeños cuidados, grandes beneficios.", description: "Explora productos esenciales para tu rutina diaria y encuentra tus favoritos en FarMaDon.", tag: "Selección destacada", note: "Cuidado diario", icon: HeartPulse, tint: "from-[#003f86] to-[#004b9c]" },
     { eyebrow: "DERMOCOSMÉTICA", title: "Tu piel merece un cuidado especial.", description: "Descubre opciones de hidratación y protección para acompañar tu rutina de cuidado personal.", tag: "Favoritos para tu piel", note: "Protección y bienestar", icon: Sun, tint: "from-[#4c8292] to-[#087f62]" },
-    { eyebrow: "PROMOCIONES FARMANOVA", title: "Pronto, más razones para cuidarte.", description: "Este espacio estará dedicado a descuentos, novedades y productos seleccionados. Explora el catálogo disponible.", tag: "Novedades y descuentos", note: "Ofertas por descubrir", icon: Sparkles, tint: "from-[#8b6b3c] to-[#c49a45]" },
+    { eyebrow: "PROMOCIONES FarMaDon", title: "Pronto, más razones para cuidarte.", description: "Este espacio estará dedicado a descuentos, novedades y productos seleccionados. Explora el catálogo disponible.", tag: "Novedades y descuentos", note: "Ofertas por descubrir", icon: Sparkles, tint: "from-[#8b6b3c] to-[#c49a45]" },
   ];
 
   useEffect(() => {
@@ -83,7 +83,7 @@ export function TiendaFarmacia() {
     <MotionConfig reducedMotion="user">
       <EstructuraFarmacia>
         <div className="bg-[#f6fafc] pb-24 text-[#1e2e3b] md:pb-0">
-          <section id="inicio" aria-label="Bienvenido a FARMADON" className="bg-white">
+          <section id="inicio" aria-label="Bienvenido a FarMaDon" className="bg-white">
             <div
               className="relative isolate mx-auto max-w-[1500px] overflow-hidden bg-[#0056b3]"
               onMouseEnter={() => setPromoPaused(true)}
@@ -96,7 +96,7 @@ export function TiendaFarmacia() {
               <AnimatePresence mode="wait">
                 {[
                   { image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2000&q=90", alt: "Profesional de salud atendiendo a un paciente", eyebrow: "CUIDADO CERCANO", title: "Tu bienestar, nuestra prioridad.", description: "Encuentra productos y orientación para acompañar el cuidado de tu salud.", action: "Explorar productos" },
-                  { image: "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=2000&q=90", alt: "Productos y atención en farmacia", eyebrow: "FARMANOVA", title: "Todo lo esencial para cuidarte.", description: "Descubre opciones para tu rutina, tu familia y tu bienestar diario.", action: "Conocer el catálogo" },
+                  { image: "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=2000&q=90", alt: "Productos y atención en farmacia", eyebrow: "FarMaDon", title: "Todo lo esencial para cuidarte.", description: "Descubre opciones para tu rutina, tu familia y tu bienestar diario.", action: "Conocer el catálogo" },
                 ].map((slide, index) => index === activePromo % 2 && (
                   <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .55 }} className="relative min-h-[490px] sm:min-h-[560px] lg:min-h-[650px]">
                     <img src={slide.image} alt={slide.alt} className="absolute inset-0 h-full w-full object-cover object-center" />
@@ -125,7 +125,7 @@ export function TiendaFarmacia() {
           <section id="promociones" aria-label="Promociones y productos destacados" className="scroll-mt-24 bg-white px-4 py-12 sm:px-7 lg:px-10 lg:py-16">
             <div className="mx-auto max-w-[1380px]">
               <div className="mb-6 flex items-end justify-between gap-4">
-                <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#0056b3]">Novedades FARMADON</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0056b3] sm:text-3xl">Descubre y cuida de ti</h2></div>
+                <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#0056b3]">Novedades FarMaDon</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0056b3] sm:text-3xl">Descubre y cuida de ti</h2></div>
                 <a href="#catalogo" className="hidden items-center gap-2 text-sm font-semibold text-[#0056b3] sm:inline-flex">Ver catálogo <ArrowUpRight size={16}/></a>
               </div>
               <div className="relative isolate overflow-hidden border border-[#dce5f2] shadow-[0_18px_55px_-42px_rgba(7,53,143,.5)]" onMouseEnter={() => setPromoPaused(true)} onMouseLeave={() => setPromoPaused(false)} onFocusCapture={() => setPromoPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPromoPaused(false); }} onTouchStart={() => setPromoPaused(true)} onTouchEnd={() => setPromoPaused(false)}>
@@ -228,7 +228,7 @@ export function TiendaFarmacia() {
 
               <div id="catalogo" className="scroll-mt-28">
                 <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                  <div><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#78909d]">Selección FARMADON</p><h3 className="mt-2 font-[family-name:var(--fuente-titulos)] text-3xl text-[#1e2e3b]">Lo esencial, bien elegido.</h3></div>
+                  <div><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#78909d]">Selección FarMaDon</p><h3 className="mt-2 font-[family-name:var(--fuente-titulos)] text-3xl text-[#1e2e3b]">Lo esencial, bien elegido.</h3></div>
                   <div className="flex gap-1 overflow-x-auto rounded-full border border-[#dce8ee] bg-white p-1">
                     {categorias.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className="relative shrink-0 rounded-full px-3.5 py-2.5 text-[10px] font-semibold transition-colors sm:px-4 sm:text-xs" style={{ color: category === item ? "#fff" : "#607482" }}>
                       {category === item && <motion.span layoutId="category-active" className="absolute inset-0 rounded-full bg-[#003f86]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
@@ -255,7 +255,7 @@ export function TiendaFarmacia() {
                           <p className="mt-1 text-xs text-[#718592]">{product.detalle}</p>
                           <div className="mt-5 flex items-center justify-between border-t border-[#eaf1f4] pt-4">
                             <span className="text-base font-semibold text-[#1e2e3b]">{formatearPrecio(product.precio)}</span>
-                            <motion.button whileTap={{ scale: .96 }} type="button" onClick={() => addToCart(product)} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#003f86] px-4 text-xs font-semibold text-white transition hover:bg-[#004b9c]"><Plus size={14} /> Añadir</motion.button>
+                            <motion.button whileTap={{ scale: .96 }} type="button" onClick={() => addToCart(product)} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#45d6ad] px-4 text-xs font-semibold text-[#073b32] transition hover:bg-[#35c49c]"><Plus size={14} /> Añadir</motion.button>
                           </div>
                         </div>
                       </motion.article>;
@@ -323,7 +323,7 @@ export function TiendaFarmacia() {
                 <div className="flex-1 overflow-y-auto px-6 py-5">
                   {cartItems.length === 0 ? <div className="py-20 text-center"><ShoppingBag className="mx-auto text-[#b5a6ae]" size={32} /><p className="mt-4 font-semibold text-[#003f86]">Tu bolsa está vacía</p><p className="mt-1 text-xs text-[#718592]">Añade productos para verlos aquí.</p></div> : <div className="space-y-4">{cartItems.map((product) => { const Icon = product.icono; return <div key={product.id} className="flex gap-4 border-b border-[#e6e9e2] pb-4"><span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${product.tono}`}><Icon size={23} /></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-[#1e2e3b]">{product.nombre}</p><p className="mt-1 text-xs text-[#718592]">{formatearPrecio(product.precio)}</p><div className="mt-3 flex items-center gap-3"><button type="button" onClick={() => changeQuantity(product.id, -1)} aria-label="Restar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Minus size={12} /></button><span className="text-xs font-semibold text-[#003f86]">{cart[product.id]}</span><button type="button" onClick={() => changeQuantity(product.id, 1)} aria-label="Sumar uno" className="grid size-7 place-items-center rounded-full border border-[#dce3da]"><Plus size={12} /></button></div></div><p className="text-sm font-semibold text-[#1e2e3b]">{formatearPrecio(product.precio * cart[product.id])}</p></div>; })}</div>}
                 </div>
-                <div className="border-t border-[#dce8ee] px-6 py-5"><div className="flex items-center justify-between"><span className="text-xs text-[#7e8d84]">Subtotal de demostración</span><span className="text-xl font-semibold text-[#1e2e3b]">{formatearPrecio(total)}</span></div><button type="button" disabled={cartItems.length === 0} onClick={() => toast.info("Los pedidos y pagos reales se habilitarán en una siguiente etapa.")} className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#003f86] text-xs font-semibold text-white transition hover:bg-[#004b9c] disabled:cursor-not-allowed disabled:opacity-40">Continuar <ArrowRight size={16} /></button><p className="mt-3 text-center text-[10px] leading-4 text-[#9a8d82]">No se procesa ningún pedido ni pago real.</p></div>
+                <div className="border-t border-[#dce8ee] px-6 py-5"><div className="flex items-center justify-between"><span className="text-xs text-[#7e8d84]">Subtotal de demostración</span><span className="text-xl font-semibold text-[#1e2e3b]">{formatearPrecio(total)}</span></div><button type="button" disabled={cartItems.length === 0} onClick={() => toast.info("Los pedidos y pagos reales se habilitarán en una siguiente etapa.")} className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#45d6ad] text-xs font-semibold text-[#073b32] transition hover:bg-[#35c49c] disabled:cursor-not-allowed disabled:opacity-40">Continuar <ArrowRight size={16} /></button><p className="mt-3 text-center text-[10px] leading-4 text-[#9a8d82]">No se procesa ningún pedido ni pago real.</p></div>
               </motion.aside>
             </motion.div>}
           </AnimatePresence>
