@@ -17,7 +17,7 @@ export function EstructuraFarmacia({ children }: Readonly<{ children: React.Reac
   return (
     <div className="min-h-dvh bg-[#ffffff] text-[#172b4d]">
       <header className="sticky top-0 z-40 mx-auto max-w-[1480px] px-3 pt-3 sm:px-6">
-        <div className="relative rounded-xl border border-[#dce5ef] bg-[#ffffff]/95 shadow-[0_14px_45px_-30px_rgba(24,54,77,.42)] backdrop-blur-xl">
+        <div className="relative rounded-md border border-[#dce5ef] bg-[#ffffff]/95 shadow-[0_14px_45px_-30px_rgba(24,54,77,.42)] backdrop-blur-xl">
           <div className="mx-auto flex min-h-[76px] items-center justify-between gap-3 px-4 sm:px-7">
             <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="FarMaDon, inicio">
               <span className="grid size-11 place-items-center rounded-md bg-[#0056b3] text-[#ffffff]"><HeartPulse size={22} strokeWidth={1.8} /></span>
