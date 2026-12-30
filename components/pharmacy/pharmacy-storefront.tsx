@@ -105,64 +105,71 @@ export function PharmacyStorefront() {
     <MotionConfig reducedMotion="user">
       <CortexShell>
         <div className="bg-[#f6fafc] pb-24 text-[#1e2e3b] md:pb-0">
-          <section id="inicio" aria-label="Fotografías destacadas de FarmaNova" className="bg-[#f4f8fa] px-3 pb-7 pt-4 sm:px-7 sm:pb-10 sm:pt-6 lg:px-10">
-            <div className="mx-auto grid max-w-[1380px] grid-cols-2 gap-3 sm:gap-5">
-              <a href="#catalogo" className="group relative min-h-[300px] overflow-hidden rounded-[1.5rem] bg-[#dce8ee] shadow-lg shadow-[#18364d]/10 sm:min-h-[480px] sm:rounded-[2rem]">
-                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=90" alt="Profesional de salud en consulta" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"/>
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102d43]/75 to-transparent px-4 pb-4 pt-16 text-xs font-semibold text-white sm:px-6 sm:pb-6 sm:text-base">Consulta y cuidado</span>
-              </a>
-              <a href="#catalogo" className="group relative mt-7 min-h-[300px] overflow-hidden rounded-[1.5rem] bg-[#dce8ee] shadow-lg shadow-[#18364d]/10 sm:mt-12 sm:min-h-[480px] sm:rounded-[2rem]">
-                <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1100&q=90" alt="Interior de una farmacia con productos de salud" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"/>
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102d43]/75 to-transparent px-4 pb-4 pt-16 text-xs font-semibold text-white sm:px-6 sm:pb-6 sm:text-base">Explora la farmacia</span>
-              </a>
+          <section id="inicio" aria-label="Bienvenido a FarmaNova" className="bg-white">
+            <div
+              className="relative isolate mx-auto max-w-[1500px] overflow-hidden bg-[#07358f]"
+              onMouseEnter={() => setPromoPaused(true)}
+              onMouseLeave={() => setPromoPaused(false)}
+              onFocusCapture={() => setPromoPaused(true)}
+              onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPromoPaused(false); }}
+              onTouchStart={() => setPromoPaused(true)}
+              onTouchEnd={() => setPromoPaused(false)}
+            >
+              <AnimatePresence mode="wait">
+                {[
+                  { image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2000&q=90", alt: "Profesional de salud atendiendo a un paciente", eyebrow: "CUIDADO CERCANO", title: "Tu bienestar, nuestra prioridad.", description: "Encuentra productos y orientación para acompañar el cuidado de tu salud.", action: "Explorar productos" },
+                  { image: "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=2000&q=90", alt: "Productos y atención en farmacia", eyebrow: "FARMANOVA", title: "Todo lo esencial para cuidarte.", description: "Descubre opciones para tu rutina, tu familia y tu bienestar diario.", action: "Conocer el catálogo" },
+                ].map((slide, index) => index === activePromo % 2 && (
+                  <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .55 }} className="relative min-h-[490px] sm:min-h-[560px] lg:min-h-[650px]">
+                    <img src={slide.image} alt={slide.alt} className="absolute inset-0 h-full w-full object-cover object-center" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#061e54]/90 via-[#07358f]/65 to-[#07358f]/10" />
+                    <div className="relative z-10 flex min-h-[490px] items-end px-6 pb-20 pt-20 sm:min-h-[560px] sm:items-center sm:px-12 sm:py-20 lg:min-h-[650px] lg:px-20">
+                      <div className="max-w-2xl text-white">
+                        <p className="text-[11px] font-bold uppercase tracking-[.24em] text-[#b9d7ff]">{slide.eyebrow}</p>
+                        <h1 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.04] tracking-[-.04em] sm:text-5xl lg:text-7xl">{slide.title}</h1>
+                        <p className="mt-5 max-w-lg text-sm leading-7 text-white/85 sm:text-base">{slide.description}</p>
+                        <a href="#catalogo" className="mt-8 inline-flex h-12 items-center gap-3 bg-white px-6 text-sm font-semibold text-[#07358f] transition hover:bg-[#eaf2ff]">{slide.action}<ArrowRight size={17}/></a>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+              <div className="absolute bottom-6 left-6 z-20 flex items-center gap-2 sm:left-12 lg:left-20">
+                {[0,1].map((index) => <button key={index} type="button" onClick={() => setActivePromo(index)} aria-label={`Ver portada ${index+1}`} aria-current={activePromo % 2 === index} className={`h-1.5 transition-all ${activePromo % 2 === index ? "w-10 bg-white" : "w-5 bg-white/50"}`} />)}
+              </div>
+              <div className="absolute bottom-4 right-5 z-20 flex gap-2 sm:bottom-6 sm:right-8">
+                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Imagen anterior" className="grid size-10 place-items-center border border-white/60 bg-[#07358f]/35 text-white transition hover:bg-white hover:text-[#07358f]"><ArrowRight size={17} className="rotate-180"/></button>
+                <button type="button" onClick={() => setActivePromo((activePromo + 1) % 2)} aria-label="Siguiente imagen" className="grid size-10 place-items-center border border-white/60 bg-[#07358f]/35 text-white transition hover:bg-white hover:text-[#07358f]"><ArrowRight size={17}/></button>
+              </div>
             </div>
           </section>
 
-          <section id="promociones" aria-label="Promociones y productos destacados" className="scroll-mt-24 bg-[#f6fafc] px-4 pb-12 pt-10 sm:px-7 lg:px-10 lg:pb-16">
+          <section id="promociones" aria-label="Promociones y productos destacados" className="scroll-mt-24 bg-white px-4 py-12 sm:px-7 lg:px-10 lg:py-16">
             <div className="mx-auto max-w-[1380px]">
-              <div
-                className="relative isolate overflow-hidden rounded-[2rem] shadow-[0_25px_70px_-42px_rgba(63,43,87,.55)]"
-                onMouseEnter={() => setPromoPaused(true)}
-                onMouseLeave={() => setPromoPaused(false)}
-                onFocusCapture={() => setPromoPaused(true)}
-                onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPromoPaused(false); }}
-                onTouchStart={() => setPromoPaused(true)}
-                onTouchEnd={() => setPromoPaused(false)}
-              >
+              <div className="mb-6 flex items-end justify-between gap-4">
+                <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#1554d1]">Novedades FarmaNova</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#07358f] sm:text-3xl">Descubre y cuida de ti</h2></div>
+                <a href="#catalogo" className="hidden items-center gap-2 text-sm font-semibold text-[#1554d1] sm:inline-flex">Ver catálogo <ArrowUpRight size={16}/></a>
+              </div>
+              <div className="relative isolate overflow-hidden border border-[#dce5f2] shadow-[0_18px_55px_-42px_rgba(7,53,143,.5)]" onMouseEnter={() => setPromoPaused(true)} onMouseLeave={() => setPromoPaused(false)} onFocusCapture={() => setPromoPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPromoPaused(false); }} onTouchStart={() => setPromoPaused(true)} onTouchEnd={() => setPromoPaused(false)}>
                 <AnimatePresence mode="wait">
-                  {promoSlides.map((slide, index) => index === activePromo && (
-                    <motion.div key={index} initial={{ opacity: 0, x: 22 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -22 }} transition={{ duration: .42, ease: "easeOut" }} className={`relative min-h-[300px] overflow-hidden bg-gradient-to-br ${slide.tint} px-6 py-9 text-white sm:min-h-[340px] sm:px-12 sm:py-12 lg:px-16`}>
-                      <div aria-hidden="true" className="absolute -right-12 -top-28 size-80 rounded-full border border-white/15 sm:right-12 sm:size-[26rem]" />
-                      <div aria-hidden="true" className="absolute -bottom-36 right-[18%] size-72 rounded-full border border-white/10" />
-                      <div className="relative z-10 grid items-center gap-8 md:grid-cols-[1fr_auto]">
-                        <div className="max-w-2xl">
-                          <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#c5dce4]">{slide.eyebrow}</p>
-                          <h2 className="mt-4 max-w-xl font-serif text-4xl leading-[1.03] tracking-[-.035em] sm:text-5xl lg:text-6xl">{slide.title}</h2>
-                          <p className="mt-5 max-w-lg text-sm leading-6 text-white/80 sm:text-base">{slide.description}</p>
-                          <div className="mt-7 flex flex-wrap items-center gap-3">
-                            <a href="#catalogo" className="inline-flex h-12 items-center gap-3 rounded-full bg-[#a7c7d2] px-5 text-xs font-bold text-[#1e2e3b] transition hover:bg-white">Explorar productos <ArrowUpRight size={16}/></a>
-                            <span className="rounded-full border border-white/30 px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-white/90">{slide.tag}</span>
-                          </div>
-                        </div>
-                        <div className="hidden md:flex md:justify-center">
-                          <div className="grid size-44 place-items-center rounded-[2.5rem] border border-white/25 bg-white/10 shadow-2xl backdrop-blur-sm lg:size-56">
-                            <slide.icon size={88} strokeWidth={1} className="text-[#c5dce4]"/>
-                          </div>
-                        </div>
+                  {promoSlides.map((slide, index) => index === activePromo % promoSlides.length && (
+                    <motion.div key={index} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -18 }} transition={{ duration: .4 }} className="relative min-h-[250px] overflow-hidden bg-[#07358f] px-6 py-9 text-white sm:min-h-[290px] sm:px-12 sm:py-12">
+                      <div className="absolute -right-12 -top-24 size-80 rounded-full border border-white/15 sm:right-12 sm:size-[26rem]"/>
+                      <div className="relative z-10 max-w-2xl">
+                        <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#b9d7ff]">{slide.eyebrow}</p>
+                        <h2 className="mt-3 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{slide.title}</h2>
+                        <p className="mt-3 max-w-lg text-sm leading-6 text-white/80">{slide.description}</p>
+                        <a href="#catalogo" className="mt-5 inline-flex h-11 items-center gap-2 bg-white px-5 text-xs font-bold text-[#07358f] hover:bg-[#eaf2ff]">Explorar productos <ArrowUpRight size={15}/></a>
                       </div>
-                      <p className="absolute bottom-5 right-7 hidden text-[9px] font-semibold uppercase tracking-[.18em] text-white/55 sm:block">{slide.note}</p>
                     </motion.div>
                   ))}
                 </AnimatePresence>
-                <div className="absolute bottom-5 left-6 z-20 flex items-center gap-2 sm:left-12">
-                  {promoSlides.map((slide, index) => <button key={slide.eyebrow} type="button" onClick={() => setActivePromo(index)} aria-label={`Ver promoción ${index + 1}`} aria-current={activePromo === index} className={`h-1.5 rounded-full transition-all ${activePromo === index ? "w-8 bg-[#a7c7d2]" : "w-3 bg-white/50 hover:bg-white"}`} />)}
-                </div>
-                <div className="absolute bottom-4 right-5 z-20 flex items-center gap-2 sm:bottom-5 sm:right-7">
-                  <button type="button" onClick={() => changePromo(-1)} aria-label="Promoción anterior" className="grid size-9 place-items-center rounded-full border border-white/35 bg-black/10 text-white backdrop-blur transition hover:bg-white/20"><ArrowRight size={15} className="rotate-180"/></button>
-                  <button type="button" onClick={() => changePromo(1)} aria-label="Siguiente promoción" className="grid size-9 place-items-center rounded-full border border-white/35 bg-black/10 text-white backdrop-blur transition hover:bg-white/20"><ArrowRight size={15}/></button>
+                <div className="absolute bottom-4 right-5 z-20 flex gap-2">
+                  <button type="button" onClick={() => changePromo(-1)} aria-label="Promoción anterior" className="grid size-9 place-items-center border border-white/40 text-white hover:bg-white/15"><ArrowRight size={15} className="rotate-180"/></button>
+                  <button type="button" onClick={() => changePromo(1)} aria-label="Siguiente promoción" className="grid size-9 place-items-center border border-white/40 text-white hover:bg-white/15"><ArrowRight size={15}/></button>
                 </div>
               </div>
-              <p className="mt-3 text-right text-[10px] text-[#81939d]">Contenido promocional de demostración; descuentos y precios estarán sujetos a campañas reales.</p>
+              <p className="mt-3 text-right text-[10px] text-[#7b8797]">Contenido promocional de demostración; descuentos y precios estarán sujetos a campañas reales.</p>
             </div>
           </section>
 

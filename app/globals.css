@@ -933,24 +933,24 @@ body {
 ::selection { background: rgba(16, 185, 129, 0.2); color: #064e3b; }
 
 
-/* FarmaNova · Glamour Hub inspired palette adaptation */
+/* FarmaNova · clinical blue identity inspired by the approved Figma reference */
 :root {
-  --canvas: #fffdf8;
-  --surface-base: #fff8e9;
-  --surface: #ffffff;
-  --surface-strong: #fff2dc;
-  --line: rgba(46, 42, 45, 0.10);
-  --line-strong: rgba(46, 42, 45, 0.18);
-  --text: #2e2a2d;
-  --text-secondary: #6e626d;
-  --text-tertiary: #82777d;
-  --violet: #3f2b57;
-  --violet-bright: #e18340;
-  --phosphor: #edc047;
-  --danger: #b94d4d;
+  --canvas: #ffffff;
+  --surface-base: #ffffff;
+  --surface: #f3f6fb;
+  --surface-strong: #e8eef8;
+  --line: rgba(7, 53, 143, 0.12);
+  --line-strong: rgba(7, 53, 143, 0.22);
+  --text: #202b3a;
+  --text-secondary: #526174;
+  --text-tertiary: #718096;
+  --violet: #07358f;
+  --violet-bright: #1554d1;
+  --phosphor: #1554d1;
+  --danger: #b42318;
 }
-body { background: #fffdf8; color: #2e2a2d; }
-::selection { background: rgba(237, 192, 71, .35); color: #2e2a2d; }
+body { background: #ffffff; color: #202b3a; }
+::selection { background: rgba(21, 84, 209, .18); color: #07358f; }
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline-color: #e18340;
+  outline-color: #1554d1;
 }
