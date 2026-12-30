@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "FarmaNova | Farmacia y bienestar",
-  description: "Tu espacio de farmacia, cuidado personal y bienestar. Compra de forma sencilla y encuentra lo que necesitas para cuidarte.",
+  description: "FarmaNova: farmacia virtual, cuidado personal y bienestar. Explora categorías y productos desde un solo lugar.",
   icons: { icon: "/icon.svg" },
 };
 
