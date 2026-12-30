@@ -5,7 +5,7 @@ on:
     branches: [main]
   push:
     branches:
-      - feature/farmacia-virtual
+      - main
   workflow_dispatch:
 
 permissions:
